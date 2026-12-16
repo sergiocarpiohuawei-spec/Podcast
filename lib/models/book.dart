@@ -1,0 +1,152 @@
+// Modelos de datos: un libro (Book) y cada pista que se puede reproducir (Track).
+//
+// Un libro puede venir de 4 fuentes: LibriVox, Internet Archive, Project
+// Gutenberg o de una carpeta del móvil. Todas se convierten a este mismo
+// formato para que el resto de la app no tenga que saber de dónde viene.
+
+import 'dart:convert';
+
+/// De dónde viene un libro.
+enum BookSource {
+  librivox('LibriVox'),
+  archive('Archive'),
+  gutenberg('Gutenberg'),
+  local('Local');
+
+  const BookSource(this.label);
+
+  /// Nombre corto que se muestra en las etiquetas.
+  final String label;
+}
+
+/// Una pista (capítulo) que se puede reproducir.
+class Track {
+  Track({
+    required this.title,
+    required this.uri,
+    this.duration,
+    this.clipStart,
+    this.clipEnd,
+  });
+
+  /// Título del capítulo.
+  final String title;
+
+  /// Dirección del audio: una URL (https://…) o una ruta del móvil (/storage/…).
+  final String uri;
+
+  /// Duración, si se conoce.
+  final Duration? duration;
+
+  /// Para archivos .m4b con capítulos internos: dónde empieza y acaba el capítulo.
+  final Duration? clipStart;
+  final Duration? clipEnd;
+
+  bool get isLocal => !uri.startsWith('http');
+
+  Map<String, dynamic> toJson() => {
+        't': title,
+        'u': uri,
+        if (duration != null) 'd': duration!.inMilliseconds,
+        if (clipStart != null) 'cs': clipStart!.inMilliseconds,
+        if (clipEnd != null) 'ce': clipEnd!.inMilliseconds,
+      };
+
+  static Track fromJson(Map<String, dynamic> j) => Track(
+        title: j['t'] as String,
+        uri: j['u'] as String,
+        duration: _ms(j['d']),
+        clipStart: _ms(j['cs']),
+        clipEnd: _ms(j['ce']),
+      );
+
+  static Duration? _ms(Object? v) => v is int ? Duration(milliseconds: v) : null;
+}
+
+/// Un audiolibro.
+class Book {
+  Book({
+    required this.id,
+    required this.source,
+    required this.title,
+    this.author = '',
+    this.coverUrl,
+    this.description,
+    this.language,
+    this.archiveId,
+    this.totalTime,
+    this.tracks,
+    this.addedAt,
+  });
+
+  /// Identificador único, por ejemplo «librivox:123» o «local:/storage/…/El Quijote».
+  final String id;
+  final BookSource source;
+  String title;
+  String author;
+
+  /// Portada: URL de Internet o ruta de un archivo del móvil.
+  String? coverUrl;
+  String? description;
+  String? language;
+
+  /// Identificador en Internet Archive (sirve para detectar duplicados).
+  String? archiveId;
+  Duration? totalTime;
+
+  /// Capítulos. Es null hasta que se cargan los detalles del libro.
+  List<Track>? tracks;
+
+  /// Cuándo se añadió (para los libros locales: etiqueta NUEVO).
+  DateTime? addedAt;
+
+  bool get isLocal => source == BookSource.local;
+
+  /// Copia del libro con capítulos (los detalles se cargan aparte).
+  Book copyWith({List<Track>? tracks, String? description, String? coverUrl, Duration? totalTime}) => Book(
+        id: id,
+        source: source,
+        title: title,
+        author: author,
+        coverUrl: coverUrl ?? this.coverUrl,
+        description: description ?? this.description,
+        language: language,
+        archiveId: archiveId,
+        totalTime: totalTime ?? this.totalTime,
+        tracks: tracks ?? this.tracks,
+        addedAt: addedAt,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'src': source.name,
+        'title': title,
+        'author': author,
+        'cover': coverUrl,
+        'desc': description,
+        'lang': language,
+        'ia': archiveId,
+        if (totalTime != null) 'tt': totalTime!.inMilliseconds,
+        if (tracks != null) 'tracks': tracks!.map((t) => t.toJson()).toList(),
+        if (addedAt != null) 'added': addedAt!.millisecondsSinceEpoch,
+      };
+
+  static Book fromJson(Map<String, dynamic> j) => Book(
+        id: j['id'] as String,
+        source: BookSource.values.byName(j['src'] as String),
+        title: j['title'] as String? ?? '',
+        author: j['author'] as String? ?? '',
+        coverUrl: j['cover'] as String?,
+        description: j['desc'] as String?,
+        language: j['lang'] as String?,
+        archiveId: j['ia'] as String?,
+        totalTime: j['tt'] is int ? Duration(milliseconds: j['tt'] as int) : null,
+        tracks: (j['tracks'] as List?)
+            ?.map((e) => Track.fromJson(Map<String, dynamic>.from(e as Map)))
+            .toList(),
+        addedAt: j['added'] is int ? DateTime.fromMillisecondsSinceEpoch(j['added'] as int) : null,
+      );
+
+  String encode() => jsonEncode(toJson());
+  static Book decode(String s) => fromJson(jsonDecode(s) as Map<String, dynamic>);
+}

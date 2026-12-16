@@ -1,0 +1,68 @@
+<p align="center"><img src="icon.png" width="160" alt="PodCarp"></p>
+
+# PodCarp
+
+App de audiolibros para Android (12 o superior), hecha con Flutter.
+Reúne en una sola búsqueda los audiolibros libres de **LibriVox**, **Internet Archive** y **Project Gutenberg**, y también los que tengas en carpetas del móvil.
+
+## Instalar
+Descarga [`apk/PodCarp.apk`](apk/PodCarp.apk) en el móvil y ábrelo (Android pedirá permitir instalar apps de «orígenes desconocidos»).
+
+Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar actualizaciones**. Si hay una versión nueva, sale un punto rojo en la pestaña Ajustes.
+
+## Funciones (v0.1)
+- **Inicio**: Continuar escuchando (con aspa para quitar), Favoritos y Descubrir (más escuchados y añadidos recientemente en tu idioma).
+- **Buscar**: una búsqueda en las 3 fuentes y en tus carpetas. Los libros repetidos se juntan en uno (prioridad LibriVox). Filtro de idioma (español por defecto).
+- **Biblioteca**: tus carpetas, descargas y favoritos.
+- **Ficha del libro**: portada desenfocada de fondo, capítulos, continuar donde lo dejaste, favorito y descarga (avisa del tamaño antes).
+- **Reproductor**: velocidad de 0,5x a 3x, saltos de ±15/30 s (configurables), temporizador de apagado (minutos o al acabar el capítulo) y lista de capítulos.
+- Sigue sonando con la pantalla apagada, con controles en la notificación y la pantalla de bloqueo.
+- **Auriculares Bluetooth**: 1 toque play/pausa, 2 toques adelante, 3 toques atrás. Se pausa al desconectarlos.
+- Etiquetas en las portadas: NUEVO, ✓ ESCUCHADO y barra de progreso.
+- Tema oscuro con rojo (como CarpioTV); en Ajustes se puede cambiar a claro o a Material You.
+
+## Tus carpetas
+En **Biblioteca › Añadir carpeta** eliges la carpeta donde guardas los audiolibros. La primera vez Android pide el permiso «Acceso a todos los archivos».
+
+Organización recomendada, una subcarpeta por libro:
+```
+Audiolibros/
+  El Quijote/
+    cover.jpg        ← portada (opcional: cover, folder o portada)
+    01.mp3
+    02.mp3
+  La Regenta.m4b     ← también vale un archivo suelto con capítulos dentro
+```
+El título y el autor salen de las etiquetas del audio (o del nombre de la carpeta); puedes corregirlos con el lápiz en la ficha del libro. Sirve cualquier formato que reproduzca Android: MP3, M4B/M4A/AAC, OGG, OPUS, FLAC, WAV…
+
+## Publicar una versión nueva
+1. Sube el número en `pubspec.yaml` (`version: 0.2.0+2`: lo que va tras el `+` es el código, que siempre debe crecer).
+2. Compila: `flutter build apk --release --target-platform android-arm,android-arm64`.
+3. Copia `build/app/outputs/flutter-apk/app-release.apk` a `apk/PodCarp.apk`.
+4. En `version.json`, pon el nuevo `versionCode`/`versionName` y añade una entrada al principio de `history` con las novedades.
+5. Sube los cambios a `main`. Las apps instaladas lo verán en Ajustes › Buscar actualizaciones.
+
+Todas las versiones se firman con `android/app/podcarp.keystore` (está en el repositorio a propósito, como en CarpioTV). Si se perdiera, habría que desinstalar y volver a instalar la app.
+
+GitHub Actions compila el APK en cada cambio del código (pestaña **Actions**) para comprobar que todo compila.
+
+## Estructura del código
+```
+lib/
+  main.dart                 arranque, logo animado y pestañas
+  models/book.dart          libro y capítulo
+  sources/                  LibriVox, Internet Archive, Gutenberg y carpetas locales
+  services/
+    app_state.dart          punto central: ajustes y servicios
+    catalog.dart            búsqueda unificada y duplicados
+    player.dart             reproductor, notificación, Bluetooth, temporizador
+    downloads.dart          descargas sin conexión
+    updater.dart            actualizaciones desde GitHub
+    db.dart                 base de datos (progreso, favoritos…)
+  ui/                       pantallas
+android/app/src/main/kotlin/es/podcarp/app/MainActivity.kt   instalador de actualizaciones
+```
+
+## Avisos
+- Todo el catálogo online es de **dominio público** (según la ley de EE. UU.). Las grabaciones son de voluntarios y la calidad varía.
+- Gutenberg tiene pocos audiolibros y casi todos en inglés.

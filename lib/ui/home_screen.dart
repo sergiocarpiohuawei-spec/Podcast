@@ -1,0 +1,253 @@
+// Inicio: Continuar escuchando, Favoritos y Descubrir.
+
+import 'package:material_ui/material_ui.dart';
+
+import '../models/book.dart';
+import '../services/app_state.dart';
+import '../services/db.dart';
+import 'theme.dart';
+import 'widgets/common.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<Progress> cont = [];
+  List<Book> favs = [];
+  Map<String, Progress> progress = {};
+  List<Book> popular = [], recent = [];
+  bool loadingDiscover = true;
+  String? discoverLang;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLocal();
+    _loadDiscover();
+    app.player.progressChanged.addListener(_loadLocal);
+    app.favoritesChanged.addListener(_loadLocal);
+    app.language.addListener(_loadDiscover);
+  }
+
+  @override
+  void dispose() {
+    app.player.progressChanged.removeListener(_loadLocal);
+    app.favoritesChanged.removeListener(_loadLocal);
+    app.language.removeListener(_loadDiscover);
+    super.dispose();
+  }
+
+  Future<void> _loadLocal() async {
+    final c = await app.db.continueListening();
+    final f = await app.db.favorites();
+    final p = await app.db.allProgress();
+    if (mounted) {
+      setState(() {
+        cont = c;
+        favs = f;
+        progress = p;
+      });
+    }
+  }
+
+  Future<void> _loadDiscover() async {
+    final lang = app.language.value;
+    if (discoverLang == lang && popular.isNotEmpty) return;
+    setState(() => loadingDiscover = true);
+    final (pop, rec) = await app.catalog.discover(lang);
+    if (!mounted) return;
+    setState(() {
+      popular = pop;
+      recent = rec;
+      discoverLang = lang;
+      loadingDiscover = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Scaffold(
+      body: RefreshIndicator(
+        onRefresh: () async {
+          discoverLang = null;
+          await Future.wait([_loadLocal(), _loadDiscover()]);
+        },
+        child: CustomScrollView(slivers: [
+          // Cabecera translúcida que flota sobre el contenido (como CarpioTV 1.37).
+          SliverAppBar(
+            floating: true,
+            snap: true,
+            toolbarHeight: 60,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.85),
+            title: const AppBrand(),
+            centerTitle: false,
+          ),
+          if (cont.isNotEmpty) ...[
+            const SliverToBoxAdapter(child: SectionTitle('Continuar escuchando')),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 116,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemCount: cont.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  itemBuilder: (_, i) => _ContinueCard(cont[i], onRemove: () async {
+                    await app.db.hideFromContinue(cont[i].book.id);
+                    _loadLocal();
+                  }),
+                ),
+              ),
+            ),
+          ],
+          if (favs.isNotEmpty) ...[
+            const SliverToBoxAdapter(child: SectionTitle('Favoritos')),
+            SliverToBoxAdapter(child: _Row(books: favs, progress: progress)),
+          ],
+          SliverToBoxAdapter(
+            child: SectionTitle(
+              'Descubrir',
+              trailing: ValueListenableBuilder(
+                valueListenable: app.language,
+                builder: (_, lang, _) => ActionChip(
+                  avatar: const Icon(Icons.translate, size: 16),
+                  label: Text(languageName(lang)),
+                  onPressed: () => pickLanguage(context),
+                ),
+              ),
+            ),
+          ),
+          if (loadingDiscover)
+            const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())))
+          else if (popular.isEmpty && recent.isEmpty)
+            const SliverToBoxAdapter(child: EmptyMessage(Icons.wifi_off, 'No se pudo cargar el catálogo. Desliza hacia abajo para reintentar.'))
+          else ...[
+            const SliverToBoxAdapter(child: _SubTitle('Más escuchados')),
+            SliverToBoxAdapter(child: _Row(books: popular, progress: progress)),
+            const SliverToBoxAdapter(child: _SubTitle('Añadidos recientemente')),
+            SliverToBoxAdapter(child: _Row(books: recent, progress: progress)),
+          ],
+          SliverToBoxAdapter(child: SizedBox(height: 24 + top * 0)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _SubTitle extends StatelessWidget {
+  const _SubTitle(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        child: Text(text, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7))),
+      );
+}
+
+/// Fila horizontal de portadas.
+class _Row extends StatelessWidget {
+  const _Row({required this.books, required this.progress});
+  final List<Book> books;
+  final Map<String, Progress> progress;
+  @override
+  Widget build(BuildContext context) {
+    final w = (MediaQuery.sizeOf(context).width - 24 - 20) / 3; // 3 por pantalla
+    return SizedBox(
+      height: w / 0.62,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        itemCount: books.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        itemBuilder: (_, i) => SizedBox(width: w, child: BookCard(books[i], progress: progress[books[i].id])),
+      ),
+    );
+  }
+}
+
+/// Tarjeta de «Continuar escuchando»: portada, título a la derecha y aspa para quitar.
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard(this.p, {required this.onRemove});
+  final Progress p;
+  final VoidCallback onRemove;
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final b = p.book;
+    return SizedBox(
+      width: 280,
+      child: Material(
+        color: cs.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(10),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => app.play(b),
+          onLongPress: onRemove,
+          child: Stack(children: [
+            Row(children: [
+              AspectRatio(aspectRatio: 1, child: CoverImage(b)),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 10, 28, 10),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Text(b.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    Text('Cap. ${p.track + 1}${b.tracks != null ? ' de ${b.tracks!.length}' : ''}',
+                        style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6))),
+                    const Spacer(),
+                    Row(children: [
+                      const Icon(Icons.play_circle_fill, color: accent, size: 22),
+                      const SizedBox(width: 6),
+                      Expanded(child: LinearProgressIndicator(value: p.fraction, color: accent, minHeight: 3)),
+                      const SizedBox(width: 6),
+                      Text('${(p.fraction * 100).round()}%', style: const TextStyle(fontSize: 11)),
+                    ]),
+                  ]),
+                ),
+              ),
+            ]),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: IconButton(
+                visualDensity: VisualDensity.compact,
+                iconSize: 18,
+                tooltip: 'Quitar de Continuar escuchando',
+                icon: const Icon(Icons.close),
+                onPressed: onRemove,
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+String languageName(String code) => const {
+      'es': 'Español', 'en': 'Inglés', 'fr': 'Francés', 'de': 'Alemán', 'it': 'Italiano', 'pt': 'Portugués', 'all': 'Todos',
+    }[code] ??
+    code;
+
+/// Elegir idioma de los libros (se guarda en Ajustes).
+Future<void> pickLanguage(BuildContext context) async {
+  final code = await showModalBottomSheet<String>(
+    context: context,
+    builder: (c) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const Padding(padding: EdgeInsets.all(16), child: Text('Idioma de los libros', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+        for (final e in const ['es', 'en', 'fr', 'de', 'it', 'pt', 'all'])
+          ListTile(
+            title: Text(languageName(e)),
+            trailing: app.language.value == e ? const Icon(Icons.check, color: accent) : null,
+            onTap: () => Navigator.pop(c, e),
+          ),
+      ]),
+    ),
+  );
+  if (code != null) await app.setLanguage(code);
+}

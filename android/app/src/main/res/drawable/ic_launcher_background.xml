@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo del icono: degradado oscuro como el logo de CarpioTV -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:startColor="#2C2F38" android:endColor="#121418" />
+</shape>

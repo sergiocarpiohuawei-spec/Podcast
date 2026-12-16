@@ -1,0 +1,171 @@
+// Base de datos local (SQLite). Guarda todo lo que la app recuerda:
+// ajustes, carpetas, libros locales, progreso, favoritos, marcas de escuchado y descargas.
+
+import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
+
+import '../models/book.dart';
+
+/// Progreso de escucha de un libro.
+class Progress {
+  Progress({required this.book, required this.track, required this.position, required this.updatedAt, this.finished = false});
+  final Book book;
+  final int track;
+  final Duration position;
+  final DateTime updatedAt;
+  final bool finished;
+
+  /// Porcentaje escuchado (0..1), aproximado con las duraciones de los capítulos.
+  double get fraction {
+    final tracks = book.tracks;
+    if (finished) return 1;
+    if (tracks == null || tracks.isEmpty) return 0;
+    final known = tracks.every((t) => t.duration != null);
+    if (!known) return track / tracks.length;
+    final total = tracks.fold<int>(0, (s, t) => s + t.duration!.inMilliseconds);
+    if (total == 0) return 0;
+    final done = tracks.take(track).fold<int>(0, (s, t) => s + t.duration!.inMilliseconds) + position.inMilliseconds;
+    return (done / total).clamp(0, 1).toDouble();
+  }
+}
+
+class Db {
+  late Database _db;
+
+  Future<void> open() async {
+    _db = await openDatabase(
+      p.join(await getDatabasesPath(), 'podcarp.db'),
+      version: 1,
+      onCreate: (db, _) async {
+        await db.execute('CREATE TABLE settings(k TEXT PRIMARY KEY, v TEXT)');
+        await db.execute('CREATE TABLE folders(path TEXT PRIMARY KEY)');
+        await db.execute('CREATE TABLE local_books(id TEXT PRIMARY KEY, json TEXT)');
+        await db.execute('CREATE TABLE overrides(id TEXT PRIMARY KEY, title TEXT, author TEXT)');
+        await db.execute('CREATE TABLE progress(id TEXT PRIMARY KEY, json TEXT, track INTEGER, pos INTEGER, updated INTEGER, finished INTEGER, hidden INTEGER DEFAULT 0)');
+        await db.execute('CREATE TABLE favorites(id TEXT PRIMARY KEY, json TEXT, added INTEGER)');
+        await db.execute('CREATE TABLE downloads(id TEXT PRIMARY KEY, json TEXT, dir TEXT, done INTEGER, total INTEGER, bytes INTEGER, added INTEGER)');
+      },
+    );
+  }
+
+  // ---------- Ajustes ----------
+  Future<Map<String, String>> allSettings() async {
+    final rows = await _db.query('settings');
+    return {for (final r in rows) r['k'] as String: r['v'] as String};
+  }
+
+  Future<void> setSetting(String k, String v) =>
+      _db.insert('settings', {'k': k, 'v': v}, conflictAlgorithm: ConflictAlgorithm.replace);
+
+  // ---------- Carpetas ----------
+  Future<List<String>> folders() async =>
+      (await _db.query('folders')).map((r) => r['path'] as String).toList();
+  Future<void> addFolder(String path) =>
+      _db.insert('folders', {'path': path}, conflictAlgorithm: ConflictAlgorithm.ignore);
+  Future<void> removeFolder(String path) => _db.delete('folders', where: 'path = ?', whereArgs: [path]);
+
+  // ---------- Libros locales (resultado del último escaneo) ----------
+  Future<List<Book>> localBooks() async {
+    final rows = await _db.query('local_books');
+    final over = {for (final r in await _db.query('overrides')) r['id'] as String: r};
+    return rows.map((r) {
+      final b = Book.decode(r['json'] as String);
+      final o = over[b.id];
+      if (o != null) {
+        if ((o['title'] as String?)?.isNotEmpty == true) b.title = o['title'] as String;
+        if ((o['author'] as String?)?.isNotEmpty == true) b.author = o['author'] as String;
+      }
+      return b;
+    }).toList();
+  }
+
+  Future<void> replaceLocalBooks(List<Book> books) async {
+    final batch = _db.batch()..delete('local_books');
+    for (final b in books) {
+      batch.insert('local_books', {'id': b.id, 'json': b.encode()});
+    }
+    await batch.commit(noResult: true);
+  }
+
+  /// Cambia a mano el título o el autor de un libro local.
+  Future<void> setOverride(String id, String title, String author) => _db.insert(
+      'overrides', {'id': id, 'title': title, 'author': author},
+      conflictAlgorithm: ConflictAlgorithm.replace);
+
+  // ---------- Progreso ----------
+  Future<void> saveProgress(Book book, int track, Duration pos, {bool finished = false}) => _db.insert(
+        'progress',
+        {
+          'id': book.id,
+          'json': book.encode(),
+          'track': track,
+          'pos': pos.inMilliseconds,
+          'updated': DateTime.now().millisecondsSinceEpoch,
+          'finished': finished ? 1 : 0,
+          'hidden': 0,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+  Future<Progress?> progress(String id) async {
+    final r = await _db.query('progress', where: 'id = ?', whereArgs: [id]);
+    return r.isEmpty ? null : _toProgress(r.first);
+  }
+
+  /// Todos los progresos (para las etiquetas ✓ ESCUCHADO y % en las portadas).
+  Future<Map<String, Progress>> allProgress() async {
+    final rows = await _db.query('progress');
+    return {for (final r in rows) r['id'] as String: _toProgress(r)};
+  }
+
+  /// Libros a medias para «Continuar escuchando», el más reciente primero.
+  Future<List<Progress>> continueListening() async {
+    final rows = await _db.query('progress', where: 'finished = 0 AND hidden = 0', orderBy: 'updated DESC', limit: 20);
+    return rows.map(_toProgress).toList();
+  }
+
+  /// El aspa de «Continuar escuchando»: lo oculta sin perder el progreso.
+  Future<void> hideFromContinue(String id) =>
+      _db.update('progress', {'hidden': 1}, where: 'id = ?', whereArgs: [id]);
+
+  Future<void> setFinished(String id, bool finished) =>
+      _db.update('progress', {'finished': finished ? 1 : 0}, where: 'id = ?', whereArgs: [id]);
+
+  Progress _toProgress(Map<String, Object?> r) => Progress(
+        book: Book.decode(r['json'] as String),
+        track: r['track'] as int,
+        position: Duration(milliseconds: r['pos'] as int),
+        updatedAt: DateTime.fromMillisecondsSinceEpoch(r['updated'] as int),
+        finished: r['finished'] == 1,
+      );
+
+  // ---------- Favoritos ----------
+  Future<List<Book>> favorites() async {
+    final rows = await _db.query('favorites', orderBy: 'added DESC');
+    return rows.map((r) => Book.decode(r['json'] as String)).toList();
+  }
+
+  Future<bool> isFavorite(String id) async =>
+      (await _db.query('favorites', where: 'id = ?', whereArgs: [id])).isNotEmpty;
+
+  Future<void> setFavorite(Book b, bool fav) => fav
+      ? _db.insert('favorites', {'id': b.id, 'json': b.encode(), 'added': DateTime.now().millisecondsSinceEpoch},
+          conflictAlgorithm: ConflictAlgorithm.replace)
+      : _db.delete('favorites', where: 'id = ?', whereArgs: [b.id]);
+
+  // ---------- Descargas ----------
+  Future<void> saveDownload(Book b, String dir, int done, int total, int bytes) => _db.insert(
+        'downloads',
+        {'id': b.id, 'json': b.encode(), 'dir': dir, 'done': done, 'total': total, 'bytes': bytes, 'added': DateTime.now().millisecondsSinceEpoch},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+  Future<List<Map<String, Object?>>> downloads() => _db.query('downloads', orderBy: 'added DESC');
+
+  Future<Map<String, Object?>?> download(String id) async {
+    final r = await _db.query('downloads', where: 'id = ?', whereArgs: [id]);
+    return r.isEmpty ? null : r.first;
+  }
+
+  Future<void> deleteDownload(String id) => _db.delete('downloads', where: 'id = ?', whereArgs: [id]);
+}

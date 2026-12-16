@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pantalla de arranque de Android 12+: fondo oscuro con los auriculares -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/podcarp_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/podcarp_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/podcarp_bg</item>
+    </style>
+    <color name="podcarp_bg">#0E0F13</color>
+</resources>
