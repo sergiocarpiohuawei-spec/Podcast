@@ -77,6 +77,8 @@ class Book {
     this.totalTime,
     this.tracks,
     this.addedAt,
+    this.genres = const [],
+    this.theme,
   });
 
   /// Identificador único, por ejemplo «librivox:123» o «local:/storage/…/El Quijote».
@@ -100,10 +102,16 @@ class Book {
   /// Cuándo se añadió (para los libros locales: etiqueta NUEVO).
   DateTime? addedAt;
 
+  /// Géneros o temas tal como los da la fuente (sirven para las temáticas).
+  List<String> genres;
+
+  /// Temática elegida a mano (solo libros locales). Si es null se deduce de [genres].
+  String? theme;
+
   bool get isLocal => source == BookSource.local;
 
   /// Copia del libro con capítulos (los detalles se cargan aparte).
-  Book copyWith({List<Track>? tracks, String? description, String? coverUrl, Duration? totalTime}) => Book(
+  Book copyWith({List<Track>? tracks, String? description, String? coverUrl, Duration? totalTime, List<String>? genres}) => Book(
         id: id,
         source: source,
         title: title,
@@ -115,6 +123,8 @@ class Book {
         totalTime: totalTime ?? this.totalTime,
         tracks: tracks ?? this.tracks,
         addedAt: addedAt,
+        genres: genres ?? this.genres,
+        theme: theme,
       );
 
   Map<String, dynamic> toJson() => {
@@ -129,6 +139,8 @@ class Book {
         if (totalTime != null) 'tt': totalTime!.inMilliseconds,
         if (tracks != null) 'tracks': tracks!.map((t) => t.toJson()).toList(),
         if (addedAt != null) 'added': addedAt!.millisecondsSinceEpoch,
+        if (genres.isNotEmpty) 'genres': genres,
+        if (theme != null) 'theme': theme,
       };
 
   static Book fromJson(Map<String, dynamic> j) => Book(
@@ -145,6 +157,8 @@ class Book {
             ?.map((e) => Track.fromJson(Map<String, dynamic>.from(e as Map)))
             .toList(),
         addedAt: j['added'] is int ? DateTime.fromMillisecondsSinceEpoch(j['added'] as int) : null,
+        genres: ((j['genres'] as List?) ?? const []).map((e) => e.toString()).toList(),
+        theme: j['theme'] as String?,
       );
 
   String encode() => jsonEncode(toJson());

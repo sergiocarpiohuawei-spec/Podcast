@@ -39,6 +39,9 @@ class GutenbergSource {
       author: authors,
       language: ((r['languages'] as List?) ?? []).join(', '),
       coverUrl: formats['image/jpeg']?.toString(),
+      genres: [
+        for (final x in [...(r['subjects'] as List? ?? []), ...(r['bookshelves'] as List? ?? [])]) x.toString(),
+      ],
       tracks: audio.isEmpty
           ? null
           : [for (final u in audio) Track(title: _fileTitle(u), uri: https(u))],

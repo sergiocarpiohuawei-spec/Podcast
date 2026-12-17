@@ -10,7 +10,7 @@ Descarga [`apk/PodCarp.apk`](apk/PodCarp.apk) en el móvil y ábrelo (Android pe
 
 Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar actualizaciones**. Si hay una versión nueva, sale un punto rojo en la pestaña Ajustes.
 
-## Funciones (v0.1)
+## Funciones (v0.2)
 - **Inicio**: Continuar escuchando (con aspa para quitar), Favoritos y Descubrir (más escuchados y añadidos recientemente en tu idioma).
 - **Buscar**: una búsqueda en las 3 fuentes y en tus carpetas. Los libros repetidos se juntan en uno (prioridad LibriVox). Filtro de idioma (español por defecto).
 - **Biblioteca**: tus carpetas, descargas y favoritos.
@@ -20,6 +20,9 @@ Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar a
 - **Auriculares Bluetooth**: 1 toque play/pausa, 2 toques adelante, 3 toques atrás. Se pausa al desconectarlos.
 - Etiquetas en las portadas: NUEVO, ✓ ESCUCHADO y barra de progreso.
 - Tema oscuro con rojo (como CarpioTV); en Ajustes se puede cambiar a claro o a Material You.
+- **Temáticas** (Novela, Aventuras, Misterio y crimen, Terror, Ciencia ficción y fantástico, Romance, Cuentos, Infantil, Poesía y teatro, Historia y biografía, Religión y filosofía, Humor): fila en Inicio, filtro en Buscar y agrupación en Biblioteca. En tus libros se toma de la etiqueta «género» del audio y se cambia con el lápiz.
+- **Marcadores**: botón en el reproductor que guarda el punto exacto con una nota opcional. Se ven en el reproductor y en la ficha del libro; al tocar uno, salta allí.
+- **Widget**: mantén pulsada la pantalla de inicio › Widgets › PodCarp. Muestra la portada, el capítulo y los botones ⟲15 · play/pausa · ⟳30. Si la app está cerrada, play la abre y continúa el último libro.
 
 ## Tus carpetas
 En **Biblioteca › Añadir carpeta** eliges la carpeta donde guardas los audiolibros. La primera vez Android pide el permiso «Acceso a todos los archivos».
@@ -51,16 +54,19 @@ GitHub Actions compila el APK en cada cambio del código (pestaña **Actions**) 
 lib/
   main.dart                 arranque, logo animado y pestañas
   models/book.dart          libro y capítulo
+  models/themes.dart        las 12 temáticas y cómo se detectan
   sources/                  LibriVox, Internet Archive, Gutenberg y carpetas locales
   services/
     app_state.dart          punto central: ajustes y servicios
     catalog.dart            búsqueda unificada y duplicados
     player.dart             reproductor, notificación, Bluetooth, temporizador
     downloads.dart          descargas sin conexión
+    home_widget.dart        datos para el widget de la pantalla de inicio
     updater.dart            actualizaciones desde GitHub
     db.dart                 base de datos (progreso, favoritos…)
   ui/                       pantallas
 android/app/src/main/kotlin/es/podcarp/app/MainActivity.kt   instalador de actualizaciones
+android/app/src/main/kotlin/es/podcarp/app/PodcarpWidget.kt  widget de la pantalla de inicio
 ```
 
 ## Avisos

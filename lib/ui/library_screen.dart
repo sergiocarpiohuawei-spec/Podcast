@@ -3,9 +3,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
+import '../models/themes.dart';
 import '../services/app_state.dart';
 import '../services/db.dart';
 import '../services/downloads.dart';
+import 'theme_icons.dart';
 import 'widgets/common.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -18,6 +20,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
   Map<String, Progress> progress = {};
   List<Book> favs = [];
   List<Map<String, Object?>> downloads = [];
+
+  /// Filtro de temática en «Mis carpetas»: null = todas, '' = sin temática.
+  String? themeFilter;
 
   @override
   void initState() {
@@ -96,10 +101,49 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 action: FilledButton.icon(onPressed: _addFolder, icon: const Icon(Icons.create_new_folder), label: const Text('Añadir carpeta')),
               );
             }
-            return RefreshIndicator(
-              onRefresh: app.rescan,
-              child: BookGrid(books: books, progress: progress),
-            );
+            // Temáticas presentes en tus libros, con cuántos hay de cada una.
+            final counts = <String, int>{};
+            var none = 0;
+            for (final b in books) {
+              final ts = themesOf(b);
+              if (ts.isEmpty) none++;
+              for (final t in ts) {
+                counts[t.id] = (counts[t.id] ?? 0) + 1;
+              }
+            }
+            final shown = themeFilter == null
+                ? books
+                : themeFilter!.isEmpty
+                    ? books.where((b) => themesOf(b).isEmpty).toList()
+                    : books.where((b) => bookHasTheme(b, themeFilter!)).toList();
+            Widget chip(String? id, String label, int n, IconData? icon) => Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: ChoiceChip(
+                    avatar: icon == null ? null : Icon(icon, size: 16),
+                    label: Text('$label ($n)'),
+                    selected: themeFilter == id,
+                    onSelected: (_) => setState(() => themeFilter = id),
+                  ),
+                );
+            return Column(children: [
+              if (counts.isNotEmpty)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: Row(children: [
+                    chip(null, 'Todos', books.length, null),
+                    for (final t in bookThemes)
+                      if (counts.containsKey(t.id)) chip(t.id, t.name, counts[t.id]!, themeIcon(t.id)),
+                    if (none > 0) chip('', 'Sin temática', none, Icons.help_outline),
+                  ]),
+                ),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: app.rescan,
+                  child: BookGrid(books: shown, progress: progress),
+                ),
+              ),
+            ]);
           },
         ),
       ),

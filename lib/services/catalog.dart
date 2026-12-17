@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import '../models/book.dart';
+import '../models/themes.dart';
 import '../sources/archive.dart';
 import '../sources/gutenberg.dart';
 import '../sources/librivox.dart';
@@ -27,14 +28,22 @@ class Catalog {
 
   /// Busca en todas las fuentes. Emite resultados según va respondiendo cada una
   /// (Gutenberg es lento y no debe hacer esperar a las demás). [pending] dice qué fuentes faltan.
-  Stream<SearchResult> search(String query, String lang, List<Book> localBooks) async* {
+  /// [themeId]: si no es null, solo libros de esa temática.
+  Stream<SearchResult> search(String query, String lang, List<Book> localBooks, {String? themeId}) async* {
     final errors = <String>[];
     final q = _norm(query);
-    final local = localBooks.where((b) => _norm('${b.title} ${b.author}').contains(q)).toList();
+    final theme = themeById(themeId);
+    bool inTheme(Book b) => theme == null || bookHasTheme(b, theme.id);
+    final local = localBooks.where((b) => _norm('${b.title} ${b.author}').contains(q) && inTheme(b)).toList();
     // Orden de prioridad para los duplicados: LibriVox, Archive, Gutenberg.
     final names = ['LibriVox', 'Internet Archive', 'Gutenberg'];
     final lists = List<List<Book>?>.filled(3, null);
-    final futures = [librivox.search(query, lang), archive.search(query, lang), gutenberg.search(query, lang)];
+    // Archive filtra por tema en el servidor; LibriVox y Gutenberg se filtran aquí con sus géneros.
+    final futures = [
+      librivox.search(query, lang).then((l) => l.where(inTheme).toList()),
+      archive.search(query, lang, themeTerms: theme?.archiveTerms),
+      gutenberg.search(query, lang).then((l) => l.where(inTheme).toList()),
+    ];
 
     final controller = StreamController<int>();
     var remaining = futures.length;
@@ -91,6 +100,13 @@ class Catalog {
       case BookSource.gutenberg:
         return gutenberg.details(b);
     }
+  }
+
+  /// Libros de una temática en el idioma elegido (los más escuchados primero).
+  Future<List<Book>> byTheme(String themeId, String lang, {int page = 1}) async {
+    final t = themeById(themeId);
+    if (t == null) return [];
+    return archive.byTheme(t.archiveTerms, lang, page: page);
   }
 
   /// Para «Descubrir»: más escuchados y recientes en el idioma elegido.

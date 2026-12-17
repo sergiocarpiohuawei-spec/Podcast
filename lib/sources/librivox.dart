@@ -77,6 +77,7 @@ class LibriVoxSource {
           : (ia.isNotEmpty ? 'https://archive.org/services/img/${Uri.parse(ia).pathSegments.last}' : null),
       totalTime: parseDuration(b['totaltimesecs']),
       tracks: tracks.isEmpty ? null : tracks,
+      genres: [for (final g in (b['genres'] as List? ?? [])) if (g is Map && g['name'] != null) g['name'].toString()],
     );
   }
 }

@@ -29,6 +29,35 @@ class MainActivity : AudioServiceActivity() {
                     }
                 } else result.notImplemented()
             }
+        // Widget: la app envía lo que suena; y al abrir desde el widget se pregunta si hay que continuar.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "es.podcarp.app/widget")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "update" -> {
+                        @Suppress("UNCHECKED_CAST")
+                        PodcarpWidget.save(this, call.arguments as Map<String, Any?>)
+                        result.success(null)
+                    }
+                    "takeLaunchAction" -> {
+                        val a = intent?.getStringExtra(PodcarpWidget.EXTRA_LAUNCH)
+                        intent?.removeExtra(PodcarpWidget.EXTRA_LAUNCH)
+                        result.success(a)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    // Si la app ya estaba abierta y se pulsa play en el widget (con la app cerrada en segundo plano).
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getStringExtra(PodcarpWidget.EXTRA_LAUNCH) == "resume") {
+            flutterEngine?.dartExecutor?.binaryMessenger?.let {
+                MethodChannel(it, "es.podcarp.app/widget").invokeMethod("resume", null)
+            }
+            intent.removeExtra(PodcarpWidget.EXTRA_LAUNCH)
+        }
     }
 }
 

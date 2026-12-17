@@ -9,6 +9,7 @@ import '../models/book.dart';
 import '../services/app_state.dart';
 import '../services/catalog.dart';
 import '../services/player.dart';
+import 'bookmarks.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 
@@ -38,13 +39,18 @@ class PlayerScreen extends StatelessWidget {
             Positioned.fill(child: ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 40, sigmaY: 40), child: CoverImage(book))),
             Positioned.fill(child: Container(color: Colors.black.withValues(alpha: 0.6))),
             SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(children: [
-                  const Spacer(),
-                  AspectRatio(
-                    aspectRatio: 1,
-                    child: ClipRRect(borderRadius: BorderRadius.circular(16), child: CoverImage(book)),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                children: [
+                  Center(
+                    child: SizedBox(
+                      // La portada se ajusta para que los controles quepan sin desplazar.
+                      width: (MediaQuery.sizeOf(context).height * 0.36).clamp(160.0, MediaQuery.sizeOf(context).width - 48),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: ClipRRect(borderRadius: BorderRadius.circular(16), child: CoverImage(book)),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 20),
                   Text(book.title, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -69,8 +75,18 @@ class PlayerScreen extends StatelessWidget {
                   const _Controls(),
                   const SizedBox(height: 16),
                   const _ExtraButtons(),
-                  const Spacer(),
-                ]),
+                  const SizedBox(height: 12),
+                  // Marcadores del libro (los 3 primeros; el resto en «Ver todos»).
+                  Theme(
+                    data: Theme.of(context).copyWith(listTileTheme: const ListTileThemeData(textColor: Colors.white, iconColor: Colors.white70)),
+                    child: Material(
+                      color: Colors.white.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(12),
+                      clipBehavior: Clip.antiAlias,
+                      child: BookmarkList(book: book, maxItems: 3, dense: true),
+                    ),
+                  ),
+                ],
               ),
             ),
           ]),
@@ -187,30 +203,31 @@ class _ExtraButtons extends StatelessWidget {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
       ValueListenableBuilder<double>(
         valueListenable: app.speed,
-        builder: (_, v, _) => TextButton.icon(
-          style: TextButton.styleFrom(foregroundColor: Colors.white),
-          onPressed: () => _speedSheet(context),
-          icon: const Icon(Icons.speed),
-          label: Text('${_fmtSpeed(v)}x'),
-        ),
+        builder: (_, v, _) => _vButton(Icons.speed, '${_fmtSpeed(v)}x', () => _speedSheet(context)),
       ),
       ValueListenableBuilder<SleepTimerState>(
         valueListenable: app.player.sleepTimer,
-        builder: (_, st, _) => TextButton.icon(
-          style: TextButton.styleFrom(foregroundColor: st.active ? accent : Colors.white),
-          onPressed: () => _sleepSheet(context),
-          icon: const Icon(Icons.bedtime_outlined),
-          label: _SleepLabel(st),
-        ),
+        builder: (_, st, _) => _vButton(Icons.bedtime_outlined, null, () => _sleepSheet(context),
+            color: st.active ? accent : Colors.white, label: _SleepLabel(st)),
       ),
-      TextButton.icon(
-        style: TextButton.styleFrom(foregroundColor: Colors.white),
-        onPressed: () => _chaptersSheet(context),
-        icon: const Icon(Icons.list),
-        label: const Text('Capítulos'),
-      ),
+      _vButton(Icons.bookmark_add_outlined, 'Marcador', () => addBookmarkFlow(context)),
+      _vButton(Icons.list, 'Capítulos', () => _chaptersSheet(context)),
     ]);
   }
+
+  /// Botón con icono arriba y texto debajo.
+  static Widget _vButton(IconData icon, String? text, VoidCallback onTap, {Color color = Colors.white, Widget? label}) => InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, color: color),
+            const SizedBox(height: 2),
+            DefaultTextStyle(style: TextStyle(color: color, fontSize: 12), child: label ?? Text(text ?? '')),
+          ]),
+        ),
+      );
 
   static String _fmtSpeed(double v) => v == v.roundToDouble() ? v.toStringAsFixed(1) : v.toString();
 

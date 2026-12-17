@@ -35,7 +35,11 @@ class Db {
   Future<void> open() async {
     _db = await openDatabase(
       p.join(await getDatabasesPath(), 'podcarp.db'),
-      version: 1,
+      version: 2,
+      // v0.2: temática editable y marcadores. onUpgrade añade lo nuevo sin borrar nada.
+      onUpgrade: (db, oldV, _) async {
+        if (oldV < 2) await _createV2(db);
+      },
       onCreate: (db, _) async {
         await db.execute('CREATE TABLE settings(k TEXT PRIMARY KEY, v TEXT)');
         await db.execute('CREATE TABLE folders(path TEXT PRIMARY KEY)');
@@ -44,8 +48,14 @@ class Db {
         await db.execute('CREATE TABLE progress(id TEXT PRIMARY KEY, json TEXT, track INTEGER, pos INTEGER, updated INTEGER, finished INTEGER, hidden INTEGER DEFAULT 0)');
         await db.execute('CREATE TABLE favorites(id TEXT PRIMARY KEY, json TEXT, added INTEGER)');
         await db.execute('CREATE TABLE downloads(id TEXT PRIMARY KEY, json TEXT, dir TEXT, done INTEGER, total INTEGER, bytes INTEGER, added INTEGER)');
+        await _createV2(db);
       },
     );
+  }
+
+  static Future<void> _createV2(Database db) async {
+    await db.execute('ALTER TABLE overrides ADD COLUMN theme TEXT');
+    await db.execute('CREATE TABLE bookmarks(id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT, json TEXT, track INTEGER, pos INTEGER, note TEXT, created INTEGER)');
   }
 
   // ---------- Ajustes ----------
@@ -74,6 +84,7 @@ class Db {
       if (o != null) {
         if ((o['title'] as String?)?.isNotEmpty == true) b.title = o['title'] as String;
         if ((o['author'] as String?)?.isNotEmpty == true) b.author = o['author'] as String;
+        if ((o['theme'] as String?)?.isNotEmpty == true) b.theme = o['theme'] as String;
       }
       return b;
     }).toList();
@@ -87,9 +98,10 @@ class Db {
     await batch.commit(noResult: true);
   }
 
-  /// Cambia a mano el título o el autor de un libro local.
-  Future<void> setOverride(String id, String title, String author) => _db.insert(
-      'overrides', {'id': id, 'title': title, 'author': author},
+  /// Cambia a mano el título, el autor o la temática de un libro local.
+  /// [theme] vacío = automática (según la etiqueta «género» del audio).
+  Future<void> setOverride(String id, String title, String author, String theme) => _db.insert(
+      'overrides', {'id': id, 'title': title, 'author': author, 'theme': theme},
       conflictAlgorithm: ConflictAlgorithm.replace);
 
   // ---------- Progreso ----------
@@ -168,4 +180,45 @@ class Db {
   }
 
   Future<void> deleteDownload(String id) => _db.delete('downloads', where: 'id = ?', whereArgs: [id]);
+
+  // ---------- Marcadores ----------
+  Future<int> addBookmark(Book b, int track, Duration pos, String note) => _db.insert('bookmarks', {
+        'book_id': b.id,
+        'json': b.encode(),
+        'track': track,
+        'pos': pos.inMilliseconds,
+        'note': note,
+        'created': DateTime.now().millisecondsSinceEpoch,
+      });
+
+  /// Marcadores de un libro, en orden de escucha.
+  Future<List<Bookmark>> bookmarks(String bookId) async {
+    final rows = await _db.query('bookmarks', where: 'book_id = ?', whereArgs: [bookId], orderBy: 'track, pos');
+    return rows.map(Bookmark.fromRow).toList();
+  }
+
+  Future<void> updateBookmarkNote(int id, String note) =>
+      _db.update('bookmarks', {'note': note}, where: 'id = ?', whereArgs: [id]);
+
+  Future<void> deleteBookmark(int id) => _db.delete('bookmarks', where: 'id = ?', whereArgs: [id]);
+}
+
+/// Un punto guardado de un libro, con nota opcional.
+class Bookmark {
+  Bookmark({required this.id, required this.book, required this.track, required this.position, required this.note, required this.created});
+  final int id;
+  final Book book;
+  final int track;
+  final Duration position;
+  final String note;
+  final DateTime created;
+
+  static Bookmark fromRow(Map<String, Object?> r) => Bookmark(
+        id: r['id'] as int,
+        book: Book.decode(r['json'] as String),
+        track: r['track'] as int,
+        position: Duration(milliseconds: r['pos'] as int),
+        note: (r['note'] as String?) ?? '',
+        created: DateTime.fromMillisecondsSinceEpoch(r['created'] as int),
+      );
 }

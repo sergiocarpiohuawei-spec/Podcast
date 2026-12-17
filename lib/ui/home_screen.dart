@@ -3,9 +3,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
+import '../models/themes.dart';
 import '../services/app_state.dart';
 import '../services/db.dart';
 import 'theme.dart';
+import 'theme_icons.dart';
+import 'theme_screen.dart';
 import 'widgets/common.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -69,7 +72,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: RefreshIndicator(
         onRefresh: () async {
@@ -108,6 +110,8 @@ class _HomeScreenState extends State<HomeScreen> {
             const SliverToBoxAdapter(child: SectionTitle('Favoritos')),
             SliverToBoxAdapter(child: _Row(books: favs, progress: progress)),
           ],
+          const SliverToBoxAdapter(child: SectionTitle('Temáticas')),
+          const SliverToBoxAdapter(child: ThemeChips()),
           SliverToBoxAdapter(
             child: SectionTitle(
               'Descubrir',
@@ -131,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SliverToBoxAdapter(child: _SubTitle('Añadidos recientemente')),
             SliverToBoxAdapter(child: _Row(books: recent, progress: progress)),
           ],
-          SliverToBoxAdapter(child: SizedBox(height: 24 + top * 0)),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ]),
       ),
     );
@@ -250,4 +254,35 @@ Future<void> pickLanguage(BuildContext context) async {
     ),
   );
   if (code != null) await app.setLanguage(code);
+}
+
+/// Temáticas en dos filas que se desplazan de lado. Al tocar una se abre su lista.
+class ThemeChips extends StatelessWidget {
+  const ThemeChips({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final half = (bookThemes.length / 2).ceil();
+    Widget row(List<BookTheme> list) => Row(children: [
+          for (final t in list)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ActionChip(
+                avatar: Icon(themeIcon(t.id), size: 18, color: accent),
+                label: Text(t.name),
+                shape: const StadiumBorder(),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ThemeScreen(themeId: t.id))),
+              ),
+            ),
+        ]);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        row(bookThemes.sublist(0, half)),
+        const SizedBox(height: 6),
+        row(bookThemes.sublist(half)),
+      ]),
+    );
+  }
 }

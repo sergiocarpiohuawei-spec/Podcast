@@ -12,6 +12,7 @@ import '../sources/local_library.dart';
 import 'catalog.dart';
 import 'db.dart';
 import 'downloads.dart';
+import 'home_widget.dart';
 import 'player.dart';
 import 'updater.dart';
 
@@ -27,6 +28,7 @@ class AppState {
   final library = LocalLibrary();
   late final Downloads downloads;
   late final PodcarpAudioHandler player;
+  late final HomeWidgetSync homeWidget;
 
   // Ajustes (se guardan en la base de datos al cambiarlos).
   final themeMode = ValueNotifier(ThemeMode.dark);
@@ -40,6 +42,7 @@ class AppState {
   final scanning = ValueNotifier<String?>(null); // nombre del libro que se escanea
   final updateAvailable = ValueNotifier<UpdateInfo?>(null);
   final favoritesChanged = ValueNotifier(0);
+  final bookmarksChanged = ValueNotifier(0);
 
   static Future<void> init() async {
     final a = AppState._();
@@ -58,10 +61,18 @@ class AppState {
         fastForwardInterval: Duration(seconds: 30),
       ),
     );
+    a.homeWidget = HomeWidgetSync(a.db, a.player);
+    a.player.onResumeLast = a.resumeLast;
+    a.player.onStateChanged = a.homeWidget.update;
+    a.player.currentBook.addListener(a.homeWidget.update);
     await a._loadSettings();
     a.localBooks.value = await a.db.localBooks();
     a.folders.value = await a.db.folders();
     await a.updater.init();
+    a.homeWidget.update();
+    HomeWidgetSync.listen(a.resumeLast);
+    // Si se abrió desde el play del widget, continúa el último libro.
+    if (await HomeWidgetSync.takeLaunchAction() == 'resume') a.resumeLast();
     // Comprobación silenciosa de actualizaciones (punto rojo en Ajustes).
     a.updater.check().then((u) {
       if (u.versionCode > a.updater.currentCode) a.updateAvailable.value = u;
@@ -155,8 +166,9 @@ class AppState {
     }
   }
 
-  Future<void> editLocalBook(Book b, String title, String author) async {
-    await db.setOverride(b.id, title, author);
+  /// [theme]: id de la temática, o vacío para «automática».
+  Future<void> editLocalBook(Book b, String title, String author, String theme) async {
+    await db.setOverride(b.id, title, author, theme);
     localBooks.value = await db.localBooks();
   }
 
@@ -175,6 +187,35 @@ class AppState {
       await player.playBook(full, localFiles: files);
     }
     await player.setSpeed(speed.value);
+  }
+
+  /// Salta a un punto exacto (marcadores).
+  Future<void> playAt(Book book, int track, Duration position) async {
+    final full = (book.tracks?.isNotEmpty ?? false) ? book : await catalog.details(book);
+    final cur = player.currentBook.value;
+    if (cur?.id == full.id) {
+      await player.player.seek(position, index: track);
+      await player.play();
+      return;
+    }
+    await player.playBook(full, track: track, position: position, localFiles: await downloads.localFiles(full));
+    await player.setSpeed(speed.value);
+  }
+
+  /// Continúa el último libro escuchado (play del widget o de los auriculares sin nada cargado).
+  Future<void> resumeLast() async {
+    final last = await db.continueListening();
+    if (last.isNotEmpty) await play(last.first.book);
+  }
+
+  /// Guarda un marcador en el punto actual. Devuelve su id (para añadir la nota después).
+  Future<int?> addBookmarkHere(String note) async {
+    final b = player.currentBook.value;
+    final i = player.player.currentIndex;
+    if (b == null || i == null) return null;
+    final id = await db.addBookmark(b, i, player.player.position, note);
+    bookmarksChanged.value++;
+    return id;
   }
 
   Future<void> toggleFavorite(Book b) async {

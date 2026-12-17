@@ -2,10 +2,13 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../models/themes.dart';
 import '../services/app_state.dart';
 import '../services/catalog.dart';
 import '../services/db.dart';
 import 'home_screen.dart' show languageName, pickLanguage;
+import 'theme.dart';
+import 'theme_icons.dart';
 import 'widgets/common.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -20,6 +23,39 @@ class _SearchScreenState extends State<SearchScreen> {
   Map<String, Progress> progress = {};
   bool loading = false;
   int _searchId = 0;
+
+  /// Temática elegida para filtrar (null = todas).
+  String? themeId;
+
+  Future<void> _pickTheme() async {
+    final v = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Padding(padding: EdgeInsets.all(16), child: Text('Temática', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+            ListTile(
+              leading: const Icon(Icons.all_inclusive),
+              title: const Text('Todas'),
+              trailing: themeId == null ? const Icon(Icons.check, color: accent) : null,
+              onTap: () => Navigator.pop(c, ''),
+            ),
+            for (final t in bookThemes)
+              ListTile(
+                leading: Icon(themeIcon(t.id)),
+                title: Text(t.name),
+                trailing: themeId == t.id ? const Icon(Icons.check, color: accent) : null,
+                onTap: () => Navigator.pop(c, t.id),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (v == null) return;
+    setState(() => themeId = v.isEmpty ? null : v);
+    _search();
+  }
 
   @override
   void initState() {
@@ -40,7 +76,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final id = ++_searchId;
     setState(() => loading = true);
     progress = await app.db.allProgress();
-    await for (final r in app.catalog.search(q, app.language.value, app.localBooks.value)) {
+    await for (final r in app.catalog.search(q, app.language.value, app.localBooks.value, themeId: themeId)) {
       if (!mounted || id != _searchId) return; // llegó una búsqueda más nueva
       setState(() {
         result = r;
@@ -82,12 +118,27 @@ class _SearchScreenState extends State<SearchScreen> {
               valueListenable: app.language,
               builder: (_, lang, _) => ActionChip(
                 avatar: const Icon(Icons.translate, size: 16),
-                label: Text('Idioma: ${languageName(lang)}'),
+                label: Text(languageName(lang)),
                 onPressed: () => pickLanguage(context),
               ),
             ),
-            const Spacer(),
-            if (result != null) Text('${result!.books.length} resultados', style: const TextStyle(fontSize: 12)),
+            const SizedBox(width: 8),
+            Flexible(
+              child: themeId == null
+                  ? ActionChip(avatar: const Icon(Icons.category_outlined, size: 16), label: const Text('Temática'), onPressed: _pickTheme)
+                  : InputChip(
+                      avatar: Icon(themeIcon(themeId!), size: 16),
+                      label: Text(themeById(themeId)!.name, overflow: TextOverflow.ellipsis),
+                      selected: true,
+                      onPressed: _pickTheme,
+                      onDeleted: () {
+                        setState(() => themeId = null);
+                        _search();
+                      },
+                    ),
+            ),
+            const SizedBox(width: 8),
+            if (result != null) Text('${result!.books.length}', style: const TextStyle(fontSize: 12)),
           ]),
         ),
         if (loading) const LinearProgressIndicator(),

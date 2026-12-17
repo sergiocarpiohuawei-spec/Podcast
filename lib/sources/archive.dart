@@ -9,11 +9,19 @@ class ArchiveSource {
   /// Solo audiolibros: la colección de LibriVox y la de audiolibros y poesía.
   static const _collections = 'collection:(librivoxaudio OR audio_bookspoetry)';
 
-  Future<List<Book>> search(String query, String lang) async {
+  /// [themeTerms]: si se filtra por temática, solo libros con esos temas.
+  Future<List<Book>> search(String query, String lang, {List<String>? themeTerms}) async {
     final q = query.trim().replaceAll(RegExp(r'[^\p{L}\p{N}\s]', unicode: true), ' ').trim();
     if (q.isEmpty) return [];
-    return _advanced('($q) AND mediatype:audio AND $_collections${_langClause(lang)}', rows: 40);
+    return _advanced('($q) AND mediatype:audio AND $_collections${_langClause(lang)}${_themeClause(themeTerms)}', rows: 40);
   }
+
+  /// Libros de una temática (los más escuchados primero), por páginas.
+  Future<List<Book>> byTheme(List<String> themeTerms, String lang, {int page = 1}) =>
+      _advanced('mediatype:audio AND $_collections${_langClause(lang)}${_themeClause(themeTerms)}', rows: 45, page: page);
+
+  String _themeClause(List<String>? terms) =>
+      terms == null || terms.isEmpty ? '' : ' AND subject:(${terms.join(' OR ')})';
 
   /// Libros más escuchados en un idioma (para «Descubrir»).
   Future<List<Book>> popular(String lang, {int page = 1}) =>
@@ -32,7 +40,7 @@ class ArchiveSource {
   Future<List<Book>> _advanced(String q, {int rows = 30, int page = 1, String sort = 'downloads desc'}) async {
     final url = Uri.parse('https://archive.org/advancedsearch.php').replace(queryParameters: {
       'q': q,
-      'fl[]': ['identifier', 'title', 'creator', 'language', 'description', 'addeddate'],
+      'fl[]': ['identifier', 'title', 'creator', 'language', 'description', 'addeddate', 'subject'],
       'sort[]': sort,
       'rows': '$rows',
       'page': '$page',
@@ -52,6 +60,7 @@ class ArchiveSource {
           archiveId: d['identifier'].toString(),
           coverUrl: 'https://archive.org/services/img/${d['identifier']}',
           addedAt: DateTime.tryParse(asText(d['addeddate'])),
+          genres: _subjects(d['subject']),
         ),
     ];
   }
@@ -97,6 +106,16 @@ class ArchiveSource {
       totalTime: total == Duration.zero ? null : total,
     );
   }
+}
+
+/// Archive da los temas como texto o lista, a veces separados por «;».
+List<String> _subjects(Object? v) {
+  final list = v is List ? v.map((e) => e.toString()) : (v == null ? const <String>[] : [v.toString()]);
+  return [
+    for (final s in list)
+      for (final p in s.split(';'))
+        if (p.trim().isNotEmpty && !const {'librivox', 'audiobook', 'audiobooks', 'audiolibro'}.contains(p.trim().toLowerCase())) p.trim(),
+  ];
 }
 
 String _prettyName(String name) =>

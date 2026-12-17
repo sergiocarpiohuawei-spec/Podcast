@@ -39,6 +39,12 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
   /// Se llama cuando cambia el progreso guardado (para refrescar pantallas).
   final progressChanged = ValueNotifier<int>(0);
 
+  /// Qué hacer si se pulsa play sin libro cargado (widget, auriculares): continuar el último.
+  Future<void> Function()? onResumeLast;
+
+  /// Avisa al widget de la pantalla de inicio de cada cambio.
+  void Function()? onStateChanged;
+
   Timer? _saveTimer;
   Timer? _sleep;
 
@@ -141,7 +147,13 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   // ---------- Controles (los usan la app, la notificación y los auriculares) ----------
   @override
-  Future<void> play() => player.play();
+  Future<void> play() async {
+    if (currentBook.value == null) {
+      await onResumeLast?.call();
+      return;
+    }
+    await player.play();
+  }
 
   @override
   Future<void> pause() => player.pause();
@@ -226,8 +238,16 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
   }
 
   /// Envía el estado a la notificación y a la pantalla de bloqueo.
+  bool _lastPlaying = false;
+  int? _lastIdx;
+
   void _broadcastState() {
     final playing = player.playing;
+    if (playing != _lastPlaying || player.currentIndex != _lastIdx) {
+      _lastPlaying = playing;
+      _lastIdx = player.currentIndex;
+      onStateChanged?.call();
+    }
     playbackState.add(playbackState.value.copyWith(
       controls: [
         MediaControl.rewind,

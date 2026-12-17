@@ -58,3 +58,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Para que el widget controle el reproductor (MediaControllerCompat)
+    implementation("androidx.media:media:1.7.0")
+}

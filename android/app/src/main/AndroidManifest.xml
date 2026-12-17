@@ -55,6 +55,14 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
+        <!-- Widget de la pantalla de inicio -->
+        <receiver android:name=".PodcarpWidget" android:exported="false" android:label="PodCarp">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/podcarp_widget_info" />
+        </receiver>
+        <receiver android:name=".WidgetActionReceiver" android:exported="false" />
         <!-- Resultado de la instalación de actualizaciones -->
         <receiver android:name=".InstallReceiver" android:exported="false" />
         <!-- Don't delete the meta-data below.

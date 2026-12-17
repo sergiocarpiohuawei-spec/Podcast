@@ -83,6 +83,7 @@ class LocalLibrary {
       tracks: tracks,
       totalTime: _sum(tracks),
       addedAt: stat.modified,
+      genres: first?.genres ?? const [],
     );
   }
 
@@ -116,6 +117,7 @@ class LocalLibrary {
       tracks: tracks,
       totalTime: m?.duration ?? _sum(tracks),
       addedAt: stat.modified,
+      genres: m?.genres ?? const [],
     );
   }
 

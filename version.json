@@ -1,8 +1,13 @@
 {
-  "versionCode": 1,
-  "versionName": "0.1.0",
-  "notes": "Primera versión: LibriVox, Internet Archive y Gutenberg en una sola búsqueda, tus carpetas de audiolibros, reproductor con velocidad, saltos, temporizador y capítulos, descargas sin conexión, favoritos y continuar escuchando.",
+  "versionCode": 2,
+  "versionName": "0.2.0",
+  "notes": "Temáticas: 12 temas (Misterio, Aventuras, Infantil…) en Inicio, como filtro en Buscar y para agrupar tus libros en Biblioteca; en tus libros se detecta del audio y se puede cambiar con el lápiz. Marcadores con nota en el reproductor y en la ficha del libro. Widget para la pantalla de inicio con portada, play/pausa y saltos de 15 y 30 s. Si pulsas play sin nada cargado (widget o auriculares), continúa el último libro.",
   "history": [
+    {
+      "code": 2,
+      "name": "0.2.0",
+      "notes": "Temáticas: 12 temas (Misterio, Aventuras, Infantil…) en Inicio, como filtro en Buscar y para agrupar tus libros en Biblioteca; en tus libros se detecta del audio y se puede cambiar con el lápiz. Marcadores con nota en el reproductor y en la ficha del libro. Widget para la pantalla de inicio con portada, play/pausa y saltos de 15 y 30 s. Si pulsas play sin nada cargado (widget o auriculares), continúa el último libro."
+    },
     {
       "code": 1,
       "name": "0.1.0",

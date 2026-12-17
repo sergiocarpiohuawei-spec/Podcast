@@ -6,11 +6,14 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
+import '../models/themes.dart';
 import '../services/app_state.dart';
 import '../services/catalog.dart';
 import '../services/db.dart';
 import '../services/downloads.dart';
+import 'bookmarks.dart';
 import 'player_screen.dart';
+import 'theme_screen.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 
@@ -115,25 +118,46 @@ class _BookScreenState extends State<BookScreen> {
 
   Future<void> _edit() async {
     final t = TextEditingController(text: book.title), a = TextEditingController(text: book.author);
+    var theme = book.theme ?? '';
+    // Temática que se pondría sola según la etiqueta «género» del audio.
+    final auto = themesOf(Book(id: '', source: book.source, title: '', genres: book.genres));
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Editar datos'),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          TextField(controller: t, decoration: const InputDecoration(labelText: 'Título')),
-          TextField(controller: a, decoration: const InputDecoration(labelText: 'Autor')),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Guardar')),
-        ],
+      builder: (c) => StatefulBuilder(
+        builder: (c, setD) => AlertDialog(
+          title: const Text('Editar datos'),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: t, decoration: const InputDecoration(labelText: 'Título')),
+            TextField(controller: a, decoration: const InputDecoration(labelText: 'Autor')),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: theme,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: 'Temática'),
+              items: [
+                DropdownMenuItem(
+                  value: '',
+                  child: Text(auto.isEmpty ? 'Automática (sin detectar)' : 'Automática (${auto.map((x) => x.name).join(', ')})',
+                      overflow: TextOverflow.ellipsis),
+                ),
+                for (final th in bookThemes) DropdownMenuItem(value: th.id, child: Text(th.name)),
+              ],
+              onChanged: (v) => setD(() => theme = v ?? ''),
+            ),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Guardar')),
+          ],
+        ),
       ),
     );
     if (ok == true) {
-      await app.editLocalBook(book, t.text.trim(), a.text.trim());
+      await app.editLocalBook(book, t.text.trim(), a.text.trim(), theme);
       setState(() {
         book.title = t.text.trim();
         book.author = a.text.trim();
+        book.theme = theme.isEmpty ? null : theme;
       });
     }
   }
@@ -212,6 +236,18 @@ class _BookScreenState extends State<BookScreen> {
                   if (downloaded.isNotEmpty && downloaded.length == tracks.length) const Tag('DESCARGADO', color: Color(0xFF2E7D32)),
                   if (progress?.finished ?? false) const Tag('✓ ESCUCHADO', color: Color(0xFF2E7D32)),
                 ]),
+                if (themesOf(book).isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Wrap(spacing: 6, runSpacing: 6, alignment: WrapAlignment.center, children: [
+                      for (final th in themesOf(book))
+                        ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(th.name, style: const TextStyle(fontSize: 12)),
+                          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ThemeScreen(themeId: th.id))),
+                        ),
+                    ]),
+                  ),
               ]),
             ),
             const SizedBox(height: 16),
@@ -228,6 +264,18 @@ class _BookScreenState extends State<BookScreen> {
                       overflow: descExpanded ? null : TextOverflow.ellipsis, style: TextStyle(color: cs.onSurface.withValues(alpha: 0.8))),
                 ),
               ),
+            ValueListenableBuilder(
+              valueListenable: app.bookmarksChanged,
+              builder: (_, _, _) => FutureBuilder(
+                future: app.db.bookmarks(book.id),
+                builder: (_, snap) => (snap.data?.isEmpty ?? true)
+                    ? const SizedBox.shrink()
+                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        const SectionTitle('Marcadores'),
+                        BookmarkList(book: book, dense: true),
+                      ]),
+              ),
+            ),
             const SectionTitle('Capítulos'),
             if (loading) const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
             if (error != null) Padding(padding: const EdgeInsets.all(20), child: Text(error!)),
