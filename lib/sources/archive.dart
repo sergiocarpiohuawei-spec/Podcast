@@ -9,27 +9,43 @@ class ArchiveSource {
   /// Solo audiolibros: la colección de LibriVox y la de audiolibros y poesía.
   static const _collections = 'collection:(librivoxaudio OR audio_bookspoetry)';
 
+  /// Audios subidos por particulares fuera de esas colecciones pero marcados como
+  /// audiolibro: en español duplican el catálogo.
+  static const _spanishTags = 'subject:(audiolibro OR audiolibros OR "audio libro" OR audiocuento OR audiocuentos)'
+      ' OR title:(audiolibro OR audiolibros OR audiocuento)';
+
+  /// Qué audios cuentan como audiolibro en un idioma.
+  /// [loose]: en las búsquedas también los que no indican idioma (casi todos están en
+  /// español; en «Descubrir» no, porque se cuelan cuentos en italiano y archivos sueltos).
+  String _scope(String lang, {bool loose = false}) {
+    if (lang == 'es') {
+      final strict = '($_collections OR $_spanishTags)${_langClause(lang)}';
+      return loose ? '($strict) OR (($_spanishTags) AND NOT language:[* TO *])' : strict;
+    }
+    return '$_collections${_langClause(lang)}';
+  }
+
   /// [themeTerms]: si se filtra por temática, solo libros con esos temas.
   Future<List<Book>> search(String query, String lang, {List<String>? themeTerms}) async {
     final q = query.trim().replaceAll(RegExp(r'[^\p{L}\p{N}\s]', unicode: true), ' ').trim();
     if (q.isEmpty) return [];
-    return _advanced('($q) AND mediatype:audio AND $_collections${_langClause(lang)}${_themeClause(themeTerms)}', rows: 40);
+    return _advanced('($q) AND mediatype:audio AND (${_scope(lang, loose: true)})${_themeClause(themeTerms)}', rows: 40);
   }
 
   /// Libros de una temática (los más escuchados primero), por páginas.
   Future<List<Book>> byTheme(List<String> themeTerms, String lang, {int page = 1}) =>
-      _advanced('mediatype:audio AND $_collections${_langClause(lang)}${_themeClause(themeTerms)}', rows: 45, page: page);
+      _advanced('mediatype:audio AND (${_scope(lang)})${_themeClause(themeTerms)}', rows: 45, page: page);
 
   String _themeClause(List<String>? terms) =>
       terms == null || terms.isEmpty ? '' : ' AND subject:(${terms.join(' OR ')})';
 
   /// Libros más escuchados en un idioma (para «Descubrir»).
   Future<List<Book>> popular(String lang, {int page = 1}) =>
-      _advanced('mediatype:audio AND $_collections${_langClause(lang)}', rows: 30, page: page);
+      _advanced('mediatype:audio AND (${_scope(lang)})', rows: 30, page: page);
 
   /// Añadidos recientemente.
   Future<List<Book>> recent(String lang) =>
-      _advanced('mediatype:audio AND $_collections${_langClause(lang)}', rows: 30, sort: 'addeddate desc');
+      _advanced('mediatype:audio AND (${_scope(lang)})', rows: 30, sort: 'addeddate desc');
 
   String _langClause(String lang) {
     if (lang == 'all') return '';

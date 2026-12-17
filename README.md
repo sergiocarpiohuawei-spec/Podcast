@@ -3,14 +3,14 @@
 # PodCarp
 
 App de audiolibros para Android (12 o superior), hecha con Flutter.
-Reúne en una sola búsqueda los audiolibros libres de **LibriVox**, **Internet Archive** y **Project Gutenberg**, y también los que tengas en carpetas del móvil.
+Reúne en una sola búsqueda los audiolibros libres de **LibriVox**, **Internet Archive** y **Project Gutenberg**, los **podcasts de audiolibros**, cientos de **clásicos en texto leídos por la voz del móvil** y los libros que tengas en carpetas del móvil.
 
 ## Instalar
 Descarga [`apk/PodCarp.apk`](apk/PodCarp.apk) en el móvil y ábrelo (Android pedirá permitir instalar apps de «orígenes desconocidos»).
 
 Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar actualizaciones**. Si hay una versión nueva, sale un punto rojo en la pestaña Ajustes.
 
-## Funciones (v0.2)
+## Funciones (v0.3)
 - **Inicio**: Continuar escuchando (con aspa para quitar), Favoritos y Descubrir (más escuchados y añadidos recientemente en tu idioma).
 - **Buscar**: una búsqueda en las 3 fuentes y en tus carpetas. Los libros repetidos se juntan en uno (prioridad LibriVox). Filtro de idioma (español por defecto).
 - **Biblioteca**: tus carpetas, descargas y favoritos.
@@ -19,6 +19,9 @@ Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar a
 - Sigue sonando con la pantalla apagada, con controles en la notificación y la pantalla de bloqueo.
 - **Auriculares Bluetooth**: 1 toque play/pausa, 2 toques adelante, 3 toques atrás. Se pausa al desconectarlos.
 - Etiquetas en las portadas: NUEVO, ✓ ESCUCHADO y barra de progreso.
+- **Podcasts de audiolibros** (catálogo de podcasts de Apple): libros enteros leídos por personas, un capítulo por episodio.
+- **Voz del móvil**: clásicos de Gutenberg en texto (Cervantes, Galdós, Bécquer…) leídos por la voz de Android. El texto se parte en trozos de unos 4 minutos que se convierten en audio justo antes de sonar, así funcionan la velocidad, los marcadores, el widget y el temporizador. La voz se elige y se prueba en **Ajustes › Voz del móvil**, donde también se abren los ajustes de Android para descargar voces más naturales.
+- **Filtro «Lectura»** en Buscar: leídos por personas, por la voz de Android o todos.
 - Tema oscuro con rojo (como CarpioTV); en Ajustes se puede cambiar a claro o a Material You.
 - **Temáticas** (Novela, Aventuras, Misterio y crimen, Terror, Ciencia ficción y fantástico, Romance, Cuentos, Infantil, Poesía y teatro, Historia y biografía, Religión y filosofía, Humor): fila en Inicio, filtro en Buscar y agrupación en Biblioteca. En tus libros se toma de la etiqueta «género» del audio y se cambia con el lápiz.
 - **Marcadores**: botón en el reproductor que guarda el punto exacto con una nota opcional. Se ven en el reproductor y en la ficha del libro; al tocar uno, salta allí.
@@ -55,11 +58,12 @@ lib/
   main.dart                 arranque, logo animado y pestañas
   models/book.dart          libro y capítulo
   models/themes.dart        las 12 temáticas y cómo se detectan
-  sources/                  LibriVox, Internet Archive, Gutenberg y carpetas locales
+  sources/                  LibriVox, Internet Archive, Gutenberg, podcasts, voz del móvil y carpetas locales
   services/
     app_state.dart          punto central: ajustes y servicios
     catalog.dart            búsqueda unificada y duplicados
     player.dart             reproductor, notificación, Bluetooth, temporizador
+    voice.dart              voz de Android: convierte el texto en audio por trozos
     downloads.dart          descargas sin conexión
     home_widget.dart        datos para el widget de la pantalla de inicio
     updater.dart            actualizaciones desde GitHub

@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/app_state.dart';
+import '../services/voice.dart' show VoiceInfo;
 import '../services/updater.dart';
 import 'home_screen.dart' show languageName, pickLanguage;
 import 'theme.dart';
@@ -54,6 +55,8 @@ class SettingsScreen extends StatelessWidget {
             onTap: () => pickLanguage(context),
           ),
         ),
+        const _Header('Voz del móvil'),
+        const _VoiceSection(),
         const _Header('Reproductor'),
         StatefulBuilder(
           builder: (context, setState) => Column(children: [
@@ -109,7 +112,8 @@ class SettingsScreen extends StatelessWidget {
         const ListTile(
           leading: Icon(Icons.info_outline),
           title: Text('Fuentes'),
-          subtitle: Text('Audiolibros de dominio público de LibriVox, Internet Archive y Project Gutenberg. Gracias a sus voluntarios.'),
+          subtitle: Text('Audiolibros de dominio público de LibriVox, Internet Archive y Project Gutenberg, y podcasts '
+              'de audiolibros del catálogo de Apple. Gracias a sus voluntarios.'),
         ),
         const SizedBox(height: 24),
       ]),
@@ -241,5 +245,106 @@ class _UpdateSectionState extends State<UpdateSection> {
         ),
       ]),
     );
+  }
+}
+
+/// Voz de Android para los libros en texto: elegirla, probarla y descargar voces mejores.
+class _VoiceSection extends StatefulWidget {
+  const _VoiceSection();
+  @override
+  State<_VoiceSection> createState() => _VoiceSectionState();
+}
+
+class _VoiceSectionState extends State<_VoiceSection> {
+  String? _label;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLabel();
+  }
+
+  Future<void> _loadLabel() async {
+    final name = app.player.voice.voiceName;
+    if (name == null) {
+      setState(() => _label = null);
+      return;
+    }
+    try {
+      final v = (await app.player.voice.voices(app.language.value)).where((v) => v.name == name).firstOrNull;
+      if (mounted) setState(() => _label = v?.label ?? name);
+    } catch (_) {}
+  }
+
+  Future<void> _pick() async {
+    final voices = await app.player.voice.voices(app.language.value).catchError((_) => <VoiceInfo>[]);
+    if (!mounted) return;
+    final current = app.player.voice.voiceName;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * 0.75),
+          child: ListView(shrinkWrap: true, children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Voz de lectura', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            if (voices.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Text('No hay voces de este idioma instaladas. Descárgalas con «Descargar voces más naturales».'),
+              ),
+            ListTile(
+              leading: const Icon(Icons.phone_android),
+              title: const Text('La voz del sistema'),
+              trailing: current == null ? const Icon(Icons.check, color: accent) : null,
+              onTap: () => Navigator.pop(c, ''),
+            ),
+            for (final v in voices)
+              ListTile(
+                leading: IconButton(
+                  icon: const Icon(Icons.play_circle_outline),
+                  tooltip: 'Probar',
+                  onPressed: () async {
+                    final old = app.player.voice.voiceName;
+                    app.player.voice.voiceName = v.name;
+                    await app.player.voice.sample(app.language.value);
+                    app.player.voice.voiceName = old;
+                  },
+                ),
+                title: Text(v.label),
+                trailing: current == v.name ? const Icon(Icons.check, color: accent) : null,
+                onTap: () => Navigator.pop(c, v.name),
+              ),
+          ]),
+        ),
+      ),
+    );
+    await app.player.voice.stopSample();
+    if (picked == null) return;
+    await app.setVoice(picked.isEmpty ? null : picked);
+    await _loadLabel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      ListTile(
+        leading: const Icon(Icons.record_voice_over_outlined),
+        title: const Text('Voz de lectura'),
+        subtitle: Text(_label ?? 'La voz del sistema'),
+        onTap: _pick,
+      ),
+      ListTile(
+        leading: const Icon(Icons.download_for_offline_outlined, color: accent),
+        title: const Text('Descargar voces más naturales'),
+        subtitle: const Text('Abre los ajustes de voz de Android. En «Servicios de voz de Google» › Instalar datos de voz › '
+            'Español (España) puedes descargar voces nuevas, menos metálicas. Luego elígela aquí arriba.'),
+        isThreeLine: true,
+        onTap: () => app.player.voice.openSystemSettings(),
+      ),
+    ]);
   }
 }

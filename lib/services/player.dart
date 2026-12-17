@@ -11,6 +11,7 @@ import 'package:just_audio/just_audio.dart';
 
 import '../models/book.dart';
 import 'db.dart';
+import 'voice.dart';
 
 /// Temporizador de apagado: minutos o «al final del capítulo».
 class SleepTimerState {
@@ -27,6 +28,13 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   final Db _db;
   final player = AudioPlayer();
+
+  /// Voz de Android para los libros de texto.
+  final voice = VoiceReader();
+
+  /// true mientras la voz prepara el primer trozo de un libro.
+  final preparingVoice = ValueNotifier(false);
+  bool _recovering = false;
 
   /// Libro que está sonando (null si no hay ninguno).
   final currentBook = ValueNotifier<Book?>(null);
@@ -54,7 +62,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     // Pausa al desconectar los auriculares.
     session.becomingNoisyEventStream.listen((_) => pause());
 
-    player.playbackEventStream.listen((_) => _broadcastState());
+    player.playbackEventStream.listen((_) => _broadcastState(), onError: (Object e, StackTrace st) => _onError());
     player.playingStream.listen((playing) {
       _broadcastState();
       if (playing) {
@@ -70,6 +78,8 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
       if (book == null || i == null) return;
       final q = queue.value;
       if (i < q.length) mediaItem.add(q[i]);
+      // Libros leídos por la voz: se preparan los trozos siguientes.
+      if (book.isVoice) voice.prepareAround(book, i);
       // Temporizador «al final del capítulo»: al empezar el siguiente, se pausa.
       if (sleepTimer.value.endOfChapter && _lastIndex != null && i != _lastIndex) {
         player.pause();
@@ -119,11 +129,22 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     queue.add(items);
     mediaItem.add(items[track.clamp(0, items.length - 1)]);
 
+    if (book.isVoice) {
+      // El primer trozo tiene que estar listo antes de empezar; el resto se prepara sonando.
+      preparingVoice.value = true;
+      final ok = await voice.ensure(book, track).whenComplete(() => preparingVoice.value = false);
+      if (!ok) throw Exception('La voz de Android no pudo leer el texto');
+      localFiles = {for (var i = 0; i < tracks.length; i++) i: await voice.audioPath(book, i)};
+      voice.prepareAround(book, track);
+    }
+
     final sources = <AudioSource>[];
     for (var i = 0; i < tracks.length; i++) {
       final t = tracks[i];
       final path = localFiles[i];
-      AudioSource src = path != null && File(path).existsSync()
+      AudioSource src = book.isVoice
+          ? AudioSource.file(path!)
+          : path != null && File(path).existsSync()
           ? AudioSource.file(path)
           : (t.isLocal ? AudioSource.file(t.uri) : AudioSource.uri(Uri.parse(t.uri)));
       if (t.clipStart != null) {
@@ -133,6 +154,20 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     }
     await player.setAudioSources(sources, initialIndex: track.clamp(0, sources.length - 1), initialPosition: position);
     play();
+  }
+
+  /// Si el reproductor llega a un trozo de voz que aún no está listo, espera y sigue.
+  Future<void> _onError() async {
+    final book = currentBook.value;
+    final i = player.currentIndex;
+    if (book == null || !book.isVoice || i == null || _recovering) return;
+    _recovering = true;
+    try {
+      if (await voice.ensure(book, i)) await playBook(book, track: i);
+    } catch (_) {
+    } finally {
+      _recovering = false;
+    }
   }
 
   /// Guarda dónde vas en la base de datos.

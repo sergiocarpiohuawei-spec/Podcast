@@ -1,7 +1,7 @@
 // Modelos de datos: un libro (Book) y cada pista que se puede reproducir (Track).
 //
-// Un libro puede venir de 4 fuentes: LibriVox, Internet Archive, Project
-// Gutenberg o de una carpeta del móvil. Todas se convierten a este mismo
+// Un libro puede venir de LibriVox, Internet Archive, Project Gutenberg, un
+// podcast de audiolibros, un texto leído por la voz de Android o una carpeta del móvil. Todas se convierten a este mismo
 // formato para que el resto de la app no tenga que saber de dónde viene.
 
 import 'dart:convert';
@@ -11,6 +11,8 @@ enum BookSource {
   librivox('LibriVox'),
   archive('Archive'),
   gutenberg('Gutenberg'),
+  podcast('Podcast'),
+  voice('Voz Android'),
   local('Local');
 
   const BookSource(this.label);
@@ -74,6 +76,7 @@ class Book {
     this.description,
     this.language,
     this.archiveId,
+    this.sourceUrl,
     this.totalTime,
     this.tracks,
     this.addedAt,
@@ -94,6 +97,9 @@ class Book {
 
   /// Identificador en Internet Archive (sirve para detectar duplicados).
   String? archiveId;
+
+  /// Feed RSS del podcast, o texto del libro que lee la voz de Android.
+  String? sourceUrl;
   Duration? totalTime;
 
   /// Capítulos. Es null hasta que se cargan los detalles del libro.
@@ -110,6 +116,9 @@ class Book {
 
   bool get isLocal => source == BookSource.local;
 
+  /// Libro de texto que lee la voz del móvil (no lo ha grabado una persona).
+  bool get isVoice => source == BookSource.voice;
+
   /// Copia del libro con capítulos (los detalles se cargan aparte).
   Book copyWith({List<Track>? tracks, String? description, String? coverUrl, Duration? totalTime, List<String>? genres}) => Book(
         id: id,
@@ -120,12 +129,19 @@ class Book {
         description: description ?? this.description,
         language: language,
         archiveId: archiveId,
+        sourceUrl: sourceUrl,
         totalTime: totalTime ?? this.totalTime,
         tracks: tracks ?? this.tracks,
         addedAt: addedAt,
         genres: genres ?? this.genres,
         theme: theme,
       );
+
+  /// Copia con la duración total calculada a partir de los capítulos.
+  Book withTotal() {
+    final total = (tracks ?? const <Track>[]).fold<Duration>(Duration.zero, (s, t) => s + (t.duration ?? Duration.zero));
+    return total == Duration.zero ? this : copyWith(totalTime: total);
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -136,6 +152,7 @@ class Book {
         'desc': description,
         'lang': language,
         'ia': archiveId,
+        if (sourceUrl != null) 'url': sourceUrl,
         if (totalTime != null) 'tt': totalTime!.inMilliseconds,
         if (tracks != null) 'tracks': tracks!.map((t) => t.toJson()).toList(),
         if (addedAt != null) 'added': addedAt!.millisecondsSinceEpoch,
@@ -145,13 +162,14 @@ class Book {
 
   static Book fromJson(Map<String, dynamic> j) => Book(
         id: j['id'] as String,
-        source: BookSource.values.byName(j['src'] as String),
+        source: BookSource.values.asNameMap()[j['src']] ?? BookSource.archive,
         title: j['title'] as String? ?? '',
         author: j['author'] as String? ?? '',
         coverUrl: j['cover'] as String?,
         description: j['desc'] as String?,
         language: j['lang'] as String?,
         archiveId: j['ia'] as String?,
+        sourceUrl: j['url'] as String?,
         totalTime: j['tt'] is int ? Duration(milliseconds: j['tt'] as int) : null,
         tracks: (j['tracks'] as List?)
             ?.map((e) => Track.fromJson(Map<String, dynamic>.from(e as Map)))

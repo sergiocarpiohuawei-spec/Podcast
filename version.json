@@ -1,8 +1,13 @@
 {
-  "versionCode": 2,
-  "versionName": "0.2.0",
-  "notes": "Temáticas: 12 temas (Misterio, Aventuras, Infantil…) en Inicio, como filtro en Buscar y para agrupar tus libros en Biblioteca; en tus libros se detecta del audio y se puede cambiar con el lápiz. Marcadores con nota en el reproductor y en la ficha del libro. Widget para la pantalla de inicio con portada, play/pausa y saltos de 15 y 30 s. Si pulsas play sin nada cargado (widget o auriculares), continúa el último libro.",
+  "versionCode": 3,
+  "versionName": "0.3.0",
+  "notes": "Muchos más libros en español: Internet Archive busca también los audiolibros subidos fuera de sus colecciones (el doble en Descubrir y más aún al buscar). Nuevos podcasts de audiolibros: libros enteros leídos por personas, un capítulo por episodio. Nuevos clásicos leídos por la voz del móvil: cientos de libros de Gutenberg en español (Cervantes, Galdós, Bécquer…). En Buscar, nuevo filtro «Lectura»: leídos por personas o por la voz de Android. En Ajustes › Voz del móvil eliges la voz, la pruebas y puedes descargar voces más naturales.",
   "history": [
+    {
+      "code": 3,
+      "name": "0.3.0",
+      "notes": "Muchos más libros en español: Internet Archive busca también los audiolibros subidos fuera de sus colecciones (el doble en Descubrir y más aún al buscar). Nuevos podcasts de audiolibros: libros enteros leídos por personas, un capítulo por episodio. Nuevos clásicos leídos por la voz del móvil: cientos de libros de Gutenberg en español (Cervantes, Galdós, Bécquer…). En Buscar, nuevo filtro «Lectura»: leídos por personas o por la voz de Android. En Ajustes › Voz del móvil eliges la voz, la pruebas y puedes descargar voces más naturales."
+    },
     {
       "code": 2,
       "name": "0.2.0",

@@ -1,4 +1,5 @@
-// Buscar: una sola búsqueda en LibriVox, Internet Archive, Gutenberg y tus carpetas.
+// Buscar: una sola búsqueda en LibriVox, Internet Archive, Gutenberg, podcasts de
+// audiolibros, libros para la voz de Android y tus carpetas.
 
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +27,37 @@ class _SearchScreenState extends State<SearchScreen> {
 
   /// Temática elegida para filtrar (null = todas).
   String? themeId;
+
+  /// Leídos por personas, por la voz de Android o todos.
+  Narration narration = Narration.all;
+
+  Future<void> _pickNarration() async {
+    final v = await showModalBottomSheet<Narration>(
+      context: context,
+      builder: (c) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Padding(padding: EdgeInsets.all(16), child: Text('Lectura', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+          for (final n in Narration.values)
+            ListTile(
+              leading: Icon(_narrationIcon(n)),
+              title: Text(n.label),
+              subtitle: n == Narration.voice ? const Text('Clásicos en texto leídos por la voz del móvil') : null,
+              trailing: narration == n ? const Icon(Icons.check, color: accent) : null,
+              onTap: () => Navigator.pop(c, n),
+            ),
+        ]),
+      ),
+    );
+    if (v == null) return;
+    setState(() => narration = v);
+    _search();
+  }
+
+  static IconData _narrationIcon(Narration n) => switch (n) {
+        Narration.all => Icons.all_inclusive,
+        Narration.human => Icons.record_voice_over,
+        Narration.voice => Icons.smartphone,
+      };
 
   Future<void> _pickTheme() async {
     final v = await showModalBottomSheet<String>(
@@ -76,7 +108,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final id = ++_searchId;
     setState(() => loading = true);
     progress = await app.db.allProgress();
-    await for (final r in app.catalog.search(q, app.language.value, app.localBooks.value, themeId: themeId)) {
+    await for (final r in app.catalog.search(q, app.language.value, app.localBooks.value, themeId: themeId, narration: narration)) {
       if (!mounted || id != _searchId) return; // llegó una búsqueda más nueva
       setState(() {
         result = r;
@@ -138,6 +170,21 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
             ),
             const SizedBox(width: 8),
+            Flexible(
+              child: narration == Narration.all
+                  ? ActionChip(avatar: const Icon(Icons.record_voice_over_outlined, size: 16), label: const Text('Lectura'), onPressed: _pickNarration)
+                  : InputChip(
+                      avatar: Icon(_narrationIcon(narration), size: 16),
+                      label: Text(narration == Narration.human ? 'Personas' : 'Voz Android', overflow: TextOverflow.ellipsis),
+                      selected: true,
+                      onPressed: _pickNarration,
+                      onDeleted: () {
+                        setState(() => narration = Narration.all);
+                        _search();
+                      },
+                    ),
+            ),
+            const SizedBox(width: 8),
             if (result != null) Text('${result!.books.length}', style: const TextStyle(fontSize: 12)),
           ]),
         ),
@@ -154,7 +201,8 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         Expanded(
           child: result == null
-              ? const EmptyMessage(Icons.menu_book, 'Busca entre miles de audiolibros libres de LibriVox, Internet Archive y Gutenberg, y en tus carpetas.')
+              ? const EmptyMessage(Icons.menu_book,
+                  'Busca entre miles de audiolibros libres de LibriVox, Internet Archive, Gutenberg y podcasts, clásicos para la voz del móvil y tus carpetas.')
               : result!.books.isEmpty && result!.pending.isEmpty
                   ? const EmptyMessage(Icons.search_off, 'Sin resultados. Prueba con otras palabras o cambia el idioma.')
                   : BookGrid(books: result!.books, progress: progress),

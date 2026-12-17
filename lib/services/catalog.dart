@@ -1,5 +1,6 @@
-// Catálogo unificado: busca a la vez en LibriVox, Internet Archive, Gutenberg y
-// en tus carpetas, y junta los resultados quitando duplicados.
+// Catálogo unificado: busca a la vez en LibriVox, Internet Archive, Gutenberg,
+// podcasts de audiolibros, libros para la voz de Android y tus carpetas, y junta
+// los resultados quitando duplicados.
 
 import 'dart:async';
 
@@ -9,6 +10,24 @@ import '../sources/archive.dart';
 import '../sources/gutenberg.dart';
 import '../sources/librivox.dart';
 import '../sources/net.dart';
+import '../sources/podcasts.dart';
+import '../sources/voice_books.dart';
+
+/// Quién lee el libro: una persona o la voz de Android.
+enum Narration {
+  all('Todas las lecturas'),
+  human('Leídos por personas'),
+  voice('Voz de Android');
+
+  const Narration(this.label);
+  final String label;
+
+  bool allows(Book b) => switch (this) {
+        Narration.all => true,
+        Narration.human => !b.isVoice,
+        Narration.voice => b.isVoice,
+      };
+}
 
 class SearchResult {
   SearchResult(this.books, this.errors, {this.pending = const []});
@@ -25,25 +44,33 @@ class Catalog {
   final librivox = LibriVoxSource();
   final archive = ArchiveSource();
   final gutenberg = GutenbergSource();
+  final podcasts = PodcastSource();
+  final voice = VoiceSource();
 
   /// Busca en todas las fuentes. Emite resultados según va respondiendo cada una
   /// (Gutenberg es lento y no debe hacer esperar a las demás). [pending] dice qué fuentes faltan.
   /// [themeId]: si no es null, solo libros de esa temática.
-  Stream<SearchResult> search(String query, String lang, List<Book> localBooks, {String? themeId}) async* {
+  /// [narration]: leídos por personas, por la voz de Android o todos.
+  Stream<SearchResult> search(String query, String lang, List<Book> localBooks,
+      {String? themeId, Narration narration = Narration.all}) async* {
     final errors = <String>[];
     final q = _norm(query);
     final theme = themeById(themeId);
     bool inTheme(Book b) => theme == null || bookHasTheme(b, theme.id);
-    final local = localBooks.where((b) => _norm('${b.title} ${b.author}').contains(q) && inTheme(b)).toList();
-    // Orden de prioridad para los duplicados: LibriVox, Archive, Gutenberg.
-    final names = ['LibriVox', 'Internet Archive', 'Gutenberg'];
-    final lists = List<List<Book>?>.filled(3, null);
-    // Archive filtra por tema en el servidor; LibriVox y Gutenberg se filtran aquí con sus géneros.
-    final futures = [
-      librivox.search(query, lang).then((l) => l.where(inTheme).toList()),
-      archive.search(query, lang, themeTerms: theme?.archiveTerms),
-      gutenberg.search(query, lang).then((l) => l.where(inTheme).toList()),
+    final human = narration != Narration.voice;
+    final local = human ? localBooks.where((b) => _norm('${b.title} ${b.author}').contains(q) && inTheme(b)).toList() : <Book>[];
+    // Orden de prioridad para los duplicados: primero lo leído por personas (LibriVox, Archive,
+    // Gutenberg, podcasts) y al final la voz de Android.
+    final all = <(String, Future<List<Book>> Function())>[
+      if (human) ('LibriVox', () => librivox.search(query, lang).then((l) => l.where(inTheme).toList())),
+      if (human) ('Internet Archive', () => archive.search(query, lang, themeTerms: theme?.archiveTerms)),
+      if (human) ('Gutenberg', () => gutenberg.search(query, lang).then((l) => l.where(inTheme).toList())),
+      if (human) ('Podcasts', () => podcasts.search(query, lang).then((l) => l.where(inTheme).toList())),
+      if (narration != Narration.human) ('Voz Android', () => voice.search(query, lang).then((l) => l.where(inTheme).toList())),
     ];
+    final names = [for (final s in all) s.$1];
+    final lists = List<List<Book>?>.filled(all.length, null);
+    final futures = [for (final s in all) s.$2()];
 
     final controller = StreamController<int>();
     var remaining = futures.length;
@@ -61,7 +88,7 @@ class Catalog {
     }
     yield SearchResult(local, errors, pending: names);
     await for (final _ in controller.stream) {
-      final pending = [for (var i = 0; i < 3; i++) if (lists[i] == null) names[i]];
+      final pending = [for (var i = 0; i < lists.length; i++) if (lists[i] == null) names[i]];
       yield SearchResult([...local, ...merge([for (final l in lists) l ?? <Book>[]])], List.of(errors), pending: pending);
     }
   }
@@ -99,6 +126,10 @@ class Catalog {
         return archive.details(b);
       case BookSource.gutenberg:
         return gutenberg.details(b);
+      case BookSource.podcast:
+        return podcasts.details(b);
+      case BookSource.voice:
+        return voice.details(b);
     }
   }
 

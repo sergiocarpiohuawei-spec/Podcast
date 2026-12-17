@@ -29,6 +29,18 @@ class MainActivity : AudioServiceActivity() {
                     }
                 } else result.notImplemented()
             }
+        // Ajustes de voz de Android, para descargar voces más naturales.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "es.podcarp.app/settings")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "openTtsSettings") {
+                    try {
+                        startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    } catch (e: Exception) {
+                        startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                    result.success(null)
+                } else result.notImplemented()
+            }
         // Widget: la app envía lo que suena; y al abrir desde el widget se pregunta si hay que continuar.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "es.podcarp.app/widget")
             .setMethodCallHandler { call, result ->

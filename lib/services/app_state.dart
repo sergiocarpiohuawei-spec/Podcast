@@ -89,6 +89,7 @@ class AppState {
     speed.value = double.tryParse(s['speed'] ?? '') ?? 1.0;
     player.skipBackSeconds = int.tryParse(s['skipBack'] ?? '') ?? 15;
     player.skipForwardSeconds = int.tryParse(s['skipFwd'] ?? '') ?? 30;
+    player.voice.voiceName = (s['voice'] ?? '').isEmpty ? null : s['voice'];
     await player.setSpeed(speed.value);
   }
 
@@ -111,6 +112,13 @@ class AppState {
     speed.value = v;
     await player.setSpeed(v);
     await db.setSetting('speed', '$v');
+  }
+
+  /// Voz de Android para los libros de texto (null = la del sistema).
+  Future<void> setVoice(String? name) async {
+    player.voice.voiceName = name;
+    await db.setSetting('voice', name ?? '');
+    await player.voice.clearAudio(); // lo ya preparado se vuelve a crear con la voz nueva
   }
 
   Future<void> setSkip({int? back, int? forward}) async {

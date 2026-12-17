@@ -21,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Progress> cont = [];
   List<Book> favs = [];
   Map<String, Progress> progress = {};
-  List<Book> popular = [], recent = [];
+  List<Book> popular = [], recent = [], podcastBooks = [], voiceBooks = [];
   bool loadingDiscover = true;
   String? discoverLang;
 
@@ -68,6 +68,13 @@ class _HomeScreenState extends State<HomeScreen> {
       discoverLang = lang;
       loadingDiscover = false;
     });
+    // Filas extra: tardan más (Gutendex es lento), así que llegan después.
+    app.catalog.podcasts.popular(lang).then((l) {
+      if (mounted && discoverLang == lang) setState(() => podcastBooks = l);
+    }).catchError((_) {});
+    app.catalog.voice.popular(lang).then((l) {
+      if (mounted && discoverLang == lang) setState(() => voiceBooks = l);
+    }).catchError((_) {});
   }
 
   @override
@@ -134,6 +141,14 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverToBoxAdapter(child: _Row(books: popular, progress: progress)),
             const SliverToBoxAdapter(child: _SubTitle('Añadidos recientemente')),
             SliverToBoxAdapter(child: _Row(books: recent, progress: progress)),
+            if (podcastBooks.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: _SubTitle('Podcasts de audiolibros')),
+              SliverToBoxAdapter(child: _Row(books: podcastBooks, progress: progress)),
+            ],
+            if (voiceBooks.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: _SubTitle('Clásicos para la voz del móvil')),
+              SliverToBoxAdapter(child: _Row(books: voiceBooks, progress: progress)),
+            ],
           ],
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ]),

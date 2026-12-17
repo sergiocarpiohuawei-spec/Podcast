@@ -81,6 +81,10 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Future<void> _play({int? track}) async {
+    if (book.isVoice) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Preparando la voz del móvil…'), duration: Duration(seconds: 3)));
+    }
     try {
       await app.play(book, track: track);
       if (mounted) Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PlayerScreen()));
@@ -315,7 +319,7 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Widget _buttons(List<Track> tracks, bool started) {
-    final dl = book.isLocal
+    final dl = book.isLocal || book.isVoice // la voz se prepara sola mientras suena
         ? null
         : ValueListenableBuilder(
             valueListenable: app.downloads.active,
