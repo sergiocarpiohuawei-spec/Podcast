@@ -1,7 +1,10 @@
 // Actualizaciones, igual que en CarpioTV: la app lee version.json del repositorio
-// de GitHub y, si hay una versión nueva, descarga apk/PodCarp.apk y lo instala.
+// de GitHub y, si hay una versión nueva, descarga el APK de su procesador
+// (apk/PodCarp-arm64.apk o apk/PodCarp-arm.apk) y lo instala. apk/PodCarp.apk es el
+// completo: sirve para instalar la primera vez y para las versiones 0.3 y anteriores.
 
 import 'dart:convert';
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -20,6 +23,10 @@ class UpdateInfo {
   /// Novedades de todas las versiones posteriores a la instalada, la más nueva primero.
   final String notes;
 }
+
+/// APK adecuado al procesador del móvil: casi todos son de 64 bits (arm64).
+String apkForThisPhone() =>
+    Abi.current() == Abi.androidArm ? 'PodCarp-arm.apk' : 'PodCarp-arm64.apk';
 
 class Updater {
   int currentCode = 0;
@@ -51,7 +58,14 @@ class Updater {
     final dir = Directory('${(await getTemporaryDirectory()).path}/updates');
     await dir.create(recursive: true);
     final file = File('${dir.path}/PodCarp.apk');
-    final res = await http.Client().send(http.Request('GET', Uri.parse('$_base/apk/PodCarp.apk')));
+    // Se baja solo la versión para el procesador de este móvil (la mitad de tamaño).
+    // Si no estuviera, la completa, que vale para todos.
+    final client = http.Client();
+    var res = await client.send(http.Request('GET', Uri.parse('$_base/apk/${apkForThisPhone()}')));
+    if (res.statusCode != 200) {
+      await res.stream.drain<void>();
+      res = await client.send(http.Request('GET', Uri.parse('$_base/apk/PodCarp.apk')));
+    }
     if (res.statusCode != 200) throw Exception('HTTP ${res.statusCode}');
     final total = res.contentLength ?? 0;
     var got = 0;

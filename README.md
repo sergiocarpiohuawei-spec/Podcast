@@ -43,8 +43,10 @@ El título y el autor salen de las etiquetas del audio (o del nombre de la carpe
 
 ## Publicar una versión nueva
 1. Sube el número en `pubspec.yaml` (`version: 0.2.0+2`: lo que va tras el `+` es el código, que siempre debe crecer).
-2. Compila: `flutter build apk --release --target-platform android-arm,android-arm64`.
-3. Copia `build/app/outputs/flutter-apk/app-release.apk` a `apk/PodCarp.apk`.
+2. Compila las versiones por procesador (más pequeñas, las que baja la app al actualizar):
+   `flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --android-project-arg=force-version-code-ignoring-abi=true`
+   y copia `app-arm64-v8a-release.apk` a `apk/PodCarp-arm64.apk` y `app-armeabi-v7a-release.apk` a `apk/PodCarp-arm.apk`.
+3. Compila la completa: `flutter build apk --release --target-platform android-arm,android-arm64` y copia `app-release.apk` a `apk/PodCarp.apk` (para instalar la primera vez y para las versiones 0.3 y anteriores).
 4. En `version.json`, pon el nuevo `versionCode`/`versionName` y añade una entrada al principio de `history` con las novedades.
 5. Sube los cambios a `main`. Las apps instaladas lo verán en Ajustes › Buscar actualizaciones.
 

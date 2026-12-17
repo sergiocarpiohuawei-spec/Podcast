@@ -1,8 +1,13 @@
 {
-  "versionCode": 3,
-  "versionName": "0.3.0",
-  "notes": "Muchos más libros en español: Internet Archive busca también los audiolibros subidos fuera de sus colecciones (el doble en Descubrir y más aún al buscar). Nuevos podcasts de audiolibros: libros enteros leídos por personas, un capítulo por episodio. Nuevos clásicos leídos por la voz del móvil: cientos de libros de Gutenberg en español (Cervantes, Galdós, Bécquer…). En Buscar, nuevo filtro «Lectura»: leídos por personas o por la voz de Android. En Ajustes › Voz del móvil eliges la voz, la pruebas y puedes descargar voces más naturales.",
+  "versionCode": 4,
+  "versionName": "0.4.0",
+  "notes": "La app ocupa la mitad: las actualizaciones bajan solo la versión para el procesador de tu móvil (unos 21 MB en lugar de 38 MB).",
   "history": [
+    {
+      "code": 4,
+      "name": "0.4.0",
+      "notes": "La app ocupa la mitad: las actualizaciones bajan solo la versión para el procesador de tu móvil (unos 21 MB en lugar de 38 MB)."
+    },
     {
       "code": 3,
       "name": "0.3.0",
