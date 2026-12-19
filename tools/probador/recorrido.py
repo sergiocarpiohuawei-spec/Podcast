@@ -32,7 +32,7 @@ _n = 0
 def sh(cmd, timeout=120):
     """Ejecuta un comando en el ordenador (no en el móvil) y devuelve su salida."""
     try:
-        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, errors="replace", timeout=timeout)
         return r.stdout + r.stderr
     except subprocess.TimeoutExpired:
         return "TIMEOUT"
@@ -93,11 +93,15 @@ def nodos():
     return res
 
 
-def buscar(texto, ns=None):
-    for n in ns if ns is not None else nodos():
-        if texto.lower() in n["txt"].lower():
-            return n
-    return None
+def buscar(texto, ns=None, abajo_de=0):
+    """El elemento más pequeño que contiene el texto (así no se elige un contenedor grande)."""
+    ns = ns if ns is not None else nodos()
+    t = texto.lower()
+    c = [n for n in ns if t in n["txt"].lower() and n["b"][1] >= abajo_de
+         and n["b"][2] > n["b"][0] and n["b"][3] > n["b"][1]]
+    if not c:
+        return None
+    return min(c, key=lambda n: (n["b"][2] - n["b"][0]) * (n["b"][3] - n["b"][1]))
 
 
 def toca(n):
@@ -130,6 +134,12 @@ def atras(espera=2):
     time.sleep(espera)
 
 
+def cerrar_teclado():
+    # Atrás solo si el teclado está abierto; si no, Atrás sacaría de la pestaña
+    if "mInputShown=true" in adb("shell dumpsys input_method"):
+        atras(1.5)
+
+
 def app_viva():
     return adb(f"shell pidof {PKG}").strip() != ""
 
@@ -142,8 +152,13 @@ def abrir_app(espera=10):
 
 
 def pestana(nombre):
-    ok = toca_texto(nombre, 3)
-    if not ok:
+    # los botones de las pestañas están en la franja de abajo de la pantalla
+    n = buscar(nombre, abajo_de=int(tamano_pantalla()[1] * 0.82))
+    ok = n is not None
+    if ok:
+        toca(n)
+        time.sleep(3)
+    else:
         paso(f"Ir a la pestaña {nombre}", False, "no se encontró el botón de la pestaña")
     return ok
 
@@ -167,15 +182,14 @@ def recorrido():
     # 2. Buscar un libro
     if pestana("Buscar"):
         ns = nodos()
-        campo = next((n for n in ns if n["edit"]), None)
+        campo = next((n for n in ns if n["edit"] and n["b"][1] < 600), None)
         if campo:
             toca(campo)
             time.sleep(1)
             adb("shell input text Quijote")
             adb("shell input keyevent KEYCODE_ENTER")
             time.sleep(25)  # las fuentes online tardan
-            adb("shell input keyevent KEYCODE_BACK")  # cierra el teclado
-            time.sleep(1.5)
+            cerrar_teclado()
             captura("Buscar «Quijote»")
             ns = nodos()
             chip = buscar("Lectura", ns) or buscar("Temática", ns)
@@ -194,9 +208,7 @@ def recorrido():
                     captura("Tras pulsar Escuchar (20 s después)")
                     paso("Reproducir un libro", app_viva(), "")
                     # abrir el reproductor grande desde el mini reproductor si no se abrió solo
-                    if not buscar("Capítulo siguiente"):
-                        atras(2)
-                    if buscar("Capítulo siguiente"):
+                    if buscar("Marcador"):
                         captura("Reproductor")
                         if toca_texto("Dormir", 2):
                             captura("Temporizador de apagado")
@@ -204,7 +216,9 @@ def recorrido():
                         atras()
                 else:
                     paso("Reproducir un libro", False, "no apareció el botón Escuchar")
-                while not buscar("Biblioteca") and app_viva():
+                for _ in range(5):
+                    if buscar("Biblioteca") or not app_viva():
+                        break
                     atras()
         else:
             paso("Buscar «Quijote» da resultados", False, "no se encontró la caja de búsqueda")
@@ -247,7 +261,7 @@ def recorrido():
     captura("Inicio sin internet")
     if pestana("Buscar"):
         ns = nodos()
-        campo = next((n for n in ns if n["edit"]), None)
+        campo = next((n for n in ns if n["edit"] and n["b"][1] < 600), None)
         if campo:
             toca(campo)
             time.sleep(1)
@@ -257,8 +271,7 @@ def recorrido():
             adb("shell input text Galdos")
             adb("shell input keyevent KEYCODE_ENTER")
             time.sleep(15)
-            adb("shell input keyevent KEYCODE_BACK")
-            time.sleep(1)
+            cerrar_teclado()
             captura("Buscar sin internet")
     paso("Usar la app sin internet", app_viva())
     adb("shell svc wifi enable")
@@ -335,5 +348,9 @@ if __name__ == "__main__":
         recorrido()
     except Exception as e:  # el informe se escribe siempre
         paso("El recorrido se interrumpió", False, repr(e))
-    informe(errores_del_registro())
+    try:
+        errores = errores_del_registro()
+    except Exception as e:
+        errores = [f"(no se pudo leer el registro de Android: {e!r})"]
+    informe(errores)
     print(open(os.path.join(OUT, "informe.md")).read())
