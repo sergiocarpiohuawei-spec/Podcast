@@ -1,0 +1,1069 @@
+12-19 14:35:21.035  3028  3028 I es.podcarp.app: Using CollectorTypeCC GC.
+12-19 14:35:21.036  3028  3028 W es.podcarp.app: Unexpected CPU variant for x86: x86_64.
+12-19 14:35:21.036  3028  3028 W es.podcarp.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 14:35:21.068  3028  3028 E es.podcarp.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 14:35:21.223  3028  3028 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 14:35:21.223  3028  3028 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 14:35:21.230  3028  3028 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-19 14:35:21.230  3028  3028 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-19 14:35:21.232  3028  3028 D nativeloader: Configuring clns-6 for other apk /data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/lib/x86_64:/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.podcarp.app
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment: Currently set values for:
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment: ANGLE GameManagerService for es.podcarp.app: false
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment: es.podcarp.app is not listed in per-application setting
+12-19 14:35:21.250  3028  3028 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 14:35:21.280  3028  3120 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 14:35:21.281  3028  3120 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 14:35:21.281  3028  3120 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 14:35:21.369  3028  3134 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-19 14:35:21.404  3028  3135 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-19 14:35:21.371  3028  3028 W es.podcarp.app: type=1400 audit(0.0:15): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=53100 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=es.podcarp.app
+12-19 14:35:21.496  3028  3028 D MediaBrowserCompat: Connecting to a MediaBrowserService.
+12-19 14:35:21.499  3028  3028 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-19 14:35:21.519  3028  3082 I TextToSpeech: Connected to TTS engine
+12-19 14:35:21.530  3028  3159 I TextToSpeech: Setting up the connection to TTS engine...
+12-19 14:35:22.014  3028  3028 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 14:35:22.015  3028  3028 W OpenGLRenderer: Unknown dataspace 0
+12-19 14:35:22.026  3028  3028 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-19 14:35:22.045  3028  3118 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 14:35:22.059  3028  3135 I Gralloc4: mapper 4.x is not supported
+12-19 14:35:22.387  3028  3028 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-19 14:35:22.620  3028  3028 I System.out: flutterEngine warmed up
+12-19 14:35:23.948  3028  3077 I OpenGLRenderer: Davey! duration=721ms; Flags=1, FrameTimelineVsyncId=4593, IntendedVsync=46620640105, Vsync=47103973419, InputEventId=0, HandleInputStart=47114963966, AnimationStart=47114964617, PerformTraversalsStart=47114964987, DrawStart=47116289871, FrameDeadline=46637306771, FrameInterval=47113079873, FrameStartTime=16666666, SyncQueued=47116643726, SyncStart=47116862039, IssueDrawCommandsStart=47119681148, SwapBuffers=47201610773, FrameCompleted=47342700001, DequeueBufferDuration=1787790, QueueBufferDuration=540381, GpuCompleted=47340779103, SwapBuffersCompleted=47342700001, DisplayPresentTime=0, CommandSubmissionCompleted=47201610773, 
+12-19 14:35:24.668  3028  3135 D EGL_emulation: app_time_stats: avg=568.13ms min=2.68ms max=1133.57ms count=2
+12-19 14:35:25.691  3028  3135 D EGL_emulation: app_time_stats: avg=77.81ms min=18.92ms max=299.26ms count=13
+12-19 14:35:26.837  3028  3135 D EGL_emulation: app_time_stats: avg=74.05ms min=24.33ms max=220.88ms count=15
+12-19 14:35:27.351  3028  3519 D ProfileInstaller: Installing profile for es.podcarp.app
+12-19 14:35:28.324  3028  3135 D EGL_emulation: app_time_stats: avg=115.00ms min=16.01ms max=300.68ms count=8
+12-19 14:35:29.388  3028  3135 D EGL_emulation: app_time_stats: avg=95.80ms min=15.51ms max=317.20ms count=11
+12-19 14:35:35.966  3028  3135 D EGL_emulation: app_time_stats: avg=656.74ms min=48.66ms max=5724.30ms count=10
+12-19 14:35:38.192  3028  3135 D EGL_emulation: app_time_stats: avg=317.94ms min=45.76ms max=1717.49ms count=7
+12-19 14:35:39.777  3028  3135 D EGL_emulation: app_time_stats: avg=316.88ms min=58.42ms max=1264.14ms count=5
+12-19 14:35:41.432  3028  3135 D EGL_emulation: app_time_stats: avg=236.42ms min=80.85ms max=964.50ms count=7
+12-19 14:35:44.648  3028  3135 D EGL_emulation: app_time_stats: avg=320.19ms min=79.50ms max=2276.27ms count=10
+12-19 14:35:45.447  3028  3118 D EGL_emulation: app_time_stats: avg=10767.41ms min=879.75ms max=20655.07ms count=2
+12-19 14:35:46.528  3028  3135 D EGL_emulation: app_time_stats: avg=468.41ms min=53.13ms max=1103.59ms count=4
+12-19 14:35:46.849  3028  3118 D EGL_emulation: app_time_stats: avg=1401.81ms min=1401.81ms max=1401.81ms count=1
+12-19 14:35:48.542  3028  3118 D EGL_emulation: app_time_stats: avg=1693.73ms min=1693.73ms max=1693.73ms count=1
+12-19 14:35:48.637  3028  3135 D EGL_emulation: app_time_stats: avg=1054.67ms min=456.58ms max=1652.77ms count=2
+12-19 14:35:49.709  3028  3118 D EGL_emulation: app_time_stats: avg=1166.38ms min=1166.38ms max=1166.38ms count=1
+12-19 14:35:49.852  3028  3135 D EGL_emulation: app_time_stats: avg=607.47ms min=246.08ms max=968.85ms count=2
+12-19 14:35:50.519  3028  3028 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-19 14:35:50.519  3028  3028 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 14:35:50.871  3028  3135 D EGL_emulation: app_time_stats: avg=339.47ms min=64.10ms max=875.50ms count=3
+12-19 14:35:54.080  3028  3118 D EGL_emulation: app_time_stats: avg=4370.35ms min=4370.35ms max=4370.35ms count=1
+12-19 14:35:54.220  3028  3135 D EGL_emulation: app_time_stats: avg=3349.37ms min=3349.37ms max=3349.37ms count=1
+12-19 14:35:55.197  3028  3118 D EGL_emulation: app_time_stats: avg=1116.97ms min=1116.97ms max=1116.97ms count=1
+12-19 14:35:55.334  3028  3135 D EGL_emulation: app_time_stats: avg=556.65ms min=229.34ms max=883.96ms count=2
+12-19 14:35:56.015  3028  3028 I ImeTracker: es.podcarp.app:9c8fd8d5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 14:35:56.019  3028  3028 D InputMethodManager: showSoftInput() view=sq{42de044 VFE...... .F....ID 0,0-1080,2337 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-19 14:35:56.059  3028  3028 I AssistStructure: Flattened final assist data: 448 bytes, containing 1 windows, 3 views
+12-19 14:35:56.533  3028  3135 D EGL_emulation: app_time_stats: avg=399.73ms min=43.82ms max=755.61ms count=3
+12-19 14:35:57.432  3028  3028 D InsetsController: show(ime(), fromIme=true)
+12-19 14:35:57.503  3028  3118 D EGL_emulation: app_time_stats: avg=1152.99ms min=854.49ms max=1451.50ms count=2
+12-19 14:35:57.580  3028  3028 I ImeTracker: es.podcarp.app:9c8fd8d5: onShown
+12-19 14:35:57.712  3028  3135 D EGL_emulation: app_time_stats: avg=589.24ms min=520.70ms max=657.78ms count=2
+12-19 14:35:57.787  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:57.789  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.173  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.174  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.175  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.178  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.186  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.200  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.310  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.311  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.312  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.320  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.330  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.332  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.362  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.424  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.425  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.438  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.579  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.597  3028  3028 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:35:58.604  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.611  3028  3028 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:35:58.621  3028  3028 I ImeTracker: es.podcarp.app:da367e46: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 14:35:58.756  3028  3135 D EGL_emulation: app_time_stats: avg=113.70ms min=26.95ms max=330.93ms count=9
+12-19 14:35:58.947  3028  3028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@28712318 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@d76cda6
+12-19 14:35:59.078  3028  3118 D EGL_emulation: app_time_stats: avg=787.65ms min=142.42ms max=1432.88ms count=2
+12-19 14:35:59.109  3028  3028 I ImeTracker: es.podcarp.app:9037d82a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 14:35:59.117  3028  3028 I ImeTracker: es.podcarp.app:da367e46: onHidden
+12-19 14:35:59.781  3028  3135 D EGL_emulation: app_time_stats: avg=91.35ms min=40.55ms max=171.05ms count=11
+12-19 14:36:00.792  3028  3135 D EGL_emulation: app_time_stats: avg=75.57ms min=35.01ms max=122.86ms count=13
+12-19 14:36:01.860  3028  3135 D EGL_emulation: app_time_stats: avg=74.08ms min=33.95ms max=105.22ms count=14
+12-19 14:36:02.903  3028  3135 D EGL_emulation: app_time_stats: avg=70.53ms min=35.37ms max=108.69ms count=14
+12-19 14:36:03.974  3028  3135 D EGL_emulation: app_time_stats: avg=65.90ms min=31.94ms max=87.39ms count=15
+12-19 14:36:05.004  3028  3135 D EGL_emulation: app_time_stats: avg=69.82ms min=46.67ms max=99.09ms count=14
+12-19 14:36:06.103  3028  3135 D EGL_emulation: app_time_stats: avg=71.71ms min=38.64ms max=117.31ms count=15
+12-19 14:36:07.164  3028  3135 D EGL_emulation: app_time_stats: avg=71.73ms min=42.03ms max=146.16ms count=14
+12-19 14:36:07.932  3028  3028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@es.podcarp.app>
+12-19 14:36:08.174  3028  3135 D EGL_emulation: app_time_stats: avg=65.56ms min=28.78ms max=112.33ms count=14
+12-19 14:36:09.180  3028  3135 D EGL_emulation: app_time_stats: avg=68.90ms min=50.48ms max=90.69ms count=14
+12-19 14:36:09.571  3028  3028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@es.podcarp.app>
+12-19 14:36:10.228  3028  3135 D EGL_emulation: app_time_stats: avg=58.64ms min=28.71ms max=113.63ms count=17
+12-19 14:36:11.257  3028  3135 D EGL_emulation: app_time_stats: avg=59.64ms min=34.47ms max=106.88ms count=16
+12-19 14:36:12.316  3028  3135 D EGL_emulation: app_time_stats: avg=62.73ms min=50.67ms max=87.11ms count=16
+12-19 14:36:13.364  3028  3135 D EGL_emulation: app_time_stats: avg=63.91ms min=44.04ms max=102.31ms count=16
+12-19 14:36:14.382  3028  3135 D EGL_emulation: app_time_stats: avg=64.25ms min=37.56ms max=89.31ms count=15
+12-19 14:36:15.408  3028  3135 D EGL_emulation: app_time_stats: avg=65.12ms min=50.76ms max=88.53ms count=15
+12-19 14:36:16.430  3028  3135 D EGL_emulation: app_time_stats: avg=63.98ms min=45.52ms max=85.14ms count=15
+12-19 14:36:17.517  3028  3135 D EGL_emulation: app_time_stats: avg=65.29ms min=45.81ms max=91.53ms count=16
+12-19 14:36:18.540  3028  3135 D EGL_emulation: app_time_stats: avg=65.96ms min=32.15ms max=87.87ms count=15
+12-19 14:36:19.569  3028  3135 D EGL_emulation: app_time_stats: avg=61.40ms min=46.31ms max=72.93ms count=16
+12-19 14:36:20.586  3028  3135 D EGL_emulation: app_time_stats: avg=66.11ms min=46.92ms max=81.33ms count=15
+12-19 14:36:21.641  3028  3135 D EGL_emulation: app_time_stats: avg=66.32ms min=38.00ms max=111.70ms count=15
+12-19 14:36:22.668  3028  3135 D EGL_emulation: app_time_stats: avg=64.51ms min=32.02ms max=85.86ms count=15
+12-19 14:36:23.741  3028  3135 D EGL_emulation: app_time_stats: avg=62.53ms min=41.98ms max=82.89ms count=16
+12-19 14:36:24.787  3028  3135 D EGL_emulation: app_time_stats: avg=67.86ms min=41.10ms max=107.49ms count=15
+12-19 14:36:25.837  3028  3135 D EGL_emulation: app_time_stats: avg=68.18ms min=40.58ms max=116.10ms count=15
+12-19 14:36:26.886  3028  3135 D EGL_emulation: app_time_stats: avg=65.46ms min=34.04ms max=113.28ms count=15
+12-19 14:36:27.889  3028  3135 D EGL_emulation: app_time_stats: avg=65.84ms min=32.76ms max=107.90ms count=14
+12-19 14:36:28.976  3028  3135 D EGL_emulation: app_time_stats: avg=65.12ms min=32.27ms max=95.05ms count=16
+12-19 14:36:29.992  3028  3135 D EGL_emulation: app_time_stats: avg=67.67ms min=41.16ms max=91.40ms count=14
+12-19 14:36:31.045  3028  3135 D EGL_emulation: app_time_stats: avg=78.43ms min=44.52ms max=105.04ms count=13
+12-19 14:36:31.945  3028  3118 D EGL_emulation: app_time_stats: avg=16431.51ms min=100.22ms max=32762.79ms count=2
+12-19 14:36:32.106  3028  3135 D EGL_emulation: app_time_stats: avg=75.71ms min=37.88ms max=124.62ms count=14
+12-19 14:36:33.154  3028  3135 D EGL_emulation: app_time_stats: avg=66.36ms min=33.28ms max=117.31ms count=15
+12-19 14:36:33.407  3028  3118 D EGL_emulation: app_time_stats: avg=1461.91ms min=1461.91ms max=1461.91ms count=1
+12-19 14:36:34.163  3028  3135 D EGL_emulation: app_time_stats: avg=83.99ms min=35.89ms max=149.77ms count=12
+12-19 14:36:35.549  3028  3135 D EGL_emulation: app_time_stats: avg=172.29ms min=57.64ms max=513.08ms count=8
+12-19 14:36:36.646  3028  3135 D EGL_emulation: app_time_stats: avg=178.57ms min=128.66ms max=248.04ms count=6
+12-19 14:36:37.703  3028  3135 D EGL_emulation: app_time_stats: avg=144.94ms min=116.27ms max=188.19ms count=7
+12-19 14:36:38.790  3028  3135 D EGL_emulation: app_time_stats: avg=173.08ms min=129.04ms max=202.40ms count=6
+12-19 14:36:42.360  3028  3135 D EGL_emulation: app_time_stats: avg=3569.21ms min=3569.21ms max=3569.21ms count=1
+12-19 14:36:45.484  3028  3135 D EGL_emulation: app_time_stats: avg=624.89ms min=129.17ms max=2482.82ms count=5
+12-19 14:36:46.511  3028  3135 D EGL_emulation: app_time_stats: avg=203.94ms min=129.65ms max=371.04ms count=5
+12-19 14:36:47.839  3028  3135 D EGL_emulation: app_time_stats: avg=663.92ms min=168.22ms max=1159.63ms count=2
+12-19 14:36:48.910  3028  3135 D EGL_emulation: app_time_stats: avg=204.61ms min=151.72ms max=250.61ms count=5
+12-19 14:36:51.004  3028  3118 D EGL_emulation: app_time_stats: avg=17596.82ms min=17596.82ms max=17596.82ms count=1
+12-19 14:36:51.238  3028  3135 D EGL_emulation: app_time_stats: avg=1163.74ms min=176.73ms max=2150.75ms count=2
+12-19 14:36:52.245  3028  3135 D EGL_emulation: app_time_stats: avg=1004.73ms min=1004.73ms max=1004.73ms count=1
+12-19 14:36:52.320  3028  3118 D EGL_emulation: app_time_stats: avg=1316.21ms min=1316.21ms max=1316.21ms count=1
+12-19 14:36:53.102  3028  3028 I ExoPlayerImpl: Init 708df16 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-19 14:36:53.245  3028  3073 I es.podcarp.app: Background young concurrent copying GC freed 48750(2239KB) AllocSpace objects, 5(84KB) LOS objects, 39% free, 3511KB/5836KB, paused 5.361ms,9us total 80.008ms
+12-19 14:36:53.262  3028  5807 D TrafficStats: tagSocket(144) with statsTag=0xffffffff, statsUid=-1
+12-19 14:36:53.320  3028  3135 D EGL_emulation: app_time_stats: avg=537.38ms min=297.63ms max=777.12ms count=2
+12-19 14:37:00.700  3028  5807 D TrafficStats: tagSocket(123) with statsTag=0xffffffff, statsUid=-1
+12-19 14:37:06.039  3028  5804 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-19 14:37:06.041  3028  6393 D CCodec  : allocate(c2.android.mp3.decoder)
+12-19 14:37:06.042  3028  6393 I Codec2Client: Available Codec2 services: "default" "software"
+12-19 14:37:06.043  3028  6393 I CCodec  : setting up 'default' as default (vendor) store
+12-19 14:37:06.047  3028  6393 I CCodec  : Created component [c2.android.mp3.decoder]
+12-19 14:37:06.047  3028  6393 D CCodecConfig: read media type: audio/mpeg
+12-19 14:37:06.048  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-19 14:37:06.048  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-19 14:37:06.048  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-19 14:37:06.049  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-19 14:37:06.049  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-19 14:37:06.049  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-19 14:37:06.049  3028  6393 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-19 14:37:06.049  3028  6393 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:37:06.049  3028  6393 D CCodecConfig: c2 config diff is Dict {
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-19 14:37:06.049  3028  6393 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-19 14:37:06.049  3028  6393 D CCodecConfig: }
+12-19 14:37:06.051  3028  6393 I MediaCodec: MediaCodec will operate in async mode
+12-19 14:37:06.052  3028  6393 D MediaCodec: flushMediametrics
+12-19 14:37:06.052  3028  6393 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-19 14:37:06.052  3028  6393 D CCodecConfig: no c2 equivalents for log-session-id
+12-19 14:37:06.052  3028  6393 D CCodecConfig: no c2 equivalents for flags
+12-19 14:37:06.053  3028  6393 D CCodecConfig: config failed => CORRUPTED
+12-19 14:37:06.053  3028  6393 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-19 14:37:06.053  3028  6393 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-19 14:37:06.053  3028  6393 W Codec2Client: query -- param skipped: index = 1107298332.
+12-19 14:37:06.053  3028  6393 D CCodec  : client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-19 14:37:06.053  3028  6393 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-19 14:37:06.053  3028  6393 D CCodec  : encoding statistics level = 0
+12-19 14:37:06.053  3028  6393 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t bitrate = 64000
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t channel-count = 1
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t max-input-size = 8192
+12-19 14:37:06.053  3028  6393 D CCodec  :   string mime = "audio/mpeg"
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:37:06.053  3028  6393 D CCodec  : }
+12-19 14:37:06.053  3028  6393 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t channel-count = 1
+12-19 14:37:06.053  3028  6393 D CCodec  :   string mime = "audio/raw"
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:37:06.053  3028  6393 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-19 14:37:06.053  3028  6393 D CCodec  : }
+12-19 14:37:06.053  3028  6393 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:37:06.053  3028  5804 D MediaCodec: keep callback message for reclaim
+12-19 14:37:06.054  3028  6393 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:37:06.054  3028  6393 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:37:06.054  3028  6393 D C2Store : Using DMABUF Heaps
+12-19 14:37:06.056  3028  6393 D CCodecBufferChannel: [c2.android.mp3.decoder#645] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-19 14:37:06.057  3028  6393 I CCodecBufferChannel: [c2.android.mp3.decoder#645] Created output block pool with allocatorID 16 => poolID 27 - OK
+12-19 14:37:06.057  3028  6393 D CCodecBufferChannel: [c2.android.mp3.decoder#645] Configured output block pool ids 27 => OK
+12-19 14:37:06.057  3028  6393 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-19 14:37:06.192  3028  3135 D EGL_emulation: app_time_stats: avg=2565.30ms min=116.26ms max=12249.63ms count=5
+12-19 14:37:06.437  3028  5804 D AudioTrack: getTimestamp_l(17): device stall time corrected using current time 149878723880
+12-19 14:37:07.314  3028  3135 D EGL_emulation: app_time_stats: avg=373.69ms min=208.49ms max=528.02ms count=3
+12-19 14:37:08.424  3028  3135 D EGL_emulation: app_time_stats: avg=157.90ms min=123.60ms max=190.24ms count=7
+12-19 14:37:09.443  3028  3135 D EGL_emulation: app_time_stats: avg=166.32ms min=138.55ms max=191.80ms count=6
+12-19 14:37:10.643  3028  3135 D EGL_emulation: app_time_stats: avg=200.07ms min=171.92ms max=217.79ms count=6
+12-19 14:37:11.484  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 200/205 (recycle/alloc) - 5/400 (fetch/transfer)
+12-19 14:37:11.731  3028  3135 D EGL_emulation: app_time_stats: avg=179.32ms min=130.97ms max=191.56ms count=6
+12-19 14:37:12.824  3028  3135 D EGL_emulation: app_time_stats: avg=182.13ms min=152.09ms max=208.48ms count=6
+12-19 14:37:14.032  3028  3135 D EGL_emulation: app_time_stats: avg=201.30ms min=175.62ms max=232.64ms count=6
+12-19 14:37:15.086  3028  3135 D EGL_emulation: app_time_stats: avg=210.70ms min=177.38ms max=247.39ms count=5
+12-19 14:37:15.089  3028  3118 D EGL_emulation: app_time_stats: avg=22769.20ms min=22769.20ms max=22769.20ms count=1
+12-19 14:37:16.151  3028  3135 D EGL_emulation: app_time_stats: avg=176.24ms min=124.13ms max=239.20ms count=6
+12-19 14:37:16.514  3028  3073 I es.podcarp.app: Background concurrent copying GC freed 14701(1249KB) AllocSpace objects, 49(940KB) LOS objects, 49% free, 5297KB/10MB, paused 24us,15us total 208.348ms
+12-19 14:37:16.897  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 395/400 (recycle/alloc) - 6/796 (fetch/transfer)
+12-19 14:37:17.297  3028  3135 D EGL_emulation: app_time_stats: avg=158.19ms min=126.21ms max=192.07ms count=7
+12-19 14:37:18.424  3028  3135 D EGL_emulation: app_time_stats: avg=157.97ms min=134.83ms max=179.08ms count=7
+12-19 14:37:19.478  3028  3135 D EGL_emulation: app_time_stats: avg=175.51ms min=151.85ms max=199.59ms count=6
+12-19 14:37:20.490  3028  3135 D EGL_emulation: app_time_stats: avg=202.35ms min=185.89ms max=231.76ms count=5
+12-19 14:37:21.545  3028  3135 D EGL_emulation: app_time_stats: avg=174.25ms min=123.87ms max=194.14ms count=6
+12-19 14:37:22.260  3028  6397 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 598/603 (recycle/alloc) - 7/1198 (fetch/transfer)
+12-19 14:37:22.757  3028  3135 D EGL_emulation: app_time_stats: avg=172.79ms min=123.85ms max=230.23ms count=7
+12-19 14:37:23.894  3028  3135 D EGL_emulation: app_time_stats: avg=189.48ms min=139.66ms max=229.01ms count=6
+12-19 14:37:25.096  3028  3135 D EGL_emulation: app_time_stats: avg=200.35ms min=165.69ms max=222.39ms count=6
+12-19 14:37:25.321  3028  3118 D EGL_emulation: app_time_stats: avg=10231.68ms min=10231.68ms max=10231.68ms count=1
+12-19 14:37:26.241  3028  3135 D EGL_emulation: app_time_stats: avg=190.91ms min=161.27ms max=264.64ms count=6
+12-19 14:37:27.360  3028  3135 D EGL_emulation: app_time_stats: avg=152.49ms min=119.44ms max=183.77ms count=7
+12-19 14:37:27.364  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 784/789 (recycle/alloc) - 9/1569 (fetch/transfer)
+12-19 14:37:28.486  3028  3135 D EGL_emulation: app_time_stats: avg=186.43ms min=158.06ms max=226.66ms count=6
+12-19 14:37:29.188  3028  3118 D EGL_emulation: app_time_stats: avg=3867.10ms min=3867.10ms max=3867.10ms count=1
+12-19 14:37:29.493  3028  3135 D EGL_emulation: app_time_stats: avg=201.46ms min=126.73ms max=313.27ms count=5
+12-19 14:37:30.654  3028  3135 D EGL_emulation: app_time_stats: avg=164.54ms min=125.57ms max=202.25ms count=7
+12-19 14:37:31.797  3028  3135 D EGL_emulation: app_time_stats: avg=161.70ms min=121.59ms max=204.73ms count=7
+12-19 14:37:32.828  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 985/990 (recycle/alloc) - 9/1976 (fetch/transfer)
+12-19 14:37:32.854  3028  3135 D EGL_emulation: app_time_stats: avg=173.73ms min=132.04ms max=202.03ms count=6
+12-19 14:37:34.050  3028  3135 D EGL_emulation: app_time_stats: avg=199.32ms min=189.74ms max=208.23ms count=6
+12-19 14:37:35.252  3028  3135 D EGL_emulation: app_time_stats: avg=200.36ms min=180.20ms max=218.93ms count=6
+12-19 14:37:36.328  3028  3135 D EGL_emulation: app_time_stats: avg=179.34ms min=117.42ms max=220.20ms count=6
+12-19 14:37:37.443  3028  3135 D EGL_emulation: app_time_stats: avg=155.53ms min=115.02ms max=204.02ms count=7
+12-19 14:37:38.174  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1189/1194 (recycle/alloc) - 9/2384 (fetch/transfer)
+12-19 14:37:38.600  3028  3135 D EGL_emulation: app_time_stats: avg=159.52ms min=115.08ms max=195.66ms count=7
+12-19 14:37:39.355  3028  3118 D EGL_emulation: app_time_stats: avg=10166.99ms min=10166.99ms max=10166.99ms count=1
+12-19 14:37:39.674  3028  3135 D EGL_emulation: app_time_stats: avg=214.81ms min=159.29ms max=277.14ms count=5
+12-19 14:37:40.832  3028  3135 D EGL_emulation: app_time_stats: avg=192.75ms min=160.20ms max=219.98ms count=6
+12-19 14:37:41.888  3028  3135 D EGL_emulation: app_time_stats: avg=175.86ms min=141.88ms max=194.55ms count=6
+12-19 14:37:42.462  3028  3118 D EGL_emulation: app_time_stats: avg=3106.74ms min=3106.74ms max=3106.74ms count=1
+12-19 14:37:43.031  3028  3135 D EGL_emulation: app_time_stats: avg=189.33ms min=157.71ms max=226.12ms count=6
+12-19 14:37:43.632  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1389/1394 (recycle/alloc) - 9/2784 (fetch/transfer)
+12-19 14:37:44.214  3028  3135 D EGL_emulation: app_time_stats: avg=163.71ms min=127.31ms max=214.43ms count=7
+12-19 14:37:45.218  3028  3135 D EGL_emulation: app_time_stats: avg=200.73ms min=188.05ms max=217.47ms count=5
+12-19 14:37:46.310  3028  3135 D EGL_emulation: app_time_stats: avg=182.00ms min=121.16ms max=204.19ms count=6
+12-19 14:37:47.450  3028  3135 D EGL_emulation: app_time_stats: avg=161.56ms min=126.00ms max=194.33ms count=7
+12-19 14:37:48.475  3028  3135 D EGL_emulation: app_time_stats: avg=170.72ms min=136.30ms max=200.96ms count=6
+12-19 14:37:49.033  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1587/1592 (recycle/alloc) - 10/3180 (fetch/transfer)
+12-19 14:37:49.666  3028  3135 D EGL_emulation: app_time_stats: avg=198.41ms min=184.81ms max=220.87ms count=6
+12-19 14:37:50.673  3028  3135 D EGL_emulation: app_time_stats: avg=201.39ms min=197.59ms max=207.36ms count=5
+12-19 14:37:51.686  3028  3135 D EGL_emulation: app_time_stats: avg=166.36ms min=122.82ms max=216.78ms count=6
+12-19 14:37:52.707  3028  3135 D EGL_emulation: app_time_stats: avg=168.35ms min=150.56ms max=225.54ms count=6
+12-19 14:37:52.715  3028  3118 D EGL_emulation: app_time_stats: avg=10253.01ms min=10253.01ms max=10253.01ms count=1
+12-19 14:37:53.728  3028  3135 D EGL_emulation: app_time_stats: avg=166.19ms min=122.14ms max=194.31ms count=6
+12-19 14:37:54.260  3028  6397 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 1780/1785 (recycle/alloc) - 10/3562 (fetch/transfer)
+12-19 14:37:54.834  3028  3135 D EGL_emulation: app_time_stats: avg=154.29ms min=124.39ms max=198.55ms count=7
+12-19 14:37:55.983  3028  3135 D EGL_emulation: app_time_stats: avg=161.92ms min=121.63ms max=214.39ms count=7
+12-19 14:37:56.737  3028  3118 D EGL_emulation: app_time_stats: avg=4022.31ms min=4022.31ms max=4022.31ms count=1
+12-19 14:37:56.992  3028  3135 D EGL_emulation: app_time_stats: avg=167.34ms min=145.53ms max=199.52ms count=6
+12-19 14:37:58.163  3028  3135 D EGL_emulation: app_time_stats: avg=166.49ms min=123.35ms max=213.15ms count=7
+12-19 14:37:59.170  3028  3135 D EGL_emulation: app_time_stats: avg=166.02ms min=147.32ms max=183.28ms count=6
+12-19 14:37:59.596  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1974/1979 (recycle/alloc) - 10/3954 (fetch/transfer)
+12-19 14:38:00.311  3028  3135 D EGL_emulation: app_time_stats: avg=189.66ms min=155.41ms max=234.51ms count=6
+12-19 14:38:01.347  3028  3135 D EGL_emulation: app_time_stats: avg=207.13ms min=162.89ms max=264.97ms count=5
+12-19 14:38:02.528  3028  3135 D EGL_emulation: app_time_stats: avg=168.73ms min=129.27ms max=198.55ms count=7
+12-19 14:38:03.699  3028  3135 D EGL_emulation: app_time_stats: avg=195.13ms min=154.55ms max=249.85ms count=6
+12-19 14:38:04.834  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2172/2177 (recycle/alloc) - 11/4350 (fetch/transfer)
+12-19 14:38:04.924  3028  3135 D EGL_emulation: app_time_stats: avg=204.12ms min=180.38ms max=235.04ms count=6
+12-19 14:38:05.935  3028  3135 D EGL_emulation: app_time_stats: avg=201.81ms min=170.97ms max=229.53ms count=5
+12-19 14:38:06.791  3028  5804 D AudioTrack: getTimestamp_l(17): device stall time corrected using current time 210233038971
+12-19 14:38:06.834  3028  3118 D EGL_emulation: app_time_stats: avg=10093.32ms min=10093.32ms max=10093.32ms count=1
+12-19 14:38:07.047  3028  3135 D EGL_emulation: app_time_stats: avg=180.35ms min=146.61ms max=201.72ms count=6
+12-19 14:38:08.129  3028  3135 D EGL_emulation: app_time_stats: avg=171.79ms min=131.91ms max=201.74ms count=6
+12-19 14:38:09.193  3028  3135 D EGL_emulation: app_time_stats: avg=174.55ms min=140.35ms max=211.58ms count=6
+12-19 14:38:10.068  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2363/2368 (recycle/alloc) - 11/4732 (fetch/transfer)
+12-19 14:38:10.173  3028  3118 D EGL_emulation: app_time_stats: avg=3338.71ms min=3338.71ms max=3338.71ms count=1
+12-19 14:38:10.361  3028  3135 D EGL_emulation: app_time_stats: avg=194.80ms min=174.65ms max=230.96ms count=6
+12-19 14:38:11.481  3028  3135 D EGL_emulation: app_time_stats: avg=153.88ms min=133.77ms max=198.71ms count=7
+12-19 14:38:12.583  3028  3135 D EGL_emulation: app_time_stats: avg=153.43ms min=116.94ms max=178.43ms count=7
+12-19 14:38:13.716  3028  3135 D EGL_emulation: app_time_stats: avg=188.67ms min=166.99ms max=203.13ms count=6
+12-19 14:38:14.718  3028  3135 D EGL_emulation: app_time_stats: avg=200.31ms min=176.68ms max=227.08ms count=5
+12-19 14:38:15.205  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2557/2562 (recycle/alloc) - 11/5120 (fetch/transfer)
+12-19 14:38:15.718  3028  3135 D EGL_emulation: app_time_stats: avg=199.98ms min=179.49ms max=219.47ms count=5
+12-19 14:38:16.885  3028  3135 D EGL_emulation: app_time_stats: avg=164.64ms min=121.84ms max=215.59ms count=7
+12-19 14:38:17.982  3028  3135 D EGL_emulation: app_time_stats: avg=156.54ms min=122.65ms max=195.99ms count=7
+12-19 14:38:19.085  3028  3135 D EGL_emulation: app_time_stats: avg=155.30ms min=120.95ms max=197.23ms count=7
+12-19 14:38:20.086  3028  3135 D EGL_emulation: app_time_stats: avg=200.26ms min=192.30ms max=211.22ms count=5
+12-19 14:38:20.318  3028  3118 D EGL_emulation: app_time_stats: avg=10145.44ms min=10145.44ms max=10145.44ms count=1
+12-19 14:38:20.658  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2749/2754 (recycle/alloc) - 12/5504 (fetch/transfer)
+12-19 14:38:21.240  3028  3135 D EGL_emulation: app_time_stats: avg=192.20ms min=155.44ms max=223.72ms count=6
+12-19 14:38:22.310  3028  3135 D EGL_emulation: app_time_stats: avg=151.88ms min=120.83ms max=175.45ms count=7
+12-19 14:38:23.461  3028  3135 D EGL_emulation: app_time_stats: avg=163.08ms min=118.93ms max=191.89ms count=7
+12-19 14:38:24.467  3028  3135 D EGL_emulation: app_time_stats: avg=166.11ms min=130.77ms max=213.79ms count=6
+12-19 14:38:25.039  3028  3118 D EGL_emulation: app_time_stats: avg=4720.83ms min=4720.83ms max=4720.83ms count=1
+12-19 14:38:25.563  3028  3135 D EGL_emulation: app_time_stats: avg=176.93ms min=167.73ms max=193.48ms count=6
+12-19 14:38:25.695  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 2916/2921 (recycle/alloc) - 13/5833 (fetch/transfer)
+12-19 14:38:26.669  3028  3135 D EGL_emulation: app_time_stats: avg=155.77ms min=134.26ms max=168.33ms count=7
+12-19 14:38:27.752  3028  3135 D EGL_emulation: app_time_stats: avg=150.89ms min=112.98ms max=177.62ms count=7
+12-19 14:38:28.863  3028  3135 D EGL_emulation: app_time_stats: avg=153.83ms min=123.53ms max=174.22ms count=7
+12-19 14:38:30.038  3028  3135 D EGL_emulation: app_time_stats: avg=195.70ms min=170.47ms max=215.11ms count=6
+12-19 14:38:30.754  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3104/3109 (recycle/alloc) - 13/6214 (fetch/transfer)
+12-19 14:38:31.193  3028  3135 D EGL_emulation: app_time_stats: avg=192.49ms min=160.99ms max=207.70ms count=6
+12-19 14:38:32.310  3028  3135 D EGL_emulation: app_time_stats: avg=157.70ms min=127.60ms max=193.48ms count=7
+12-19 14:38:33.423  3028  3135 D EGL_emulation: app_time_stats: avg=155.58ms min=121.61ms max=182.33ms count=7
+12-19 14:38:34.513  3028  3135 D EGL_emulation: app_time_stats: avg=180.55ms min=162.53ms max=198.58ms count=6
+12-19 14:38:35.168  3028  3118 D EGL_emulation: app_time_stats: avg=10128.08ms min=10128.08ms max=10128.08ms count=1
+12-19 14:38:35.519  3028  3135 D EGL_emulation: app_time_stats: avg=201.21ms min=163.20ms max=241.87ms count=5
+12-19 14:38:35.785  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3289/3294 (recycle/alloc) - 13/6584 (fetch/transfer)
+12-19 14:38:36.592  3028  3135 D EGL_emulation: app_time_stats: avg=176.03ms min=140.59ms max=208.16ms count=6
+12-19 14:38:37.708  3028  3135 D EGL_emulation: app_time_stats: avg=157.72ms min=140.08ms max=178.37ms count=7
+12-19 14:38:38.579  3028  3118 D EGL_emulation: app_time_stats: avg=3410.20ms min=3410.20ms max=3410.20ms count=1
+12-19 14:38:38.769  3028  3135 D EGL_emulation: app_time_stats: avg=176.37ms min=154.87ms max=210.37ms count=6
+12-19 14:38:39.907  3028  3135 D EGL_emulation: app_time_stats: avg=160.95ms min=145.83ms max=181.44ms count=7
+12-19 14:38:40.841  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3469/3474 (recycle/alloc) - 13/6944 (fetch/transfer)
+12-19 14:38:40.982  3028  3135 D EGL_emulation: app_time_stats: avg=178.36ms min=140.64ms max=208.46ms count=6
+12-19 14:38:42.036  3028  3135 D EGL_emulation: app_time_stats: avg=174.46ms min=124.18ms max=253.08ms count=6
+12-19 14:38:43.209  3028  3135 D EGL_emulation: app_time_stats: avg=195.45ms min=153.84ms max=224.78ms count=6
+12-19 14:38:44.395  3028  3135 D EGL_emulation: app_time_stats: avg=197.55ms min=173.40ms max=223.89ms count=6
+12-19 14:38:45.396  3028  3135 D EGL_emulation: app_time_stats: avg=200.31ms min=184.16ms max=212.42ms count=5
+12-19 14:38:46.102  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3671/3676 (recycle/alloc) - 13/7348 (fetch/transfer)
+12-19 14:38:46.489  3028  3135 D EGL_emulation: app_time_stats: avg=182.09ms min=145.96ms max=206.07ms count=6
+12-19 14:38:47.645  3028  3135 D EGL_emulation: app_time_stats: avg=161.58ms min=130.79ms max=201.49ms count=7
+12-19 14:38:48.783  3028  3118 D EGL_emulation: app_time_stats: avg=10203.78ms min=10203.78ms max=10203.78ms count=1
+12-19 14:38:48.783  3028  3135 D EGL_emulation: app_time_stats: avg=158.80ms min=127.14ms max=198.19ms count=7
+12-19 14:38:49.899  3028  3135 D EGL_emulation: app_time_stats: avg=185.91ms min=149.50ms max=196.78ms count=6
+12-19 14:38:50.903  3028  3135 D EGL_emulation: app_time_stats: avg=200.82ms min=187.68ms max=215.20ms count=5
+12-19 14:38:51.529  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3869/3874 (recycle/alloc) - 14/7744 (fetch/transfer)
+12-19 14:38:51.904  3028  3135 D EGL_emulation: app_time_stats: avg=166.39ms min=121.95ms max=210.95ms count=6
+12-19 14:38:52.249  3028  3118 D EGL_emulation: app_time_stats: avg=3466.65ms min=3466.65ms max=3466.65ms count=1
+12-19 14:38:53.004  3028  3135 D EGL_emulation: app_time_stats: avg=182.81ms min=117.49ms max=255.55ms count=6
+12-19 14:38:54.098  3028  3135 D EGL_emulation: app_time_stats: avg=153.32ms min=130.53ms max=176.95ms count=7
+12-19 14:38:55.184  3028  3135 D EGL_emulation: app_time_stats: avg=178.86ms min=116.05ms max=211.71ms count=6
+12-19 14:38:56.202  3028  3135 D EGL_emulation: app_time_stats: avg=203.60ms min=197.01ms max=212.55ms count=5
+12-19 14:38:56.879  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 4064/4069 (recycle/alloc) - 14/8128 (fetch/transfer)
+12-19 14:38:57.286  3028  3135 D EGL_emulation: app_time_stats: avg=153.48ms min=120.79ms max=178.86ms count=7
+12-19 14:38:58.401  3028  3135 D EGL_emulation: app_time_stats: avg=154.95ms min=123.16ms max=195.25ms count=7
+12-19 14:38:59.457  3028  3135 D EGL_emulation: app_time_stats: avg=172.77ms min=144.47ms max=203.74ms count=6
+12-19 14:39:00.634  3028  3135 D EGL_emulation: app_time_stats: avg=196.06ms min=155.41ms max=271.59ms count=6
+12-19 14:39:01.688  3028  3135 D EGL_emulation: app_time_stats: avg=173.47ms min=129.57ms max=238.50ms count=6
+12-19 14:39:01.965  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4247/4252 (recycle/alloc) - 15/8500 (fetch/transfer)
+12-19 14:39:02.462  3028  3118 D EGL_emulation: app_time_stats: avg=10212.27ms min=10212.27ms max=10212.27ms count=1
+12-19 14:39:02.839  3028  3135 D EGL_emulation: app_time_stats: avg=191.74ms min=148.08ms max=227.53ms count=6
+12-19 14:39:04.046  3028  3135 D EGL_emulation: app_time_stats: avg=201.15ms min=190.25ms max=212.01ms count=6
+12-19 14:39:05.237  3028  3135 D EGL_emulation: app_time_stats: avg=198.33ms min=187.29ms max=210.57ms count=6
+12-19 14:39:05.707  3028  3118 D EGL_emulation: app_time_stats: avg=3244.77ms min=3244.77ms max=3244.77ms count=1
+12-19 14:39:06.342  3028  3135 D EGL_emulation: app_time_stats: avg=182.90ms min=116.31ms max=220.20ms count=6
+12-19 14:39:07.308  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4448/4453 (recycle/alloc) - 16/8902 (fetch/transfer)
+12-19 14:39:07.403  3028  3135 D EGL_emulation: app_time_stats: avg=149.18ms min=124.88ms max=161.66ms count=7
+12-19 14:39:08.560  3028  3135 D EGL_emulation: app_time_stats: avg=164.28ms min=143.49ms max=191.59ms count=7
+12-19 14:39:09.735  3028  3135 D EGL_emulation: app_time_stats: avg=165.48ms min=117.36ms max=205.16ms count=7
+12-19 14:39:10.735  3028  3135 D EGL_emulation: app_time_stats: avg=199.98ms min=192.90ms max=212.80ms count=5
+12-19 14:39:11.747  3028  3135 D EGL_emulation: app_time_stats: avg=165.54ms min=129.10ms max=202.76ms count=6
+12-19 14:39:12.809  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4657/4662 (recycle/alloc) - 16/9320 (fetch/transfer)
+12-19 14:39:12.937  3028  3135 D EGL_emulation: app_time_stats: avg=169.89ms min=141.72ms max=202.84ms count=7
+12-19 14:39:13.937  3028  3135 D EGL_emulation: app_time_stats: avg=199.95ms min=169.98ms max=229.96ms count=5
+12-19 14:39:14.945  3028  3135 D EGL_emulation: app_time_stats: avg=201.53ms min=171.67ms max=226.28ms count=5
+12-19 14:39:15.992  3028  3135 D EGL_emulation: app_time_stats: avg=209.50ms min=193.14ms max=254.01ms count=5
+12-19 14:39:16.077  3028  3118 D EGL_emulation: app_time_stats: avg=10370.01ms min=10370.01ms max=10370.01ms count=1
+12-19 14:39:17.047  3028  3135 D EGL_emulation: app_time_stats: avg=170.40ms min=119.19ms max=308.93ms count=6
+12-19 14:39:18.102  3028  3135 D EGL_emulation: app_time_stats: avg=146.30ms min=118.99ms max=190.98ms count=7
+12-19 14:39:18.167  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4858/4863 (recycle/alloc) - 17/9722 (fetch/transfer)
+12-19 14:39:19.306  3028  3135 D EGL_emulation: app_time_stats: avg=199.23ms min=164.27ms max=229.57ms count=6
+12-19 14:39:19.310  3028  3118 D EGL_emulation: app_time_stats: avg=3232.71ms min=3232.71ms max=3232.71ms count=1
+12-19 14:39:20.466  3028  3135 D EGL_emulation: app_time_stats: avg=158.74ms min=109.51ms max=213.18ms count=7
+12-19 14:39:21.501  3028  3135 D EGL_emulation: app_time_stats: avg=171.70ms min=122.15ms max=214.19ms count=6
+12-19 14:39:22.669  3028  3135 D EGL_emulation: app_time_stats: avg=193.49ms min=179.43ms max=202.52ms count=6
+12-19 14:39:23.528  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5060/5065 (recycle/alloc) - 17/10126 (fetch/transfer)
+12-19 14:39:23.674  3028  3135 D EGL_emulation: app_time_stats: avg=201.13ms min=180.16ms max=217.47ms count=5
+12-19 14:39:24.869  3028  3135 D EGL_emulation: app_time_stats: avg=199.11ms min=185.72ms max=217.32ms count=6
+12-19 14:39:26.070  3028  3135 D EGL_emulation: app_time_stats: avg=200.16ms min=189.74ms max=210.97ms count=6
+12-19 14:39:26.968  3028  5804 D AudioTrack: getTimestamp_l(17): device stall time corrected using current time 290410369909
+12-19 14:39:27.141  3028  3135 D EGL_emulation: app_time_stats: avg=151.25ms min=139.21ms max=168.57ms count=7
+12-19 14:39:28.237  3028  3135 D EGL_emulation: app_time_stats: avg=155.35ms min=108.42ms max=190.42ms count=7
+12-19 14:39:28.904  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5254/5259 (recycle/alloc) - 17/10514 (fetch/transfer)
+12-19 14:39:29.352  3028  3135 D EGL_emulation: app_time_stats: avg=185.30ms min=166.99ms max=206.93ms count=6
+12-19 14:39:29.621  3028  3118 D EGL_emulation: app_time_stats: avg=10310.72ms min=10310.72ms max=10310.72ms count=1
+12-19 14:39:30.352  3028  3135 D EGL_emulation: app_time_stats: avg=198.02ms min=149.29ms max=264.96ms count=5
+12-19 14:39:31.481  3028  3135 D EGL_emulation: app_time_stats: avg=188.03ms min=132.90ms max=224.43ms count=6
+12-19 14:39:32.590  3028  3135 D EGL_emulation: app_time_stats: avg=156.45ms min=129.40ms max=182.71ms count=7
+12-19 14:39:33.753  3028  3135 D EGL_emulation: app_time_stats: avg=191.85ms min=123.76ms max=371.68ms count=6
+12-19 14:39:34.313  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5455/5460 (recycle/alloc) - 18/10917 (fetch/transfer)
+12-19 14:39:34.765  3028  3135 D EGL_emulation: app_time_stats: avg=167.68ms min=116.78ms max=216.10ms count=6
+12-19 14:39:35.011  3028  3118 D EGL_emulation: app_time_stats: avg=5390.22ms min=5390.22ms max=5390.22ms count=1
+12-19 14:39:35.933  3028  3135 D EGL_emulation: app_time_stats: avg=163.23ms min=134.81ms max=210.60ms count=7
+12-19 14:39:36.254  3028  3073 I es.podcarp.app: Background concurrent copying GC freed 49394(3103KB) AllocSpace objects, 107(1824KB) LOS objects, 49% free, 5873KB/11MB, paused 25us,11us total 168.488ms
+12-19 14:39:37.125  3028  3135 D EGL_emulation: app_time_stats: avg=167.23ms min=114.32ms max=201.11ms count=7
+12-19 14:39:37.754  3028  3118 D EGL_emulation: app_time_stats: avg=2742.56ms min=2742.56ms max=2742.56ms count=1
+12-19 14:39:38.253  3028  3135 D EGL_emulation: app_time_stats: avg=186.35ms min=138.38ms max=270.72ms count=6
+12-19 14:39:39.289  3028  3135 D EGL_emulation: app_time_stats: avg=113.86ms min=41.40ms max=183.39ms count=9
+12-19 14:39:39.425  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5641/5646 (recycle/alloc) - 19/11288 (fetch/transfer)
+12-19 14:39:40.487  3028  3135 D EGL_emulation: app_time_stats: avg=199.64ms min=196.52ms max=203.97ms count=6
+12-19 14:39:41.128  3028  3118 D EGL_emulation: app_time_stats: avg=3373.44ms min=3373.44ms max=3373.44ms count=1
+12-19 14:39:41.488  3028  3135 D EGL_emulation: app_time_stats: avg=142.96ms min=45.62ms max=231.73ms count=7
+12-19 14:39:42.689  3028  3135 D EGL_emulation: app_time_stats: avg=200.13ms min=194.53ms max=205.79ms count=6
+12-19 14:39:43.026  3028  3118 D EGL_emulation: app_time_stats: avg=1898.44ms min=1898.44ms max=1898.44ms count=1
+12-19 14:39:43.893  3028  3135 D EGL_emulation: app_time_stats: avg=150.44ms min=66.39ms max=209.59ms count=8
+12-19 14:39:44.046  3028  3118 D EGL_emulation: app_time_stats: avg=1018.88ms min=1018.88ms max=1018.88ms count=1
+12-19 14:39:44.835  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5848/5853 (recycle/alloc) - 20/11702 (fetch/transfer)
+12-19 14:39:45.011  3028  3135 D EGL_emulation: app_time_stats: avg=159.71ms min=88.50ms max=202.04ms count=7
+12-19 14:39:45.104  3028  3118 D EGL_emulation: app_time_stats: avg=1058.64ms min=1058.64ms max=1058.64ms count=1
+12-19 14:39:46.094  3028  3135 D EGL_emulation: app_time_stats: avg=180.52ms min=109.65ms max=203.88ms count=6
+12-19 14:39:46.193  3028  3118 D EGL_emulation: app_time_stats: avg=1084.98ms min=1084.98ms max=1084.98ms count=1
+12-19 14:39:47.189  3028  3135 D EGL_emulation: app_time_stats: avg=136.83ms min=71.56ms max=200.83ms count=8
+12-19 14:39:47.348  3028  3118 D EGL_emulation: app_time_stats: avg=1155.55ms min=1155.55ms max=1155.55ms count=1
+12-19 14:39:48.199  3028  3135 D EGL_emulation: app_time_stats: avg=126.18ms min=40.54ms max=200.02ms count=8
+12-19 14:39:49.372  3028  3135 D EGL_emulation: app_time_stats: avg=166.71ms min=23.29ms max=202.50ms count=7
+12-19 14:39:50.219  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6053/6058 (recycle/alloc) - 20/12112 (fetch/transfer)
+12-19 14:39:50.373  3028  3135 D EGL_emulation: app_time_stats: avg=200.26ms min=198.23ms max=201.44ms count=5
+12-19 14:39:51.375  3028  3135 D EGL_emulation: app_time_stats: avg=166.94ms min=83.66ms max=202.42ms count=6
+12-19 14:39:51.756  3028  3118 D EGL_emulation: app_time_stats: avg=4407.72ms min=4407.72ms max=4407.72ms count=1
+12-19 14:39:52.575  3028  3135 D EGL_emulation: app_time_stats: avg=171.35ms min=82.38ms max=221.17ms count=7
+12-19 14:39:52.854  3028  3118 D EGL_emulation: app_time_stats: avg=1097.91ms min=1097.91ms max=1097.91ms count=1
+12-19 14:39:53.773  3028  3135 D EGL_emulation: app_time_stats: avg=171.14ms min=103.40ms max=212.38ms count=7
+12-19 14:39:53.895  3028  3118 D EGL_emulation: app_time_stats: avg=1038.03ms min=1038.03ms max=1038.03ms count=1
+12-19 14:39:54.972  3028  3135 D EGL_emulation: app_time_stats: avg=171.22ms min=55.31ms max=202.96ms count=7
+12-19 14:39:55.478  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6255/6260 (recycle/alloc) - 21/12516 (fetch/transfer)
+12-19 14:39:55.689  3028  3118 D EGL_emulation: app_time_stats: avg=1794.35ms min=1794.35ms max=1794.35ms count=1
+12-19 14:39:55.972  3028  3135 D EGL_emulation: app_time_stats: avg=141.34ms min=26.23ms max=207.37ms count=7
+12-19 14:39:56.976  3028  3135 D EGL_emulation: app_time_stats: avg=110.39ms min=21.76ms max=198.25ms count=9
+12-19 14:39:57.977  3028  3135 D EGL_emulation: app_time_stats: avg=200.16ms min=197.50ms max=202.03ms count=5
+12-19 14:39:58.981  3028  3135 D EGL_emulation: app_time_stats: avg=200.86ms min=198.34ms max=205.05ms count=5
+12-19 14:39:59.984  3028  3135 D EGL_emulation: app_time_stats: avg=167.05ms min=36.13ms max=204.38ms count=6
+12-19 14:40:00.977  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6465/6470 (recycle/alloc) - 21/12936 (fetch/transfer)
+12-19 14:40:01.095  3028  3135 D EGL_emulation: app_time_stats: avg=90.84ms min=34.51ms max=201.82ms count=12
+12-19 14:40:02.181  3028  3135 D EGL_emulation: app_time_stats: avg=180.99ms min=81.01ms max=212.30ms count=6
+12-19 14:40:03.202  3028  3135 D EGL_emulation: app_time_stats: avg=64.79ms min=27.55ms max=120.03ms count=15
+12-19 14:40:04.380  3028  3135 D EGL_emulation: app_time_stats: avg=167.04ms min=40.20ms max=204.81ms count=7
+12-19 14:40:04.425  3028  3118 D EGL_emulation: app_time_stats: avg=8736.16ms min=8736.16ms max=8736.16ms count=1
+12-19 14:40:05.466  3028  3135 D EGL_emulation: app_time_stats: avg=155.15ms min=77.07ms max=201.84ms count=7
+12-19 14:40:05.494  3028  3118 D EGL_emulation: app_time_stats: avg=1068.24ms min=1068.24ms max=1068.24ms count=1
+12-19 14:40:06.344  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6670/6675 (recycle/alloc) - 22/13346 (fetch/transfer)
+12-19 14:40:06.519  3028  3118 D EGL_emulation: app_time_stats: avg=1024.83ms min=1024.83ms max=1024.83ms count=1
+12-19 14:40:06.619  3028  3135 D EGL_emulation: app_time_stats: avg=164.61ms min=78.54ms max=237.53ms count=7
+12-19 14:40:07.778  3028  3135 D EGL_emulation: app_time_stats: avg=164.16ms min=52.81ms max=202.10ms count=7
+12-19 14:40:08.260  3028  3118 D EGL_emulation: app_time_stats: avg=1741.13ms min=1741.13ms max=1741.13ms count=1
+12-19 14:40:08.978  3028  3135 D EGL_emulation: app_time_stats: avg=171.01ms min=57.19ms max=208.97ms count=7
+12-19 14:40:09.338  3028  3118 D EGL_emulation: app_time_stats: avg=1077.21ms min=1077.21ms max=1077.21ms count=1
+12-19 14:40:09.978  3028  3135 D EGL_emulation: app_time_stats: avg=163.65ms min=84.20ms max=204.13ms count=6
+12-19 14:40:10.369  3028  3118 D EGL_emulation: app_time_stats: avg=1031.26ms min=1031.26ms max=1031.26ms count=1
+12-19 14:40:11.094  3028  3135 D EGL_emulation: app_time_stats: avg=159.36ms min=91.87ms max=226.52ms count=7
+12-19 14:40:11.674  3028  6393 D BufferPoolAccessor2.0: bufferpool2 0x79c4f93b37a8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6871/6876 (recycle/alloc) - 22/13748 (fetch/transfer)
+12-19 14:40:12.186  3028  3135 D EGL_emulation: app_time_stats: avg=136.44ms min=32.32ms max=203.15ms count=8
+12-19 14:40:13.385  3028  3135 D EGL_emulation: app_time_stats: avg=199.86ms min=191.25ms max=208.21ms count=6
+12-19 14:40:14.419  3028  3135 D EGL_emulation: app_time_stats: avg=206.83ms min=198.60ms max=234.77ms count=5
+12-19 14:40:14.868  7362  7362 I es.podcarp.app: Using CollectorTypeCC GC.
+12-19 14:40:14.868  7362  7362 W es.podcarp.app: Unexpected CPU variant for x86: x86_64.
+12-19 14:40:14.868  7362  7362 W es.podcarp.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 14:40:14.888  7362  7362 E es.podcarp.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 14:40:15.016  7362  7362 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 14:40:15.016  7362  7362 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 14:40:15.027  7362  7362 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-19 14:40:15.027  7362  7362 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-19 14:40:15.098  7362  7362 D nativeloader: Configuring clns-6 for other apk /data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/lib/x86_64:/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.podcarp.app
+12-19 14:40:15.114  7362  7362 V GraphicsEnvironment: Currently set values for:
+12-19 14:40:15.114  7362  7362 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 14:40:15.114  7362  7362 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 14:40:15.114  7362  7362 V GraphicsEnvironment: ANGLE GameManagerService for es.podcarp.app: false
+12-19 14:40:15.114  7362  7362 V GraphicsEnvironment: es.podcarp.app is not listed in per-application setting
+12-19 14:40:15.115  7362  7362 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 14:40:15.231  7362  7405 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 14:40:15.232  7362  7405 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 14:40:15.240  7362  7405 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 14:40:15.262  7362  7407 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-19 14:40:15.271  7362  7362 W es.podcarp.app: type=1400 audit(0.0:130): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=84280 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=es.podcarp.app
+12-19 14:40:15.361  7362  7362 D MediaBrowserCompat: Connecting to a MediaBrowserService.
+12-19 14:40:15.362  7362  7408 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-19 14:40:15.376  7362  7362 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-19 14:40:15.444  7362  7376 I TextToSpeech: Connected to TTS engine
+12-19 14:40:15.456  7362  7420 I TextToSpeech: Setting up the connection to TTS engine...
+12-19 14:40:15.593  7362  7362 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 14:40:15.593  7362  7362 W OpenGLRenderer: Unknown dataspace 0
+12-19 14:40:15.931  7362  7403 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 14:40:15.940  7362  7408 I Gralloc4: mapper 4.x is not supported
+12-19 14:40:16.108  7362  7362 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-19 14:40:16.134  7362  7362 I System.out: flutterEngine warmed up
+12-19 14:40:19.087  7362  7408 D EGL_emulation: app_time_stats: avg=73.84ms min=32.93ms max=352.43ms count=18
+12-19 14:40:20.119  7362  7408 D EGL_emulation: app_time_stats: avg=53.39ms min=29.14ms max=83.62ms count=18
+12-19 14:40:20.480  7362  7478 D ProfileInstaller: Skipping profile installation for es.podcarp.app
+12-19 14:40:21.128  7362  7408 D EGL_emulation: app_time_stats: avg=55.89ms min=37.39ms max=91.57ms count=17
+12-19 14:40:22.137  7362  7408 D EGL_emulation: app_time_stats: avg=51.04ms min=29.23ms max=78.44ms count=18
+12-19 14:40:23.145  7362  7408 D EGL_emulation: app_time_stats: avg=52.59ms min=16.46ms max=79.02ms count=18
+12-19 14:40:24.194  7362  7408 D EGL_emulation: app_time_stats: avg=51.34ms min=30.76ms max=86.52ms count=19
+12-19 14:40:25.199  7362  7408 D EGL_emulation: app_time_stats: avg=49.15ms min=31.65ms max=88.67ms count=18
+12-19 14:40:26.214  7362  7408 D EGL_emulation: app_time_stats: avg=51.61ms min=31.66ms max=95.24ms count=18
+12-19 14:40:27.238  7362  7408 D EGL_emulation: app_time_stats: avg=48.51ms min=32.08ms max=80.59ms count=19
+12-19 14:40:28.342  7362  7408 D EGL_emulation: app_time_stats: avg=55.06ms min=26.47ms max=108.83ms count=19
+12-19 14:40:29.380  7362  7408 D EGL_emulation: app_time_stats: avg=50.38ms min=19.67ms max=89.05ms count=18
+12-19 14:40:30.428  7362  7408 D EGL_emulation: app_time_stats: avg=54.67ms min=30.14ms max=73.75ms count=18
+12-19 14:40:30.877  7362  7403 D EGL_emulation: app_time_stats: avg=6955.62ms min=539.46ms max=13371.79ms count=2
+12-19 14:40:31.462  7362  7408 D EGL_emulation: app_time_stats: avg=51.00ms min=24.12ms max=162.18ms count=17
+12-19 14:40:32.213  7362  7403 D EGL_emulation: app_time_stats: avg=1336.28ms min=1336.28ms max=1336.28ms count=1
+12-19 14:40:32.485  7362  7408 D EGL_emulation: app_time_stats: avg=53.15ms min=27.32ms max=91.19ms count=16
+12-19 14:40:33.520  7362  7408 D EGL_emulation: app_time_stats: avg=46.06ms min=27.53ms max=72.29ms count=19
+12-19 14:40:34.269  7362  7403 D EGL_emulation: app_time_stats: avg=2056.07ms min=2056.07ms max=2056.07ms count=1
+12-19 14:40:34.544  7362  7408 D EGL_emulation: app_time_stats: avg=63.90ms min=25.45ms max=139.16ms count=15
+12-19 14:40:35.628  7362  7408 D EGL_emulation: app_time_stats: avg=69.28ms min=30.09ms max=275.63ms count=15
+12-19 14:40:36.582  7362  7403 D EGL_emulation: app_time_stats: avg=2308.21ms min=2308.21ms max=2308.21ms count=1
+12-19 14:40:36.678  7362  7408 D EGL_emulation: app_time_stats: avg=262.12ms min=91.41ms max=413.87ms count=4
+12-19 14:40:37.432  7362  7362 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-19 14:40:37.432  7362  7362 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 14:40:40.891  7362  7403 D EGL_emulation: app_time_stats: avg=4309.17ms min=4309.17ms max=4309.17ms count=1
+12-19 14:40:41.074  7362  7408 D EGL_emulation: app_time_stats: avg=1095.89ms min=17.70ms max=3492.56ms count=4
+12-19 14:41:04.470  7778  7778 I es.podcarp.app: Using CollectorTypeCC GC.
+12-19 14:41:04.471  7778  7778 W es.podcarp.app: Unexpected CPU variant for x86: x86_64.
+12-19 14:41:04.471  7778  7778 W es.podcarp.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 14:41:04.483  7778  7778 E es.podcarp.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 14:41:04.517  7778  7778 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 14:41:04.517  7778  7778 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 14:41:04.523  7778  7778 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-19 14:41:04.523  7778  7778 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-19 14:41:04.530  7778  7778 D nativeloader: Configuring clns-6 for other apk /data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/lib/x86_64:/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.podcarp.app
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment: Currently set values for:
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment: ANGLE GameManagerService for es.podcarp.app: false
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment: es.podcarp.app is not listed in per-application setting
+12-19 14:41:04.752  7778  7778 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 14:41:04.906  7778  7798 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 14:41:04.945  7778  7798 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 14:41:04.962  7778  7798 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 14:41:05.031  7778  7799 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-19 14:41:05.067  7778  7778 W es.podcarp.app: type=1400 audit(0.0:137): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=84280 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=es.podcarp.app
+12-19 14:41:05.086  7778  7778 D MediaBrowserCompat: Connecting to a MediaBrowserService.
+12-19 14:41:05.149  7778  7778 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-19 14:41:05.263  7778  7800 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-19 14:41:05.319  7778  7778 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 14:41:05.321  7778  7778 W OpenGLRenderer: Unknown dataspace 0
+12-19 14:41:05.325  7778  7793 I TextToSpeech: Connected to TTS engine
+12-19 14:41:05.338  7778  7810 I TextToSpeech: Setting up the connection to TTS engine...
+12-19 14:41:05.360  7778  7778 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-19 14:41:05.547  7778  7795 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 14:41:05.575  7778  7800 I Gralloc4: mapper 4.x is not supported
+12-19 14:41:05.753  7778  7778 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-19 14:41:05.778  7778  7778 I System.out: flutterEngine warmed up
+12-19 14:41:07.030  7778  7800 D EGL_emulation: app_time_stats: avg=366.81ms min=27.25ms max=898.53ms count=3
+12-19 14:41:11.135  7778  7894 D ProfileInstaller: Skipping profile installation for es.podcarp.app
+12-19 14:41:18.777  7778  7795 D EGL_emulation: app_time_stats: avg=6304.44ms min=279.13ms max=12329.75ms count=2
+12-19 14:41:18.798  7778  7800 D EGL_emulation: app_time_stats: avg=3922.36ms min=48.77ms max=11652.48ms count=3
+12-19 14:41:19.815  7778  7800 D EGL_emulation: app_time_stats: avg=1010.07ms min=1010.07ms max=1010.07ms count=1
+12-19 14:41:19.911  7778  7795 D EGL_emulation: app_time_stats: avg=1114.09ms min=1114.09ms max=1114.09ms count=1
+12-19 14:41:20.874  7778  7800 D EGL_emulation: app_time_stats: avg=528.81ms min=44.13ms max=1013.49ms count=2
+12-19 14:41:21.902  7778  7800 D EGL_emulation: app_time_stats: avg=1027.59ms min=1027.59ms max=1027.59ms count=1
+12-19 14:41:21.906  7778  7795 D EGL_emulation: app_time_stats: avg=997.46ms min=962.89ms max=1032.04ms count=2
+12-19 14:41:22.698  7778  7778 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-19 14:41:22.698  7778  7778 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 14:41:25.905  7778  7795 D EGL_emulation: app_time_stats: avg=3998.43ms min=3998.43ms max=3998.43ms count=1
+12-19 14:41:25.927  7778  7800 D EGL_emulation: app_time_stats: avg=802.23ms min=22.03ms max=3083.27ms count=5
+12-19 14:41:26.928  7778  7800 D EGL_emulation: app_time_stats: avg=1000.76ms min=1000.76ms max=1000.76ms count=1
+12-19 14:41:26.971  7778  7795 D EGL_emulation: app_time_stats: avg=1066.04ms min=1066.04ms max=1066.04ms count=1
+12-19 14:41:27.790  7778  7778 I ImeTracker: es.podcarp.app:40963f1a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 14:41:27.792  7778  7778 D InputMethodManager: showSoftInput() view=sq{3e76e6f VFE...... .F....ID 0,0-1080,2337 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-19 14:41:27.805  7778  7778 I AssistStructure: Flattened final assist data: 448 bytes, containing 1 windows, 3 views
+12-19 14:41:28.242  7778  7778 D InsetsController: show(ime(), fromIme=true)
+12-19 14:41:28.266  7778  7795 D EGL_emulation: app_time_stats: avg=647.30ms min=463.04ms max=831.56ms count=2
+12-19 14:41:28.273  7778  7778 I ImeTracker: es.podcarp.app:40963f1a: onShown
+12-19 14:41:28.335  7778  7800 D EGL_emulation: app_time_stats: avg=346.26ms min=35.65ms max=796.88ms count=4
+12-19 14:41:29.357  7778  7800 D EGL_emulation: app_time_stats: avg=85.10ms min=32.01ms max=229.58ms count=12
+12-19 14:41:30.402  7778  7800 D EGL_emulation: app_time_stats: avg=72.00ms min=32.97ms max=169.23ms count=14
+12-19 14:41:30.440  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.442  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.442  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.448  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.452  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.706  7778  7778 W RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+12-19 14:41:30.816  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.819  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.823  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.830  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.853  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.857  7778  7778 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-19 14:41:30.858  7778  7778 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-19 14:41:30.864  7778  7778 I ImeTracker: es.podcarp.app:cb279878: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 14:41:30.978  7778  7795 D EGL_emulation: app_time_stats: avg=1335.51ms min=27.72ms max=2643.30ms count=2
+12-19 14:41:31.013  7778  7778 I ImeTracker: es.podcarp.app:270f9659: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 14:41:31.014  7778  7778 I ImeTracker: es.podcarp.app:cb279878: onHidden
+12-19 14:41:31.085  7778  7778 W RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+12-19 14:41:31.086  7778  7778 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@28712318 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@1b9ffcd
+12-19 14:41:38.528  7778  7778 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@es.podcarp.app>
+12-19 14:41:41.298  7778  7778 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@es.podcarp.app>
+12-19 14:41:51.910  8280  8280 I es.podcarp.app: Using CollectorTypeCC GC.
+12-19 14:41:51.911  8280  8280 W es.podcarp.app: Unexpected CPU variant for x86: x86_64.
+12-19 14:41:51.911  8280  8280 W es.podcarp.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 14:41:51.912  8280  8280 E es.podcarp.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 14:41:52.142  8280  8280 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 14:41:52.142  8280  8280 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 14:41:52.145  8280  8280 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-19 14:41:52.145  8280  8280 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-19 14:41:52.243  8280  8280 D nativeloader: Configuring clns-6 for other apk /data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/lib/x86_64:/data/app/~~HsFPEFQlApVk2e2JZi67Pw==/es.podcarp.app-pvUfV1nxDYK7Za-cooh0uw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.podcarp.app
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment: Currently set values for:
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment: ANGLE GameManagerService for es.podcarp.app: false
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment: es.podcarp.app is not listed in per-application setting
+12-19 14:41:52.322  8280  8280 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 14:41:52.350  8280  8298 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 14:41:52.356  8280  8298 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 14:41:52.357  8280  8298 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 14:41:52.540  8280  8301 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-19 14:41:52.535  8280  8280 W es.podcarp.app: type=1400 audit(0.0:149): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=84280 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=es.podcarp.app
+12-19 14:41:52.607  8280  8280 D MediaBrowserCompat: Connecting to a MediaBrowserService.
+12-19 14:41:52.620  8280  8280 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-19 14:41:52.638  8280  8293 I TextToSpeech: Connected to TTS engine
+12-19 14:41:52.642  8280  8310 I TextToSpeech: Setting up the connection to TTS engine...
+12-19 14:41:52.654  8280  8302 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-19 14:41:52.680  8280  8280 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 14:41:52.681  8280  8280 W OpenGLRenderer: Unknown dataspace 0
+12-19 14:41:52.702  8280  8297 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 14:41:52.709  8280  8302 I Gralloc4: mapper 4.x is not supported
+12-19 14:41:52.826  8280  8280 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-19 14:41:52.854  8280  8280 I System.out: flutterEngine warmed up
+12-19 14:41:54.198  8280  8302 D EGL_emulation: app_time_stats: avg=410.30ms min=28.56ms max=897.78ms count=3
+12-19 14:41:55.232  8280  8302 D EGL_emulation: app_time_stats: avg=52.10ms min=27.64ms max=80.44ms count=18
+12-19 14:41:56.269  8280  8302 D EGL_emulation: app_time_stats: avg=49.22ms min=28.13ms max=79.82ms count=19
+12-19 14:41:57.272  8280  8302 D EGL_emulation: app_time_stats: avg=48.86ms min=26.67ms max=74.48ms count=18
+12-19 14:41:58.335  8280  8302 D EGL_emulation: app_time_stats: avg=48.67ms min=28.12ms max=70.28ms count=20
+12-19 14:41:58.547  8280  8359 D ProfileInstaller: Skipping profile installation for es.podcarp.app
+12-19 14:41:59.387  8280  8302 D EGL_emulation: app_time_stats: avg=53.22ms min=33.57ms max=102.72ms count=19
+12-19 14:42:00.448  8280  8302 D EGL_emulation: app_time_stats: avg=46.66ms min=28.51ms max=69.82ms count=19
+12-19 14:42:01.472  8280  8302 D EGL_emulation: app_time_stats: avg=49.29ms min=26.67ms max=80.49ms count=19
+12-19 14:42:02.524  8280  8302 D EGL_emulation: app_time_stats: avg=51.47ms min=27.88ms max=77.77ms count=19
+12-19 14:42:03.531  8280  8280 I ExoPlayerImpl: Init 9a252ab [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-19 14:42:03.661  8280  8402 D TrafficStats: tagSocket(153) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:03.699  8280  8302 D EGL_emulation: app_time_stats: avg=57.06ms min=21.63ms max=192.28ms count=19
+12-19 14:42:04.774  8280  8302 D EGL_emulation: app_time_stats: avg=45.12ms min=28.21ms max=72.68ms count=21
+12-19 14:42:05.828  8280  8302 D EGL_emulation: app_time_stats: avg=53.99ms min=21.05ms max=168.20ms count=18
+12-19 14:42:06.841  8280  8302 D EGL_emulation: app_time_stats: avg=48.67ms min=29.56ms max=76.45ms count=19
+12-19 14:42:07.540  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 25375(1610KB) AllocSpace objects, 38(612KB) LOS objects, 35% free, 3576KB/5548KB, paused 29us,12us total 103.831ms
+12-19 14:42:07.879  8280  8302 D EGL_emulation: app_time_stats: avg=50.70ms min=27.42ms max=71.42ms count=19
+12-19 14:42:08.107  8280  8280 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-19 14:42:08.107  8280  8280 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 14:42:09.072  8280  8302 D EGL_emulation: app_time_stats: avg=230.17ms min=30.58ms max=963.57ms count=5
+12-19 14:42:09.094  8280  8402 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:09.454  8280  8286 I es.podcarp.app: Background concurrent copying GC freed 27363(1452KB) AllocSpace objects, 28(672KB) LOS objects, 49% free, 3417KB/6835KB, paused 77us,12us total 184.773ms
+12-19 14:42:10.087  8280  8302 D EGL_emulation: app_time_stats: avg=48.36ms min=11.78ms max=110.66ms count=19
+12-19 14:42:10.626  8280  8391 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-19 14:42:10.647  8280  8402 D TrafficStats: tagSocket(161) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:10.663  8280  8754 D CCodec  : allocate(c2.android.mp3.decoder)
+12-19 14:42:10.704  8280  8754 I Codec2Client: Available Codec2 services: "default" "software"
+12-19 14:42:10.705  8280  8754 I CCodec  : setting up 'default' as default (vendor) store
+12-19 14:42:10.724  8280  8754 I CCodec  : Created component [c2.android.mp3.decoder]
+12-19 14:42:10.725  8280  8754 D CCodecConfig: read media type: audio/mpeg
+12-19 14:42:10.727  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-19 14:42:10.728  8280  8754 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-19 14:42:10.730  8280  8754 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:10.730  8280  8754 D CCodecConfig: c2 config diff is Dict {
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-19 14:42:10.730  8280  8754 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-19 14:42:10.730  8280  8754 D CCodecConfig: }
+12-19 14:42:10.765  8280  8754 I MediaCodec: MediaCodec will operate in async mode
+12-19 14:42:10.766  8280  8754 D MediaCodec: flushMediametrics
+12-19 14:42:10.766  8280  8754 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-19 14:42:10.766  8280  8754 D CCodecConfig: no c2 equivalents for log-session-id
+12-19 14:42:10.766  8280  8754 D CCodecConfig: no c2 equivalents for flags
+12-19 14:42:10.766  8280  8754 D CCodecConfig: config failed => CORRUPTED
+12-19 14:42:10.766  8280  8754 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-19 14:42:10.766  8280  8754 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-19 14:42:10.766  8280  8754 W Codec2Client: query -- param skipped: index = 1107298332.
+12-19 14:42:10.766  8280  8754 D CCodec  : client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-19 14:42:10.766  8280  8754 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-19 14:42:10.767  8280  8754 D CCodec  : encoding statistics level = 0
+12-19 14:42:10.767  8280  8754 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t bitrate = 64000
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t max-input-size = 8192
+12-19 14:42:10.767  8280  8754 D CCodec  :   string mime = "audio/mpeg"
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:10.767  8280  8754 D CCodec  : }
+12-19 14:42:10.767  8280  8754 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:10.767  8280  8754 D CCodec  :   string mime = "audio/raw"
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:10.767  8280  8754 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-19 14:42:10.767  8280  8754 D CCodec  : }
+12-19 14:42:10.767  8280  8754 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:10.767  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:42:10.767  8280  8754 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:42:10.767  8280  8754 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:42:10.768  8280  8754 D C2Store : Using DMABUF Heaps
+12-19 14:42:10.768  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-19 14:42:10.769  8280  8754 I CCodecBufferChannel: [c2.android.mp3.decoder#203] Created output block pool with allocatorID 16 => poolID 28 - OK
+12-19 14:42:10.769  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] Configured output block pool ids 28 => OK
+12-19 14:42:10.769  8280  8754 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-19 14:42:11.103  8280  8302 D EGL_emulation: app_time_stats: avg=73.51ms min=24.18ms max=326.78ms count=13
+12-19 14:42:12.181  8280  8302 D EGL_emulation: app_time_stats: avg=46.13ms min=21.97ms max=106.98ms count=20
+12-19 14:42:12.519  8280  8402 D TrafficStats: tagSocket(161) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:13.370  8280  8302 D EGL_emulation: app_time_stats: avg=87.95ms min=25.75ms max=364.04ms count=13
+12-19 14:42:14.483  8280  8302 D EGL_emulation: app_time_stats: avg=155.35ms min=101.57ms max=324.52ms count=7
+12-19 14:42:15.618  8280  8302 D EGL_emulation: app_time_stats: avg=157.42ms min=111.30ms max=194.21ms count=7
+12-19 14:42:15.793  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:42:15.793  8280  8754 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:15.793  8280  8754 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:42:15.793  8280  8754 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:42:15.801  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] MediaCodec discarded an unknown buffer
+12-19 14:42:15.802  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] MediaCodec discarded an unknown buffer
+12-19 14:42:15.802  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] MediaCodec discarded an unknown buffer
+12-19 14:42:15.802  8280  8754 D CCodecBufferChannel: [c2.android.mp3.decoder#203] MediaCodec discarded an unknown buffer
+12-19 14:42:15.920  8280  8810 D TrafficStats: tagSocket(121) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:15.948  8280  8754 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-19 14:42:15.949  8280  8754 D BufferPoolAccessor2.0: bufferpool2 0x79c4f92e6f78 : 0(0 size) total buffers - 0(0 size) used buffers - 8/13 (recycle/alloc) - 4/8 (fetch/transfer)
+12-19 14:42:15.954  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 32396(2113KB) AllocSpace objects, 21(412KB) LOS objects, 31% free, 4711KB/6835KB, paused 143us,15us total 219.009ms
+12-19 14:42:15.961  8280  8754 D MediaCodec: flushMediametrics
+12-19 14:42:15.962  8280  8754 D MediaCodec: flushMediametrics
+12-19 14:42:15.962  8280  8754 W MediaCodec: no metrics handle found
+12-19 14:42:16.689  8280  8302 D EGL_emulation: app_time_stats: avg=267.77ms min=140.56ms max=520.02ms count=4
+12-19 14:42:16.765  8280  8286 I es.podcarp.app: Background concurrent copying GC freed 16959(2095KB) AllocSpace objects, 52(1092KB) LOS objects, 49% free, 4465KB/8930KB, paused 86us,11us total 103.043ms
+12-19 14:42:18.623  8280  8302 D EGL_emulation: app_time_stats: avg=383.56ms min=113.43ms max=1156.96ms count=5
+12-19 14:42:19.670  8280  8302 D EGL_emulation: app_time_stats: avg=207.86ms min=127.65ms max=471.32ms count=5
+12-19 14:42:20.795  8280  8302 D EGL_emulation: app_time_stats: avg=374.74ms min=200.35ms max=618.57ms count=3
+12-19 14:42:20.854  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-19 14:42:22.012  8280  8302 D EGL_emulation: app_time_stats: avg=170.18ms min=117.28ms max=257.73ms count=7
+12-19 14:42:22.308  8280  8810 D TrafficStats: tagSocket(121) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:23.211  8280  8302 D EGL_emulation: app_time_stats: avg=1199.04ms min=1199.04ms max=1199.04ms count=1
+12-19 14:42:24.238  8280  8302 D EGL_emulation: app_time_stats: avg=342.17ms min=144.38ms max=583.38ms count=3
+12-19 14:42:25.364  8280  8302 D EGL_emulation: app_time_stats: avg=156.95ms min=114.31ms max=200.08ms count=7
+12-19 14:42:26.426  8280  8302 D EGL_emulation: app_time_stats: avg=149.33ms min=121.36ms max=179.19ms count=7
+12-19 14:42:27.484  8280  8830 D TrafficStats: tagSocket(159) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:27.561  8280  8302 D EGL_emulation: app_time_stats: avg=158.74ms min=114.75ms max=190.57ms count=7
+12-19 14:42:28.018  8280  8839 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:28.698  8280  8302 D EGL_emulation: app_time_stats: avg=189.29ms min=133.93ms max=279.98ms count=6
+12-19 14:42:29.809  8280  8302 D EGL_emulation: app_time_stats: avg=157.54ms min=124.42ms max=185.04ms count=7
+12-19 14:42:30.823  8280  8302 D EGL_emulation: app_time_stats: avg=164.05ms min=126.96ms max=211.67ms count=6
+12-19 14:42:31.862  8280  8839 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:31.984  8280  8302 D EGL_emulation: app_time_stats: avg=162.55ms min=116.73ms max=217.25ms count=7
+12-19 14:42:32.589  8280  8391 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-19 14:42:32.592  8280  8851 D CCodec  : allocate(c2.android.mp3.decoder)
+12-19 14:42:32.592  8280  8851 I CCodec  : setting up 'default' as default (vendor) store
+12-19 14:42:32.593  8280  8851 I CCodec  : Created component [c2.android.mp3.decoder]
+12-19 14:42:32.594  8280  8851 D CCodecConfig: read media type: audio/mpeg
+12-19 14:42:32.594  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-19 14:42:32.597  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-19 14:42:32.611  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-19 14:42:32.611  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-19 14:42:32.611  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-19 14:42:32.612  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-19 14:42:32.616  8280  8851 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-19 14:42:32.637  8280  8851 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:32.638  8280  8851 D CCodecConfig: c2 config diff is Dict {
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-19 14:42:32.638  8280  8851 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-19 14:42:32.638  8280  8851 D CCodecConfig: }
+12-19 14:42:32.643  8280  8851 I MediaCodec: MediaCodec will operate in async mode
+12-19 14:42:32.643  8280  8851 D MediaCodec: flushMediametrics
+12-19 14:42:32.643  8280  8851 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-19 14:42:32.643  8280  8851 D CCodecConfig: no c2 equivalents for log-session-id
+12-19 14:42:32.643  8280  8851 D CCodecConfig: no c2 equivalents for flags
+12-19 14:42:32.644  8280  8851 D CCodecConfig: config failed => CORRUPTED
+12-19 14:42:32.646  8280  8851 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-19 14:42:32.646  8280  8851 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-19 14:42:32.652  8280  8851 W Codec2Client: query -- param skipped: index = 1107298332.
+12-19 14:42:32.652  8280  8851 D CCodec  : client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-19 14:42:32.652  8280  8851 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-19 14:42:32.652  8280  8851 D CCodec  : encoding statistics level = 0
+12-19 14:42:32.652  8280  8851 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t bitrate = 64000
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t max-input-size = 8192
+12-19 14:42:32.652  8280  8851 D CCodec  :   string mime = "audio/mpeg"
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:32.652  8280  8851 D CCodec  : }
+12-19 14:42:32.652  8280  8851 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:32.652  8280  8851 D CCodec  :   string mime = "audio/raw"
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:32.652  8280  8851 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-19 14:42:32.652  8280  8851 D CCodec  : }
+12-19 14:42:32.652  8280  8851 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:32.657  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:42:32.657  8280  8851 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:42:32.657  8280  8851 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:42:32.658  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-19 14:42:32.659  8280  8762 D BufferPoolAccessor2.0: bufferpool2 0x79c4f92e6f78 : 0(0 size) total buffers - 0(0 size) used buffers - 8/13 (recycle/alloc) - 4/8 (fetch/transfer)
+12-19 14:42:32.660  8280  8762 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79c4f92e6f78 cached: 0/0M, 0/0% in use; allocs: 13, 62% recycled; transfers: 8, 50% unfetched
+12-19 14:42:32.662  8280  8851 I CCodecBufferChannel: [c2.android.mp3.decoder#96] Created output block pool with allocatorID 16 => poolID 29 - OK
+12-19 14:42:32.669  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] Configured output block pool ids 29 => OK
+12-19 14:42:33.047  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 22856(2634KB) AllocSpace objects, 65(1136KB) LOS objects, 32% free, 6066KB/8930KB, paused 112us,15us total 189.348ms
+12-19 14:42:33.082  8280  8391 D AudioTrack: getTimestamp_l(18): device stall time corrected using current time 476524297672
+12-19 14:42:33.102  8280  8302 D EGL_emulation: app_time_stats: avg=186.11ms min=121.99ms max=253.12ms count=6
+12-19 14:42:34.193  8280  8302 D EGL_emulation: app_time_stats: avg=181.70ms min=147.05ms max=223.25ms count=6
+12-19 14:42:35.216  8280  8302 D EGL_emulation: app_time_stats: avg=166.55ms min=125.47ms max=217.86ms count=6
+12-19 14:42:36.374  8280  8302 D EGL_emulation: app_time_stats: avg=141.99ms min=107.23ms max=194.83ms count=8
+12-19 14:42:36.651  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:42:36.659  8280  8851 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:36.664  8280  8851 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:42:36.664  8280  8851 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:42:36.669  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] MediaCodec discarded an unknown buffer
+12-19 14:42:36.669  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] MediaCodec discarded an unknown buffer
+12-19 14:42:36.669  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] MediaCodec discarded an unknown buffer
+12-19 14:42:36.669  8280  8851 D CCodecBufferChannel: [c2.android.mp3.decoder#96] MediaCodec discarded an unknown buffer
+12-19 14:42:36.674  8280  8851 W MessageQueue: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:786)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:643)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.media.MediaCodec.postEventFromNative(MediaCodec.java:5222)
+12-19 14:42:36.674  8280  8851 W MessageQueue: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:786)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:643)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.media.MediaCodec.postEventFromNative(MediaCodec.java:5222)
+12-19 14:42:36.674  8280  8851 W MessageQueue: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:786)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:643)
+12-19 14:42:36.674  8280  8851 W MessageQueue: 	at android.media.MediaCodec.postEventFromNative(MediaCodec.java:5222)
+12-19 14:42:36.675  8280  8851 W MessageQueue: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.675  8280  8851 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.MediaCodec$EventHandler) {d41cff1} sending message to a Handler on a dead thread
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:786)
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:735)
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:705)
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:643)
+12-19 14:42:36.675  8280  8851 W MessageQueue: 	at android.media.MediaCodec.postEventFromNative(MediaCodec.java:5222)
+12-19 14:42:36.675  8280  8851 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-19 14:42:36.676  8280  8851 D MediaCodec: flushMediametrics
+12-19 14:42:36.677  8280  8851 D MediaCodec: flushMediametrics
+12-19 14:42:36.677  8280  8851 W MediaCodec: no metrics handle found
+12-19 14:42:36.686  8280  8869 D TrafficStats: tagSocket(132) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:36.828  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:37.417  8280  8302 D EGL_emulation: app_time_stats: avg=173.35ms min=121.56ms max=233.15ms count=6
+12-19 14:42:37.721  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-19 14:42:38.465  8280  8302 D EGL_emulation: app_time_stats: avg=146.43ms min=125.64ms max=185.26ms count=7
+12-19 14:42:39.479  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:39.620  8280  8302 D EGL_emulation: app_time_stats: avg=160.68ms min=124.83ms max=183.08ms count=7
+12-19 14:42:40.685  8280  8302 D EGL_emulation: app_time_stats: avg=147.13ms min=119.94ms max=173.31ms count=7
+12-19 14:42:41.705  8280  8302 D EGL_emulation: app_time_stats: avg=166.85ms min=134.71ms max=186.80ms count=6
+12-19 14:42:41.867  8280  8761 D BufferPoolAccessor2.0: bufferpool2 0x79c4f941db58 : 0(0 size) total buffers - 0(0 size) used buffers - 145/150 (recycle/alloc) - 5/288 (fetch/transfer)
+12-19 14:42:41.867  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-19 14:42:42.776  8280  8302 D EGL_emulation: app_time_stats: avg=149.02ms min=134.81ms max=176.91ms count=7
+12-19 14:42:43.898  8280  8302 D EGL_emulation: app_time_stats: avg=154.81ms min=128.65ms max=195.62ms count=7
+12-19 14:42:44.179  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 35944(3850KB) AllocSpace objects, 59(944KB) LOS objects, 49% free, 5228KB/10MB, paused 9.800ms,11us total 34.022ms
+12-19 14:42:44.931  8280  8302 D EGL_emulation: app_time_stats: avg=165.80ms min=127.17ms max=204.56ms count=6
+12-19 14:42:45.998  8280  8302 D EGL_emulation: app_time_stats: avg=150.89ms min=112.61ms max=176.09ms count=7
+12-19 14:42:47.129  8280  8302 D EGL_emulation: app_time_stats: avg=158.63ms min=121.00ms max=182.55ms count=7
+12-19 14:42:48.244  8280  8302 D EGL_emulation: app_time_stats: avg=154.51ms min=145.73ms max=179.84ms count=7
+12-19 14:42:48.556  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:49.388  8280  8302 D EGL_emulation: app_time_stats: avg=158.42ms min=119.31ms max=190.07ms count=7
+12-19 14:42:50.457  8280  8302 D EGL_emulation: app_time_stats: avg=147.43ms min=115.02ms max=172.35ms count=7
+12-19 14:42:51.564  8280  8302 D EGL_emulation: app_time_stats: avg=155.99ms min=121.30ms max=208.41ms count=7
+12-19 14:42:52.690  8280  8302 D EGL_emulation: app_time_stats: avg=156.97ms min=140.24ms max=180.39ms count=7
+12-19 14:42:53.799  8280  8302 D EGL_emulation: app_time_stats: avg=154.98ms min=122.14ms max=187.34ms count=7
+12-19 14:42:54.899  8280  8302 D EGL_emulation: app_time_stats: avg=178.72ms min=140.98ms max=205.75ms count=6
+12-19 14:42:56.015  8280  8302 D EGL_emulation: app_time_stats: avg=157.89ms min=125.68ms max=189.71ms count=7
+12-19 14:42:56.866  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:42:57.154  8280  8302 D EGL_emulation: app_time_stats: avg=158.94ms min=123.32ms max=211.53ms count=7
+12-19 14:42:58.291  8280  8302 D EGL_emulation: app_time_stats: avg=158.44ms min=125.39ms max=191.07ms count=7
+12-19 14:42:59.366  8280  8302 D EGL_emulation: app_time_stats: avg=146.17ms min=121.30ms max=197.86ms count=7
+12-19 14:42:59.451  8280  8391 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-19 14:42:59.501  8280  8897 D CCodec  : allocate(c2.android.mp3.decoder)
+12-19 14:42:59.504  8280  8897 I CCodec  : setting up 'default' as default (vendor) store
+12-19 14:42:59.511  8280  8897 I CCodec  : Created component [c2.android.mp3.decoder]
+12-19 14:42:59.513  8280  8897 D CCodecConfig: read media type: audio/mpeg
+12-19 14:42:59.514  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-19 14:42:59.514  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-19 14:42:59.659  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-19 14:42:59.659  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-19 14:42:59.659  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-19 14:42:59.660  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-19 14:42:59.660  8280  8897 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-19 14:42:59.662  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:59.669  8280  8897 D CCodecConfig: c2 config diff is Dict {
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-19 14:42:59.669  8280  8897 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-19 14:42:59.669  8280  8897 D CCodecConfig: }
+12-19 14:42:59.680  8280  8897 I MediaCodec: MediaCodec will operate in async mode
+12-19 14:42:59.681  8280  8897 D MediaCodec: flushMediametrics
+12-19 14:42:59.681  8280  8897 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-19 14:42:59.681  8280  8897 D CCodecConfig: no c2 equivalents for log-session-id
+12-19 14:42:59.681  8280  8897 D CCodecConfig: no c2 equivalents for flags
+12-19 14:42:59.681  8280  8897 D CCodecConfig: config failed => CORRUPTED
+12-19 14:42:59.681  8280  8897 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-19 14:42:59.681  8280  8897 D CCodecConfig:   c2::u32 raw.sample-rate.value = 22050
+12-19 14:42:59.682  8280  8897 W Codec2Client: query -- param skipped: index = 1107298332.
+12-19 14:42:59.682  8280  8897 D CCodec  : client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-19 14:42:59.682  8280  8897 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-19 14:42:59.682  8280  8897 D CCodec  : encoding statistics level = 0
+12-19 14:42:59.682  8280  8897 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t bitrate = 64000
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t max-input-size = 8192
+12-19 14:42:59.682  8280  8897 D CCodec  :   string mime = "audio/mpeg"
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:59.682  8280  8897 D CCodec  : }
+12-19 14:42:59.682  8280  8897 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t channel-count = 1
+12-19 14:42:59.682  8280  8897 D CCodec  :   string mime = "audio/raw"
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t sample-rate = 22050
+12-19 14:42:59.682  8280  8897 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-19 14:42:59.682  8280  8897 D CCodec  : }
+12-19 14:42:59.683  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:42:59.684  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:42:59.684  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:42:59.684  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:42:59.685  8280  8897 D CCodecBufferChannel: [c2.android.mp3.decoder#508] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-19 14:42:59.688  8280  8762 D BufferPoolAccessor2.0: bufferpool2 0x79c4f941db58 : 0(0 size) total buffers - 0(0 size) used buffers - 145/150 (recycle/alloc) - 5/288 (fetch/transfer)
+12-19 14:42:59.688  8280  8762 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79c4f941db58 cached: 0/0M, 0/0% in use; allocs: 150, 97% recycled; transfers: 288, 98% unfetched
+12-19 14:42:59.688  8280  8897 I CCodecBufferChannel: [c2.android.mp3.decoder#508] Created output block pool with allocatorID 16 => poolID 30 - OK
+12-19 14:42:59.688  8280  8897 D CCodecBufferChannel: [c2.android.mp3.decoder#508] Configured output block pool ids 30 => OK
+12-19 14:43:00.366  8280  8391 D AudioTrack: getTimestamp_l(19): device stall time corrected using current time 503807728269
+12-19 14:43:00.368  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 30942(2483KB) AllocSpace objects, 53(944KB) LOS objects, 34% free, 6677KB/10MB, paused 2.883ms,9us total 261.062ms
+12-19 14:43:00.402  8280  8302 D EGL_emulation: app_time_stats: avg=197.75ms min=118.57ms max=412.05ms count=5
+12-19 14:43:01.393  8280  8302 D EGL_emulation: app_time_stats: avg=162.93ms min=119.09ms max=200.72ms count=6
+12-19 14:43:02.524  8280  8302 D EGL_emulation: app_time_stats: avg=158.80ms min=124.01ms max=194.27ms count=7
+12-19 14:43:03.277  8280  8897 D CCodecBuffers: [c2.android.mp3.decoder#508:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+12-19 14:43:03.277  8280  8897 D CCodecBuffers: [c2.android.mp3.decoder#508:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+12-19 14:43:03.278  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:03.280  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:03.282  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:03.282  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:03.476  8280  8874 D TrafficStats: tagSocket(193) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:03.643  8280  8302 D EGL_emulation: app_time_stats: avg=155.66ms min=116.65ms max=182.62ms count=7
+12-19 14:43:03.737  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:03.752  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:03.768  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:03.768  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:04.033  8280  8286 I es.podcarp.app: Background concurrent copying GC freed 27603(3640KB) AllocSpace objects, 35(776KB) LOS objects, 49% free, 5963KB/11MB, paused 38us,16us total 232.940ms
+12-19 14:43:04.098  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:04.697  8280  8302 D EGL_emulation: app_time_stats: avg=209.48ms min=173.76ms max=241.88ms count=5
+12-19 14:43:04.760  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-19 14:43:05.272  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:05.292  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:05.295  8280  8897 D BufferPoolAccessor2.0: bufferpool2 0x79c4f9437258 : 5(40960 size) total buffers - 1(8192 size) used buffers - 136/141 (recycle/alloc) - 5/256 (fetch/transfer)
+12-19 14:43:05.305  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:05.305  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:05.744  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:05.750  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:05.750  8280  8302 D EGL_emulation: app_time_stats: avg=174.19ms min=129.70ms max=246.59ms count=6
+12-19 14:43:05.751  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:05.751  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:05.783  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:05.942  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:05.942  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:05.943  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:05.943  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:06.482  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:06.845  8280  8302 D EGL_emulation: app_time_stats: avg=180.48ms min=148.89ms max=194.35ms count=6
+12-19 14:43:07.574  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:07.582  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:07.583  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:07.583  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:07.918  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:07.919  8280  8302 D EGL_emulation: app_time_stats: avg=177.41ms min=162.20ms max=197.78ms count=6
+12-19 14:43:07.919  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:07.925  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:07.925  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:08.576  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:08.731  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:08.732  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:08.732  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:09.044  8280  8302 D EGL_emulation: app_time_stats: avg=158.35ms min=130.23ms max=177.54ms count=7
+12-19 14:43:09.173  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:09.175  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:09.176  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:09.176  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:09.844  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:09.844  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:09.845  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:09.845  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:10.114  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:10.114  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:10.114  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:10.114  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:10.128  8280  8302 D EGL_emulation: app_time_stats: avg=179.18ms min=136.83ms max=273.67ms count=6
+12-19 14:43:10.598  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:10.604  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:10.606  8280  8897 D BufferPoolAccessor2.0: bufferpool2 0x79c4f9437258 : 5(40960 size) total buffers - 1(8192 size) used buffers - 181/186 (recycle/alloc) - 5/256 (fetch/transfer)
+12-19 14:43:10.616  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:10.616  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:11.193  8280  8302 D EGL_emulation: app_time_stats: avg=176.67ms min=120.26ms max=220.73ms count=6
+12-19 14:43:11.633  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:11.647  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:11.649  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:11.665  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:11.708  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:11.708  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:11.709  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:11.715  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:12.360  8280  8302 D EGL_emulation: app_time_stats: avg=163.57ms min=120.67ms max=207.35ms count=7
+12-19 14:43:12.470  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 36845(4261KB) AllocSpace objects, 74(1184KB) LOS objects, 46% free, 6191KB/11MB, paused 15.148ms,18us total 52.617ms
+12-19 14:43:12.706  8280  8297 D EGL_emulation: app_time_stats: avg=39727.31ms min=403.72ms max=79050.91ms count=2
+12-19 14:43:13.461  8280  8302 D EGL_emulation: app_time_stats: avg=220.19ms min=149.67ms max=321.23ms count=5
+12-19 14:43:13.556  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:14.265  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:14.536  8280  8302 D EGL_emulation: app_time_stats: avg=165.64ms min=121.97ms max=248.44ms count=6
+12-19 14:43:15.641  8280  8302 D EGL_emulation: app_time_stats: avg=164.46ms min=125.44ms max=230.78ms count=6
+12-19 14:43:16.731  8280  8302 D EGL_emulation: app_time_stats: avg=161.83ms min=119.00ms max=215.80ms count=6
+12-19 14:43:16.790  8280  8761 D BufferPoolAccessor2.0: bufferpool2 0x79c4f9437258 : 5(40960 size) total buffers - 4(32768 size) used buffers - 195/200 (recycle/alloc) - 5/256 (fetch/transfer)
+12-19 14:43:16.790  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-19 14:43:17.850  8280  8302 D EGL_emulation: app_time_stats: avg=171.10ms min=139.10ms max=207.22ms count=6
+12-19 14:43:18.515  8280  8286 I es.podcarp.app: Background concurrent copying GC freed 22950(3888KB) AllocSpace objects, 108(1744KB) LOS objects, 49% free, 5879KB/11MB, paused 85us,12us total 102.080ms
+12-19 14:43:18.859  8280  8302 D EGL_emulation: app_time_stats: avg=158.98ms min=128.03ms max=179.41ms count=6
+12-19 14:43:19.338  8280  8874 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:19.528  8280  8297 D EGL_emulation: app_time_stats: avg=6822.38ms min=6822.38ms max=6822.38ms count=1
+12-19 14:43:19.927  8280  8302 D EGL_emulation: app_time_stats: avg=208.28ms min=175.95ms max=220.86ms count=5
+12-19 14:43:20.160  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:20.160  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:20.160  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:20.160  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:20.341  8280  8874 D TrafficStats: tagSocket(164) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:21.050  8280  8302 D EGL_emulation: app_time_stats: avg=163.69ms min=141.53ms max=216.04ms count=4
+12-19 14:43:21.142  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:21.144  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:21.144  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:21.144  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:21.164  8280  9002 D TrafficStats: tagSocket(177) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:22.156  8280  8302 D EGL_emulation: app_time_stats: avg=194.76ms min=151.41ms max=240.43ms count=5
+12-19 14:43:23.246  8280  8302 D EGL_emulation: app_time_stats: avg=176.43ms min=136.99ms max=220.11ms count=6
+12-19 14:43:23.252  8280  9002 D TrafficStats: tagSocket(121) with statsTag=0xffffffff, statsUid=-1
+12-19 14:43:23.885  8280  8286 I es.podcarp.app: Background young concurrent copying GC freed 43643(4154KB) AllocSpace objects, 66(1128KB) LOS objects, 43% free, 6646KB/11MB, paused 26us,24us total 228.111ms
+12-19 14:43:24.312  8280  8302 D EGL_emulation: app_time_stats: avg=173.67ms min=142.15ms max=259.62ms count=6
+12-19 14:43:25.238  8280  8761 D BufferPoolAccessor2.0: bufferpool2 0x79c4f9437258 : 5(40960 size) total buffers - 4(32768 size) used buffers - 204/210 (recycle/alloc) - 5/256 (fetch/transfer)
+12-19 14:43:25.238  8280  8761 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-19 14:43:25.338  8280  8302 D EGL_emulation: app_time_stats: avg=200.45ms min=152.73ms max=316.34ms count=5
+12-19 14:43:27.422  8280  8302 D EGL_emulation: app_time_stats: avg=201.72ms min=98.88ms max=301.01ms count=6
+12-19 14:43:28.519  8280  8302 D EGL_emulation: app_time_stats: avg=176.48ms min=99.79ms max=287.12ms count=6
+12-19 14:43:29.462  8280  8286 I es.podcarp.app: Background concurrent copying GC freed 33010(5868KB) AllocSpace objects, 142(2436KB) LOS objects, 49% free, 6694KB/13MB, paused 19us,16us total 360.083ms
+12-19 14:43:29.613  8280  8302 D EGL_emulation: app_time_stats: avg=154.08ms min=107.35ms max=193.06ms count=7
+12-19 14:43:30.672  8280  8302 D EGL_emulation: app_time_stats: avg=148.11ms min=107.59ms max=181.34ms count=7
+12-19 14:43:31.751  8280  8302 D EGL_emulation: app_time_stats: avg=147.39ms min=107.76ms max=181.05ms count=7
+12-19 14:43:31.836  8280  8391 D MediaCodec: keep callback message for reclaim
+12-19 14:43:31.838  8280  8897 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-19 14:43:31.838  8280  8897 D BufferPoolAccessor2.0: bufferpool2 0x79c4f9437258 : 4(32768 size) total buffers - 1(8192 size) used buffers - 205/211 (recycle/alloc) - 5/256 (fetch/transfer)
+12-19 14:43:31.841  8280  8897 W Codec2Client: query -- param skipped: index = 1342179345.
+12-19 14:43:31.841  8280  8897 W Codec2Client: query -- param skipped: index = 2415921170.
+12-19 14:43:32.860  8280  8302 D EGL_emulation: app_time_stats: avg=156.34ms min=106.12ms max=188.82ms count=7
+12-19 14:43:33.928  8280  8302 D EGL_emulation: app_time_stats: avg=169.33ms min=126.49ms max=195.43ms count=6
+12-19 14:43:35.084  8280  8302 D EGL_emulation: app_time_stats: avg=161.40ms min=104.24ms max=240.68ms count=7
+12-19 14:43:35.679  8280  8357 I es.podcarp.app: Explicit concurrent copying GC freed 33198(4504KB) AllocSpace objects, 167(2880KB) LOS objects, 49% free, 5398KB/10MB, paused 55us,11us total 18.831ms
+12-19 14:43:36.168  8280  8302 D EGL_emulation: app_time_stats: avg=175.92ms min=107.22ms max=211.19ms count=6

@@ -1,0 +1,41 @@
+{
+ "version": "0.5.0",
+ "pasos": [
+  [
+   "Arrancar la app",
+   true,
+   "tardó 4800 ms en abrir"
+  ],
+  [
+   "Buscar «Quijote» da resultados",
+   true,
+   "9 resultados en pantalla"
+  ],
+  [
+   "Reproducir un libro",
+   true,
+   ""
+  ],
+  [
+   "Girar la pantalla",
+   false,
+   "el móvil simulado no llegó a girar"
+  ],
+  [
+   "Usar la app sin internet",
+   true,
+   ""
+  ],
+  [
+   "1200 toques al azar",
+   true,
+   ""
+  ]
+ ],
+ "metricas": {
+  "arranque_ms": 4800,
+  "memoria_mb": 138
+ },
+ "errores": 4,
+ "cierres": 0
+}
