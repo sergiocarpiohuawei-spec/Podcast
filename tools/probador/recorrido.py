@@ -124,6 +124,12 @@ def tamano_pantalla():
     return (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
 
 
+def tamano_actual():
+    """Ancho y alto tal como se ven ahora (cambia al girar)."""
+    m = re.search(r"cur=(\d+)x(\d+)", adb("shell dumpsys window displays"))
+    return (int(m.group(1)), int(m.group(2))) if m else tamano_pantalla()
+
+
 def desliza_arriba():
     w, h = tamano_pantalla()
     adb(f"shell input swipe {w // 2} {int(h * 0.75)} {w // 2} {int(h * 0.3)} 400")
@@ -259,12 +265,19 @@ def recorrido():
 
     # 5. Pantalla girada
     adb("shell settings put system accelerometer_rotation 0")
-    adb("shell settings put system user_rotation 1")
-    time.sleep(4)
+    adb("shell wm user-rotation lock 1")
+    girada = False
+    for _ in range(10):  # esperar a que el móvil termine de girar
+        time.sleep(1.5)
+        w, h = tamano_actual()
+        if w > h:
+            girada = True
+            break
+    time.sleep(2)
     captura("Pantalla girada (horizontal)")
-    adb("shell settings put system user_rotation 0")
+    adb("shell wm user-rotation lock 0")
     time.sleep(3)
-    paso("Girar la pantalla", app_viva())
+    paso("Girar la pantalla", app_viva() and girada, "" if girada else "el móvil simulado no llegó a girar")
 
     # 6. Sin internet
     adb("shell svc wifi disable")
