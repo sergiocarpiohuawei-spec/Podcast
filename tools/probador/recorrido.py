@@ -219,7 +219,6 @@ def recorrido():
     # Que los avisos de «X no responde» de otras apps del móvil simulado no tapen PodCarp
     # (los cierres de PodCarp se siguen detectando por el registro y los toques al azar).
     adb("shell settings put global hide_error_dialogs 1")
-    adb("shell input keyevent KEYCODE_ENTER")
 
     # 1. Arranque
     t = abrir_app(12)
