@@ -1,0 +1,75 @@
+# Probador automático: cada vez que se publica una versión (cambia version.json),
+# enciende un móvil Android simulado, instala la app, hace un recorrido completo
+# (tools/probador/recorrido.py) y guarda capturas, errores e informe en la rama «pruebas».
+# Después, el agente probador (.claude/agents/probador.md) revisa ese informe.
+name: Probar en móvil simulado
+
+on:
+  push:
+    branches: [main]
+    paths: ['version.json', 'tools/probador/**', '.github/workflows/probar.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: probar
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # El móvil simulado es de procesador x86_64: se compila una versión para él.
+      - run: flutter build apk --release --target-platform android-x64
+      - name: Versión
+        run: echo "VERSION=$(grep -Po '"versionName":\s*"\K[^"]+' version.json)" >> "$GITHUB_ENV"
+      - run: pip install pillow
+      - name: Activar la aceleración del emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Encender el móvil y hacer el recorrido
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            python3 tools/probador/recorrido.py salida
+      - name: Resumen en GitHub
+        if: always()
+        run: cat salida/informe.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-probador
+          path: salida
+      # Guarda el último informe en la rama «pruebas» (solo el último, para no engordar el repositorio).
+      - name: Guardar el informe en la rama «pruebas»
+        if: always()
+        run: |
+          cd salida
+          git init -q -b pruebas
+          git config user.name "Probador PodCarp"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Informe del probador v${VERSION} ($(git -C .. rev-parse --short HEAD))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pruebas

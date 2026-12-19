@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Recorrido automático de PodCarp en un móvil Android simulado.
+
+Lo lanza GitHub Actions (.github/workflows/probar.yml) con el emulador ya
+encendido y la app instalada. Usa la app como lo haría una persona: abre cada
+pestaña, busca un libro, lo pone a sonar, prueba sin internet, con letra
+grande, girando la pantalla y con toques al azar. Guarda capturas y los
+errores del registro de Android en la carpeta de salida, más un informe.md
+que luego lee el agente probador (.claude/agents/probador.md).
+
+No falla aunque encuentre fallos: los apunta en el informe.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "es.podcarp.app"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "salida"
+SHOTS = os.path.join(OUT, "capturas")
+os.makedirs(SHOTS, exist_ok=True)
+
+pasos = []      # (nombre, ok, detalle)
+capturas = []   # (archivo, descripción)
+metricas = {}
+_n = 0
+
+
+def sh(cmd, timeout=120):
+    """Ejecuta un comando en el ordenador (no en el móvil) y devuelve su salida."""
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
+        return r.stdout + r.stderr
+    except subprocess.TimeoutExpired:
+        return "TIMEOUT"
+
+
+def adb(args, timeout=120):
+    return sh(f"adb {args}", timeout)
+
+
+def paso(nombre, ok, detalle=""):
+    pasos.append((nombre, ok, detalle))
+    print(("OK   " if ok else "FALLO ") + nombre + (f" — {detalle}" if detalle else ""), flush=True)
+
+
+def captura(desc):
+    global _n
+    _n += 1
+    base = os.path.join(SHOTS, f"{_n:02d}")
+    png = base + ".png"
+    sh(f"adb exec-out screencap -p > {png}")
+    archivo = png
+    try:  # más pequeña en JPG si hay Pillow
+        from PIL import Image
+        im = Image.open(png).convert("RGB")
+        im.thumbnail((540, 1200))
+        im.save(base + ".jpg", quality=80)
+        os.remove(png)
+        archivo = base + ".jpg"
+    except Exception:
+        pass
+    capturas.append((os.path.basename(archivo), desc))
+
+
+# ---------- leer la pantalla (árbol de accesibilidad) ----------
+
+def nodos():
+    adb("shell uiautomator dump /sdcard/ui.xml", 60)
+    xml = adb("exec-out cat /sdcard/ui.xml", 30)
+    i = xml.find("<?xml")
+    if i < 0:
+        return []
+    try:
+        root = ET.fromstring(xml[i:].strip())
+    except ET.ParseError:
+        return []
+    res = []
+    for n in root.iter("node"):
+        m = re.findall(r"\d+", n.get("bounds", ""))
+        if len(m) != 4:
+            continue
+        x1, y1, x2, y2 = map(int, m)
+        res.append({
+            "txt": (n.get("text", "") + " " + n.get("content-desc", "")).strip(),
+            "click": n.get("clickable") == "true",
+            "edit": "EditText" in n.get("class", ""),
+            "b": (x1, y1, x2, y2),
+        })
+    return res
+
+
+def buscar(texto, ns=None):
+    for n in ns if ns is not None else nodos():
+        if texto.lower() in n["txt"].lower():
+            return n
+    return None
+
+
+def toca(n):
+    x1, y1, x2, y2 = n["b"]
+    adb(f"shell input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+
+
+def toca_texto(texto, espera=2.5):
+    n = buscar(texto)
+    if not n:
+        return False
+    toca(n)
+    time.sleep(espera)
+    return True
+
+
+def tamano_pantalla():
+    m = re.search(r"(\d+)x(\d+)", adb("shell wm size"))
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+
+
+def desliza_arriba():
+    w, h = tamano_pantalla()
+    adb(f"shell input swipe {w // 2} {int(h * 0.75)} {w // 2} {int(h * 0.3)} 400")
+    time.sleep(1.5)
+
+
+def atras(espera=2):
+    adb("shell input keyevent KEYCODE_BACK")
+    time.sleep(espera)
+
+
+def app_viva():
+    return adb(f"shell pidof {PKG}").strip() != ""
+
+
+def abrir_app(espera=10):
+    out = adb(f"shell am start -W -n {PKG}/.MainActivity", 90)
+    m = re.search(r"TotalTime:\s*(\d+)", out)
+    time.sleep(espera)  # logo animado
+    return int(m.group(1)) if m else None
+
+
+def pestana(nombre):
+    ok = toca_texto(nombre, 3)
+    if not ok:
+        paso(f"Ir a la pestaña {nombre}", False, "no se encontró el botón de la pestaña")
+    return ok
+
+
+# ---------- el recorrido ----------
+
+def recorrido():
+    adb("logcat -c")
+    adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+
+    # 1. Arranque
+    t = abrir_app(12)
+    metricas["arranque_ms"] = t
+    paso("Arrancar la app", app_viva(), f"tardó {t} ms en abrir" if t else "")
+    captura("Inicio nada más abrir")
+    desliza_arriba()
+    captura("Inicio, deslizando hacia abajo")
+    desliza_arriba()
+    captura("Inicio, más abajo")
+
+    # 2. Buscar un libro
+    if pestana("Buscar"):
+        ns = nodos()
+        campo = next((n for n in ns if n["edit"]), None)
+        if campo:
+            toca(campo)
+            time.sleep(1)
+            adb("shell input text Quijote")
+            adb("shell input keyevent KEYCODE_ENTER")
+            time.sleep(25)  # las fuentes online tardan
+            adb("shell input keyevent KEYCODE_BACK")  # cierra el teclado
+            time.sleep(1.5)
+            captura("Buscar «Quijote»")
+            ns = nodos()
+            chip = buscar("Lectura", ns) or buscar("Temática", ns)
+            nav = buscar("Inicio", ns)
+            arriba = chip["b"][3] + 30 if chip else 400
+            abajo = nav["b"][1] - 200 if nav else 2000
+            res = [n for n in ns if n["click"] and arriba < n["b"][1] < abajo and (n["b"][3] - n["b"][1]) > 80]
+            paso("Buscar «Quijote» da resultados", bool(res), f"{len(res)} resultados en pantalla")
+            if res:
+                toca(res[0])
+                time.sleep(6)
+                captura("Ficha del primer libro encontrado")
+                desliza_arriba()
+                captura("Ficha del libro, capítulos")
+                if toca_texto("Escuchar", 20) or toca_texto("Continuar", 20):
+                    captura("Tras pulsar Escuchar (20 s después)")
+                    paso("Reproducir un libro", app_viva(), "")
+                    # abrir el reproductor grande desde el mini reproductor si no se abrió solo
+                    if not buscar("Capítulo siguiente"):
+                        atras(2)
+                    if buscar("Capítulo siguiente"):
+                        captura("Reproductor")
+                        if toca_texto("Dormir", 2):
+                            captura("Temporizador de apagado")
+                            atras()
+                        atras()
+                else:
+                    paso("Reproducir un libro", False, "no apareció el botón Escuchar")
+                while not buscar("Biblioteca") and app_viva():
+                    atras()
+        else:
+            paso("Buscar «Quijote» da resultados", False, "no se encontró la caja de búsqueda")
+
+    # 3. Biblioteca y Ajustes
+    if pestana("Biblioteca"):
+        captura("Biblioteca")
+    if pestana("Ajustes"):
+        captura("Ajustes")
+        desliza_arriba()
+        captura("Ajustes, más abajo")
+        desliza_arriba()
+        if toca_texto("Buscar actualizaciones", 8):
+            captura("Tras pulsar Buscar actualizaciones")
+    pestana("Inicio")
+
+    # 4. Letra grande (como la usan muchos mayores)
+    adb("shell settings put system font_scale 1.3")
+    adb(f"shell am force-stop {PKG}")
+    abrir_app(10)
+    captura("Inicio con letra grande")
+    if pestana("Ajustes"):
+        captura("Ajustes con letra grande")
+    adb("shell settings put system font_scale 1.0")
+
+    # 5. Pantalla girada
+    adb("shell settings put system accelerometer_rotation 0")
+    adb("shell settings put system user_rotation 1")
+    time.sleep(4)
+    captura("Pantalla girada (horizontal)")
+    adb("shell settings put system user_rotation 0")
+    time.sleep(3)
+    paso("Girar la pantalla", app_viva())
+
+    # 6. Sin internet
+    adb("shell svc wifi disable")
+    adb("shell svc data disable")
+    adb(f"shell am force-stop {PKG}")
+    abrir_app(12)
+    captura("Inicio sin internet")
+    if pestana("Buscar"):
+        ns = nodos()
+        campo = next((n for n in ns if n["edit"]), None)
+        if campo:
+            toca(campo)
+            time.sleep(1)
+            adb("shell input keyevent KEYCODE_MOVE_END")
+            for _ in range(20):
+                adb("shell input keyevent KEYCODE_DEL")
+            adb("shell input text Galdos")
+            adb("shell input keyevent KEYCODE_ENTER")
+            time.sleep(15)
+            adb("shell input keyevent KEYCODE_BACK")
+            time.sleep(1)
+            captura("Buscar sin internet")
+    paso("Usar la app sin internet", app_viva())
+    adb("shell svc wifi enable")
+    adb("shell svc data enable")
+    time.sleep(5)
+
+    # 7. Toques al azar (monkey): busca cierres inesperados
+    adb(f"shell am force-stop {PKG}")
+    abrir_app(8)
+    out = adb(f"shell monkey -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 250 -s 42 -v 1500", 600)
+    crash = "CRASH" in out or "ANR" in out
+    paso("1500 toques al azar", not crash, "la app se cerró o se colgó" if crash else "")
+    abrir_app(5)
+    captura("Pantalla tras los toques al azar")
+
+    # 8. Memoria
+    mem = adb(f"shell dumpsys meminfo {PKG}")
+    m = re.search(r"TOTAL PSS:\s*(\d+)", mem) or re.search(r"TOTAL\s+(\d+)", mem)
+    if m:
+        metricas["memoria_mb"] = round(int(m.group(1)) / 1024)
+
+
+def errores_del_registro():
+    log = adb("logcat -d -v time", 120)
+    with open(os.path.join(OUT, "registro_completo.txt"), "w") as f:
+        f.write(log)
+    claves = ("FATAL EXCEPTION", "AndroidRuntime", "E/flutter", "Unhandled Exception", "ANR in", PKG + " has died",
+              "ExoPlaybackException", "PlatformException", "E/AudioPlayer", "Exception:")
+    lineas = [l for l in log.splitlines() if any(k in l for k in claves)]
+    # quitar repetidos manteniendo el orden
+    vistos, unicas = set(), []
+    for l in lineas:
+        clave = re.sub(r"^\S+ \S+ ", "", l)
+        if clave not in vistos:
+            vistos.add(clave)
+            unicas.append(l)
+    return unicas
+
+
+def informe(errores):
+    version = os.environ.get("VERSION", "?")
+    fallos = [p for p in pasos if not p[1]]
+    cierres = [e for e in errores if "FATAL EXCEPTION" in e or "ANR in" in e or "has died" in e]
+    r = [f"# Informe automático del probador — PodCarp v{version}", ""]
+    r.append(f"Fecha: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}  ")
+    r.append("Móvil simulado: Pixel 6, Android 14  ")
+    if metricas.get("arranque_ms"):
+        r.append(f"Tiempo de arranque: {metricas['arranque_ms']} ms  ")
+    if metricas.get("memoria_mb"):
+        r.append(f"Memoria usada al final: {metricas['memoria_mb']} MB  ")
+    r += ["", f"**Resultado: {len(fallos)} pasos fallidos, {len(cierres)} cierres o cuelgues, {len(errores)} errores en el registro.**", ""]
+    r.append("## Pasos")
+    for nombre, ok, det in pasos:
+        r.append(f"- {'✅' if ok else '❌'} {nombre}" + (f" — {det}" if det else ""))
+    r += ["", "## Errores del registro de Android", ""]
+    if errores:
+        r.append("```")
+        r += errores[:150]
+        r.append("```")
+    else:
+        r.append("Ninguno.")
+    r += ["", "## Capturas", ""]
+    for archivo, desc in capturas:
+        r.append(f"- `capturas/{archivo}` — {desc}")
+    with open(os.path.join(OUT, "informe.md"), "w") as f:
+        f.write("\n".join(r) + "\n")
+    with open(os.path.join(OUT, "resumen.json"), "w") as f:
+        json.dump({"version": version, "pasos": pasos, "metricas": metricas,
+                   "errores": len(errores), "cierres": len(cierres)}, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    try:
+        recorrido()
+    except Exception as e:  # el informe se escribe siempre
+        paso("El recorrido se interrumpió", False, repr(e))
+    informe(errores_del_registro())
+    print(open(os.path.join(OUT, "informe.md")).read())
