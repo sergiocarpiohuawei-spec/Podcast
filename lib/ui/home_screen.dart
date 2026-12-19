@@ -222,7 +222,11 @@ class _ContinueCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => app.play(b),
+          onTap: () => app.play(b).catchError((_) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No se pudo reproducir este libro.')));
+            }
+          }),
           onLongPress: onRemove,
           child: Stack(children: [
             Row(children: [

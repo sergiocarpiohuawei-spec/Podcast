@@ -34,7 +34,9 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   /// true mientras la voz prepara el primer trozo de un libro.
   final preparingVoice = ValueNotifier(false);
-  bool _recovering = false;
+/// Cuenta las cargas de libros, para saber si una ya quedó anticuada.
+  int _loadId = 0;
+    bool _recovering = false;
 
   /// Libro que está sonando (null si no hay ninguno).
   final currentBook = ValueNotifier<Book?>(null);
@@ -152,7 +154,15 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
       }
       sources.add(src);
     }
-    await player.setAudioSources(sources, initialIndex: track.clamp(0, sources.length - 1), initialPosition: position);
+    // Si mientras carga se pide otro libro, la carga anterior se corta con un error: no es un fallo.
+    final id = ++_loadId;
+    try {
+      await player.setAudioSources(sources, initialIndex: track.clamp(0, sources.length - 1), initialPosition: position);
+    } catch (_) {
+      if (id != _loadId) return;
+      rethrow;
+    }
+    if (id != _loadId) return;
     play();
   }
 

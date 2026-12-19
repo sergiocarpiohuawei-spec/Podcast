@@ -1,6 +1,8 @@
 // Buscar: una sola búsqueda en LibriVox, Internet Archive, Gutenberg, podcasts de
 // audiolibros, libros para la voz de Android y tus carpetas.
 
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/themes.dart';
@@ -23,6 +25,9 @@ class _SearchScreenState extends State<SearchScreen> {
   SearchResult? result;
   Map<String, Progress> progress = {};
   bool loading = false;
+
+  /// La última búsqueda falló por no haber internet.
+  bool offline = false;
   int _searchId = 0;
 
   /// Temática elegida para filtrar (null = todas).
@@ -108,12 +113,28 @@ class _SearchScreenState extends State<SearchScreen> {
     final id = ++_searchId;
     setState(() => loading = true);
     progress = await app.db.allProgress();
+    offline = false;
     await for (final r in app.catalog.search(q, app.language.value, app.localBooks.value, themeId: themeId, narration: narration)) {
       if (!mounted || id != _searchId) return; // llegó una búsqueda más nueva
       setState(() {
         result = r;
         loading = r.pending.isNotEmpty;
       });
+    }
+    // Sin resultados y con fallos: ¿es que no hay internet?
+    final r = result;
+    if (r != null && r.books.isEmpty && r.errors.isNotEmpty) {
+      final sinRed = r.allFailed || !await _hayInternet();
+      if (mounted && id == _searchId) setState(() => offline = sinRed);
+    }
+  }
+
+  static Future<bool> _hayInternet() async {
+    try {
+      final r = await InternetAddress.lookup('archive.org').timeout(const Duration(seconds: 4));
+      return r.isNotEmpty;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -204,7 +225,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       // Si no respondió nadie es que no hay internet; si fallaron solo algunos, se puede reintentar.
                       : EmptyMessage(
                           Icons.wifi_off,
-                          result!.allFailed
+                          offline
                               ? 'No hay conexión a internet.\nComprueba el wifi y vuelve a intentarlo.'
                               : 'Algunas bibliotecas no han respondido.\nVuelve a intentarlo en un momento.',
                           action: FilledButton.icon(
