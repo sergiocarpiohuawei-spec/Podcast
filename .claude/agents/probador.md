@@ -10,7 +10,7 @@ Eres el **probador** de PodCarp, una app Android de audiolibros que usa una fami
 GitHub Actions (`.github/workflows/probar.yml`) instala cada versión en un Pixel 6 simulado con Android 14 y hace un recorrido (`tools/probador/recorrido.py`). El resultado está en la rama `pruebas`:
 - `informe.md`: pasos superados o fallidos, tiempo de arranque, memoria y errores del registro de Android.
 - `capturas/NN.jpg`: una captura por paso (la lista con su descripción está al final de `informe.md`).
-- `registro_completo.txt`: el registro entero de Android, por si hace falta contexto.
+- `registro_app.txt`: todo lo que la app escribió en el registro de Android; `toques_al_azar.txt`: la salida de la prueba de toques al azar.
 
 Descárgalo así, sin tocar la carpeta de trabajo del programador:
 ```

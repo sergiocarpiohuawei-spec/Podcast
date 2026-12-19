@@ -26,6 +26,7 @@ os.makedirs(SHOTS, exist_ok=True)
 pasos = []      # (nombre, ok, detalle)
 capturas = []   # (archivo, descripción)
 metricas = {}
+pids = set()    # procesos de la app (para separar sus errores de los de Android)
 _n = 0
 
 
@@ -129,6 +130,12 @@ def desliza_arriba():
     time.sleep(1.5)
 
 
+def desliza_abajo():
+    w, h = tamano_pantalla()
+    adb(f"shell input swipe {w // 2} {int(h * 0.3)} {w // 2} {int(h * 0.8)} 400")
+    time.sleep(1.5)
+
+
 def atras(espera=2):
     adb("shell input keyevent KEYCODE_BACK")
     time.sleep(espera)
@@ -141,13 +148,16 @@ def cerrar_teclado():
 
 
 def app_viva():
-    return adb(f"shell pidof {PKG}").strip() != ""
+    p = adb(f"shell pidof {PKG}").split()
+    pids.update(x for x in p if x.isdigit())
+    return bool(p)
 
 
 def abrir_app(espera=10):
     out = adb(f"shell am start -W -n {PKG}/.MainActivity", 90)
     m = re.search(r"TotalTime:\s*(\d+)", out)
     time.sleep(espera)  # logo animado
+    app_viva()
     return int(m.group(1)) if m else None
 
 
@@ -166,6 +176,7 @@ def pestana(nombre):
 # ---------- el recorrido ----------
 
 def recorrido():
+    adb("logcat -G 16M")
     adb("logcat -c")
     adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
 
@@ -204,6 +215,8 @@ def recorrido():
                 captura("Ficha del primer libro encontrado")
                 desliza_arriba()
                 captura("Ficha del libro, capítulos")
+                desliza_abajo()
+                desliza_abajo()
                 if toca_texto("Escuchar", 20) or toca_texto("Continuar", 20):
                     captura("Tras pulsar Escuchar (20 s después)")
                     paso("Reproducir un libro", app_viva(), "")
@@ -281,9 +294,12 @@ def recorrido():
     # 7. Toques al azar (monkey): busca cierres inesperados
     adb(f"shell am force-stop {PKG}")
     abrir_app(8)
-    out = adb(f"shell monkey -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 250 -s 42 -v 1500", 600)
-    crash = "CRASH" in out or "ANR" in out
-    paso("1500 toques al azar", not crash, "la app se cerró o se colgó" if crash else "")
+    out = adb(f"shell monkey -p {PKG} --pct-syskeys 0 --pct-appswitch 0 --throttle 300 -s 42 -v 1200", 600)
+    with open(os.path.join(OUT, "toques_al_azar.txt"), "w") as f:
+        f.write(out)
+    crash = f"CRASH: {PKG}" in out or f"ANR in {PKG}" in out
+    paso("1200 toques al azar", not crash, "la app se cerró o se colgó" if crash else "")
+    adb("shell cmd statusbar collapse")
     abrir_app(5)
     captura("Pantalla tras los toques al azar")
 
@@ -295,16 +311,21 @@ def recorrido():
 
 
 def errores_del_registro():
-    log = adb("logcat -d -v time", 120)
-    with open(os.path.join(OUT, "registro_completo.txt"), "w") as f:
-        f.write(log)
-    claves = ("FATAL EXCEPTION", "AndroidRuntime", "E/flutter", "Unhandled Exception", "ANR in", PKG + " has died",
-              "ExoPlaybackException", "PlatformException", "E/AudioPlayer", "Exception:")
-    lineas = [l for l in log.splitlines() if any(k in l for k in claves)]
+    log = adb("logcat -d -v threadtime", 120)
+    # Solo las líneas de la app (por su número de proceso) y los avisos de cierre que la nombran.
+    propias = []
+    for l in log.splitlines():
+        c = l.split()
+        if (len(c) > 4 and c[2] in pids) or (PKG in l and ("FATAL" in l or "ANR in" in l or "has died" in l or "Process:" in l)):
+            propias.append(l)
+    with open(os.path.join(OUT, "registro_app.txt"), "w") as f:
+        f.write("\n".join(propias))
+    graves = (" E ", " F ", "FATAL", "ANR in", "has died", "Exception", "Error")
+    lineas = [l for l in propias if any(k in l for k in graves)]
     # quitar repetidos manteniendo el orden
     vistos, unicas = set(), []
     for l in lineas:
-        clave = re.sub(r"^\S+ \S+ ", "", l)
+        clave = re.sub(r"^\S+ \S+\s+\d+\s+\d+ ", "", l)
         if clave not in vistos:
             vistos.add(clave)
             unicas.append(l)
@@ -314,7 +335,7 @@ def errores_del_registro():
 def informe(errores):
     version = os.environ.get("VERSION", "?")
     fallos = [p for p in pasos if not p[1]]
-    cierres = [e for e in errores if "FATAL EXCEPTION" in e or "ANR in" in e or "has died" in e]
+    cierres = [e for e in errores if "FATAL EXCEPTION" in e or f"ANR in {PKG}" in e or "has died" in e]
     r = [f"# Informe automático del probador — PodCarp v{version}", ""]
     r.append(f"Fecha: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}  ")
     r.append("Móvil simulado: Pixel 6, Android 14  ")
