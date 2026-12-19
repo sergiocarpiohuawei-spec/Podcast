@@ -187,7 +187,18 @@ def abrir_app(espera=10):
     return int(m.group(1)) if m else None
 
 
+def quitar_avisos():
+    """Si un aviso del sistema («no responde») tapa la pantalla, pulsa Esperar."""
+    ns = nodos()
+    if any("responding" in n["txt"] or "no responde" in n["txt"] for n in ns):
+        b = buscar("Wait", ns) or buscar("Esperar", ns)
+        if b:
+            toca(b)
+            time.sleep(2)
+
+
 def pestana(nombre):
+    quitar_avisos()
     # los botones de las pestañas están en la franja de abajo de la pantalla
     n = buscar(nombre, abajo_de=int(tamano_pantalla()[1] * 0.82))
     ok = n is not None
@@ -205,6 +216,10 @@ def recorrido():
     adb("logcat -G 16M")
     adb("logcat -c")
     adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    # Que los avisos de «X no responde» de otras apps del móvil simulado no tapen PodCarp
+    # (los cierres de PodCarp se siguen detectando por el registro y los toques al azar).
+    adb("shell settings put global hide_error_dialogs 1")
+    adb("shell input keyevent KEYCODE_ENTER")
 
     # 1. Arranque
     t = abrir_app(12)
