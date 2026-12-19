@@ -8,7 +8,7 @@ on:
   push:
     # main: cada versión publicada. prueba/*: para ver una versión antes de publicarla.
     branches: [main, 'prueba/**']
-    paths: ['version.json', 'tools/probador/**', '.github/workflows/probar.yml']
+    paths: ['version.json', 'lib/**', 'tools/probador/**', '.github/workflows/probar.yml']
   workflow_dispatch:
 
 concurrency:
