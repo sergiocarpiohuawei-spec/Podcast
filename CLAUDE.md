@@ -8,4 +8,6 @@ El usuario habla español y no programa: explícale todo sin jerga y haz tú el 
 3. Lanza el agente **probador** (`.claude/agents/probador.md`) para que revise el informe y las capturas.
 4. Enséñale al usuario la lista de fallos y deja que **él elija** qué se arregla en la siguiente versión. No arregles nada por tu cuenta ni encadenes versiones solo porque el probador lo pida.
 
+Pendiente: el paso «Girar la pantalla» aún no se ha visto funcionar en el móvil simulado; si sigue fallando, es del recorrido, no de la app.
+
 Si cambian pantallas o textos de los botones (Inicio, Buscar, Biblioteca, Ajustes, Escuchar…), actualiza también `tools/probador/recorrido.py`, que los busca por su texto.

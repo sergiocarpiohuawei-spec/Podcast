@@ -288,7 +288,9 @@ def recorrido():
     adb("shell wm user-rotation lock 1")
     adb("shell settings put system user_rotation 1")
     girada = False
-    for _ in range(10):  # esperar a que el móvil termine de girar
+    for i in range(10):  # esperar a que el móvil termine de girar
+        if i == 3:
+            adb("emu rotate")  # orden directa al emulador, por si no hace caso a la anterior
         time.sleep(1.5)
         w, h = tamano_actual()
         if w > h:
@@ -296,6 +298,9 @@ def recorrido():
             break
     time.sleep(2)
     captura("Pantalla girada (horizontal)")
+    if girada and tamano_actual()[0] > tamano_actual()[1]:
+        for _ in range(3):
+            adb("emu rotate")
     adb("shell wm user-rotation lock 0")
     adb("shell settings put system user_rotation 0")
     time.sleep(3)
