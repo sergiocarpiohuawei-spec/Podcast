@@ -192,19 +192,28 @@ class _SearchScreenState extends State<SearchScreen> {
         if (result != null && result!.pending.isNotEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Text('Buscando en ${result!.pending.join(', ')}…', style: const TextStyle(fontSize: 12)),
-          ),
-        if (result != null && result!.errors.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Text('Sin respuesta de: ${result!.errors.join(', ')}', style: const TextStyle(fontSize: 12, color: Colors.orange)),
+            child: Text('Buscando más libros…', style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.outline)),
           ),
         Expanded(
           child: result == null
               ? const EmptyMessage(Icons.menu_book,
                   'Busca entre miles de audiolibros libres de LibriVox, Internet Archive, Gutenberg y podcasts, clásicos para la voz del móvil y tus carpetas.')
               : result!.books.isEmpty && result!.pending.isEmpty
-                  ? const EmptyMessage(Icons.search_off, 'Sin resultados. Prueba con otras palabras o cambia el idioma.')
+                  ? (result!.errors.isEmpty
+                      ? const EmptyMessage(Icons.search_off, 'Sin resultados. Prueba con otras palabras o cambia el idioma.')
+                      // Si no respondió nadie es que no hay internet; si fallaron solo algunos, se puede reintentar.
+                      : EmptyMessage(
+                          Icons.wifi_off,
+                          result!.allFailed
+                              ? 'No hay conexión a internet.\nComprueba el wifi y vuelve a intentarlo.'
+                              : 'Algunas bibliotecas no han respondido.\nVuelve a intentarlo en un momento.',
+                          action: FilledButton.icon(
+                            style: FilledButton.styleFrom(minimumSize: const Size(200, 52), textStyle: const TextStyle(fontSize: 17)),
+                            onPressed: _search,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('Reintentar'),
+                          ),
+                        ))
                   : BookGrid(books: result!.books, progress: progress),
         ),
       ]),

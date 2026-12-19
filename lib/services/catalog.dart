@@ -30,7 +30,7 @@ enum Narration {
 }
 
 class SearchResult {
-  SearchResult(this.books, this.errors, {this.pending = const []});
+  SearchResult(this.books, this.errors, {this.pending = const [], this.sources = 0});
 
   /// Fuentes que aún no han respondido.
   final List<String> pending;
@@ -38,6 +38,11 @@ class SearchResult {
 
   /// Fuentes que fallaron (sin Internet, servicio caído…), para avisar sin romper la búsqueda.
   final List<String> errors;
+
+  /// Cuántas fuentes online se consultaron (para saber si fallaron todas: sin internet).
+  final int sources;
+
+  bool get allFailed => sources > 0 && errors.length >= sources;
 }
 
 class Catalog {
@@ -86,10 +91,10 @@ class Catalog {
         if (--remaining == 0) await controller.close();
       }();
     }
-    yield SearchResult(local, errors, pending: names);
+    yield SearchResult(local, errors, pending: names, sources: names.length);
     await for (final _ in controller.stream) {
       final pending = [for (var i = 0; i < lists.length; i++) if (lists[i] == null) names[i]];
-      yield SearchResult([...local, ...merge([for (final l in lists) l ?? <Book>[]])], List.of(errors), pending: pending);
+      yield SearchResult([...local, ...merge([for (final l in lists) l ?? <Book>[]])], List.of(errors), pending: pending, sources: names.length);
     }
   }
 

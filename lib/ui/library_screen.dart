@@ -61,18 +61,22 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Se abre en «Mis carpetas» solo si tienes carpetas; si no, en Favoritos.
     return DefaultTabController(
       length: 3,
+      initialIndex: app.folders.value.isEmpty ? 0 : 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Biblioteca'),
+          title: const AppBrand(),
+          toolbarHeight: 60,
+          centerTitle: false,
           actions: [
             IconButton(icon: const Icon(Icons.create_new_folder_outlined), tooltip: 'Añadir carpeta', onPressed: _addFolder),
             IconButton(icon: const Icon(Icons.refresh), tooltip: 'Volver a escanear', onPressed: app.rescan),
           ],
-          bottom: const TabBar(tabs: [Tab(text: 'Mis carpetas'), Tab(text: 'Descargas'), Tab(text: 'Favoritos')]),
+          bottom: const TabBar(tabs: [Tab(text: 'Favoritos'), Tab(text: 'Descargas'), Tab(text: 'Mis carpetas')]),
         ),
-        body: TabBarView(children: [_local(), _downloads(), _favorites()]),
+        body: TabBarView(children: [_favorites(), _downloads(), _local()]),
       ),
     );
   }

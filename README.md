@@ -10,7 +10,7 @@ Descarga [`apk/PodCarp.apk`](apk/PodCarp.apk) en el móvil y ábrelo (Android pe
 
 Las siguientes versiones se instalan desde la propia app: **Ajustes › Buscar actualizaciones**. Si hay una versión nueva, sale un punto rojo en la pestaña Ajustes.
 
-## Funciones (v0.3)
+## Funciones (v0.5)
 - **Inicio**: Continuar escuchando (con aspa para quitar), Favoritos y Descubrir (más escuchados y añadidos recientemente en tu idioma).
 - **Buscar**: una búsqueda en las 3 fuentes y en tus carpetas. Los libros repetidos se juntan en uno (prioridad LibriVox). Filtro de idioma (español por defecto).
 - **Biblioteca**: tus carpetas, descargas y favoritos.

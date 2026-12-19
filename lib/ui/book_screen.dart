@@ -177,6 +177,7 @@ class _BookScreenState extends State<BookScreen> {
         backgroundColor: Colors.black.withValues(alpha: 0.25),
         foregroundColor: Colors.white,
         elevation: 0,
+        shape: const Border(), // sin línea roja sobre la portada
         actions: [
           if (book.isLocal) IconButton(onPressed: _edit, icon: const Icon(Icons.edit), tooltip: 'Editar'),
           IconButton(
@@ -209,8 +210,13 @@ class _BookScreenState extends State<BookScreen> {
             ),
           ),
         ),
-        ListView(
-          padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + kToolbarHeight + 8, bottom: 96),
+        // La lista empieza bajo la barra de arriba y se recorta ahí: al bajar,
+        // los botones no pasan por debajo de la flecha, el corazón ni la hora.
+        Positioned.fill(
+          top: MediaQuery.paddingOf(context).top + kToolbarHeight,
+          child: ClipRect(
+            child: ListView(
+          padding: const EdgeInsets.only(top: 8, bottom: 96),
           children: [
             Center(
               child: SizedBox(
@@ -313,6 +319,8 @@ class _BookScreenState extends State<BookScreen> {
               ),
             ),
           ],
+            ),
+          ),
         ),
       ]),
     );

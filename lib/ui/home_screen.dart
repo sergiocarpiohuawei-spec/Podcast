@@ -86,12 +86,11 @@ class _HomeScreenState extends State<HomeScreen> {
           await Future.wait([_loadLocal(), _loadDiscover()]);
         },
         child: CustomScrollView(slivers: [
-          // Cabecera translúcida que flota sobre el contenido (como CarpioTV 1.37).
+          // Cabecera fija: el contenido nunca pasa por debajo de la hora y la batería.
           SliverAppBar(
-            floating: true,
-            snap: true,
+            pinned: true,
             toolbarHeight: 60,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.85),
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             title: const AppBrand(),
             centerTitle: false,
           ),
@@ -99,13 +98,17 @@ class _HomeScreenState extends State<HomeScreen> {
             const SliverToBoxAdapter(child: SectionTitle('Continuar escuchando')),
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 116,
+                // Crece con la letra grande del móvil.
+                height: MediaQuery.textScalerOf(context).scale(132).clamp(132, 190),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   itemCount: cont.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 10),
-                  itemBuilder: (_, i) => _ContinueCard(cont[i], onRemove: () async {
+                  itemBuilder: (_, i) => _ContinueCard(cont[i],
+                      // Uno solo ocupa todo el ancho; si hay más, se asoma el siguiente.
+                      width: MediaQuery.sizeOf(context).width * (cont.length == 1 ? 1 : 0.86) - 24,
+                      onRemove: () async {
                     await app.db.hideFromContinue(cont[i].book.id);
                     _loadLocal();
                   }),
@@ -135,7 +138,21 @@ class _HomeScreenState extends State<HomeScreen> {
           if (loadingDiscover)
             const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())))
           else if (popular.isEmpty && recent.isEmpty)
-            const SliverToBoxAdapter(child: EmptyMessage(Icons.wifi_off, 'No se pudo cargar el catálogo. Desliza hacia abajo para reintentar.'))
+            SliverToBoxAdapter(
+              child: EmptyMessage(
+                Icons.wifi_off,
+                'No hay conexión a internet.\nComprueba el wifi y vuelve a intentarlo.',
+                action: FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(200, 52), textStyle: const TextStyle(fontSize: 17)),
+                  onPressed: () {
+                    discoverLang = null;
+                    _loadDiscover();
+                  },
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Reintentar'),
+                ),
+              ),
+            )
           else ...[
             const SliverToBoxAdapter(child: _SubTitle('Más escuchados')),
             SliverToBoxAdapter(child: _Row(books: popular, progress: progress)),
@@ -190,15 +207,16 @@ class _Row extends StatelessWidget {
 
 /// Tarjeta de «Continuar escuchando»: portada, título a la derecha y aspa para quitar.
 class _ContinueCard extends StatelessWidget {
-  const _ContinueCard(this.p, {required this.onRemove});
+  const _ContinueCard(this.p, {required this.onRemove, required this.width});
   final Progress p;
+  final double width;
   final VoidCallback onRemove;
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final b = p.book;
     return SizedBox(
-      width: 280,
+      width: width,
       child: Material(
         color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(10),
@@ -213,17 +231,17 @@ class _ContinueCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(10, 10, 28, 10),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(b.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    Text(b.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
-                    Text('Cap. ${p.track + 1}${b.tracks != null ? ' de ${b.tracks!.length}' : ''}',
-                        style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6))),
+                    Text('Capítulo ${p.track + 1}${b.tracks != null ? ' de ${b.tracks!.length}' : ''}',
+                        style: TextStyle(fontSize: 13, color: cs.onSurface.withValues(alpha: 0.6))),
                     const Spacer(),
                     Row(children: [
-                      const Icon(Icons.play_circle_fill, color: accent, size: 22),
-                      const SizedBox(width: 6),
+                      const Icon(Icons.play_circle_fill, color: accent, size: 36),
+                      const SizedBox(width: 8),
                       Expanded(child: LinearProgressIndicator(value: p.fraction, color: accent, minHeight: 3)),
                       const SizedBox(width: 6),
-                      Text('${(p.fraction * 100).round()}%', style: const TextStyle(fontSize: 11)),
+                      Text('${(p.fraction * 100).round()}%', style: const TextStyle(fontSize: 13)),
                     ]),
                   ]),
                 ),

@@ -62,13 +62,20 @@ class _Placeholder extends StatelessWidget {
   final Book book;
   @override
   Widget build(BuildContext context) {
-    final colors = [const Color(0xFF3A1C1C), const Color(0xFF1C2A3A), const Color(0xFF2A1C3A), const Color(0xFF1C3A2A)];
+    // Colores del estilo Carpio: grises oscuros con detalle rojo.
+    const colors = [Color(0xFF22252D), Color(0xFF1C1F27), Color(0xFF2A1F22), Color(0xFF262A33)];
     return Container(
       color: colors[book.title.hashCode.abs() % colors.length],
       padding: const EdgeInsets.all(8),
       alignment: Alignment.center,
-      child: Text(book.title, textAlign: TextAlign.center, maxLines: 4, overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const Icon(Icons.headphones, color: accent, size: 22),
+        const SizedBox(height: 6),
+        Flexible(
+          child: Text(book.title, textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),
+        ),
+      ]),
     );
   }
 }

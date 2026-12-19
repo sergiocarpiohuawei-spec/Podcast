@@ -30,6 +30,7 @@ class PlayerScreen extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             foregroundColor: Colors.white,
+            shape: const Border(), // sin línea roja sobre la portada
             leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down, size: 32), onPressed: () => Navigator.pop(context)),
             actions: [
               IconButton(icon: const Icon(Icons.info_outline), tooltip: 'Ficha del libro', onPressed: () => openBook(context, book)),

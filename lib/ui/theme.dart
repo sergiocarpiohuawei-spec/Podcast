@@ -45,4 +45,16 @@ ThemeData _base(ColorScheme s) => ThemeData(
         labelTextStyle: WidgetStatePropertyAll(TextStyle(fontSize: 12, color: s.onSurface)),
       ),
       chipTheme: ChipThemeData(side: BorderSide(color: s.outline.withValues(alpha: 0.4))),
+      // Línea roja de 3 bajo la barra superior (como CarpioTV), y la barra no cambia de color al desplazar.
+      appBarTheme: AppBarTheme(
+        shape: Border(bottom: BorderSide(color: s.primary, width: 3)),
+        scrolledUnderElevation: 0,
+      ),
+      // Separadores y línea bajo pestañas discretos (no blancos).
+      dividerTheme: DividerThemeData(color: s.outline.withValues(alpha: 0.25), thickness: 1),
+      tabBarTheme: TabBarThemeData(
+        indicatorColor: s.primary,
+        labelColor: s.primary,
+        dividerColor: Colors.transparent, // ya está la línea roja de la barra
+      ),
     );

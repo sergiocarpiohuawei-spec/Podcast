@@ -1,8 +1,13 @@
 {
-  "versionCode": 4,
-  "versionName": "0.4.0",
-  "notes": "La app ocupa la mitad: las actualizaciones bajan solo la versión para el procesador de tu móvil (unos 21 MB en lugar de 38 MB).",
+  "versionCode": 5,
+  "versionName": "0.5.0",
+  "notes": "Más clara y cómoda: sin internet, la app lo dice claramente y tiene un botón grande de «Reintentar» (en Inicio y en Buscar). Fuera los mensajes técnicos en naranja al buscar. La barra de arriba queda fija con la línea roja de las apps Carpio, y ya nada se mete debajo de la hora ni de los botones al deslizar. Biblioteca lleva el logo como las demás pestañas y se abre en Favoritos. «Continuar escuchando» es más grande, con un botón de reproducir más fácil de tocar. Las portadas que no cargan usan los colores de PodCarp.",
   "history": [
+    {
+      "code": 5,
+      "name": "0.5.0",
+      "notes": "Más clara y cómoda: sin internet, la app lo dice claramente y tiene un botón grande de «Reintentar» (en Inicio y en Buscar). Fuera los mensajes técnicos en naranja al buscar. La barra de arriba queda fija con la línea roja de las apps Carpio, y ya nada se mete debajo de la hora ni de los botones al deslizar. Biblioteca lleva el logo como las demás pestañas y se abre en Favoritos. «Continuar escuchando» es más grande, con un botón de reproducir más fácil de tocar. Las portadas que no cargan usan los colores de PodCarp."
+    },
     {
       "code": 4,
       "name": "0.4.0",
