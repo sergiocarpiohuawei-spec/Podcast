@@ -70,6 +70,17 @@ def captura(desc):
 # ---------- leer la pantalla (árbol de accesibilidad) ----------
 
 def nodos():
+    # A veces Android devuelve la pantalla vacía (si está ocupado): se reintenta.
+    for intento in range(5):
+        res = _nodos()
+        if len(res) > 5:
+            return res
+        time.sleep(2)
+    return res
+
+
+def _nodos():
+    adb("shell rm -f /sdcard/ui.xml")
     adb("shell uiautomator dump /sdcard/ui.xml", 60)
     xml = adb("exec-out cat /sdcard/ui.xml", 30)
     i = xml.find("<?xml")
@@ -125,9 +136,18 @@ def tamano_pantalla():
 
 
 def tamano_actual():
-    """Ancho y alto tal como se ven ahora (cambia al girar)."""
-    m = re.search(r"cur=(\d+)x(\d+)", adb("shell dumpsys window displays"))
-    return (int(m.group(1)), int(m.group(2))) if m else tamano_pantalla()
+    """Ancho y alto de lo que se ve ahora (cambia al girar), medidos en una captura."""
+    tmp = os.path.join(OUT, "_giro.png")
+    sh(f"adb exec-out screencap -p > {tmp}")
+    try:
+        from PIL import Image
+        with Image.open(tmp) as im:
+            return im.size
+    except Exception:
+        return tamano_pantalla()
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def desliza_arriba():
@@ -266,6 +286,7 @@ def recorrido():
     # 5. Pantalla girada
     adb("shell settings put system accelerometer_rotation 0")
     adb("shell wm user-rotation lock 1")
+    adb("shell settings put system user_rotation 1")
     girada = False
     for _ in range(10):  # esperar a que el móvil termine de girar
         time.sleep(1.5)
@@ -276,6 +297,7 @@ def recorrido():
     time.sleep(2)
     captura("Pantalla girada (horizontal)")
     adb("shell wm user-rotation lock 0")
+    adb("shell settings put system user_rotation 0")
     time.sleep(3)
     paso("Girar la pantalla", app_viva() and girada, "" if girada else "el móvil simulado no llegó a girar")
 
