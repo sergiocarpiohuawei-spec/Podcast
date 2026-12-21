@@ -82,10 +82,31 @@ class SettingsScreen extends StatelessWidget {
             ),
           ]),
         ),
+        ValueListenableBuilder(
+          valueListenable: app.rewindOnResume,
+          builder: (_, v, _) => SwitchListTile(
+            secondary: const Icon(Icons.history),
+            title: const Text('Retroceder tras una pausa'),
+            subtitle: const Text('Al volver después de un rato, repite unos segundos (de 10 a 30) para coger el hilo.'),
+            value: v,
+            onChanged: app.setRewindOnResume,
+          ),
+        ),
         const ListTile(
           leading: Icon(Icons.headphones),
           title: Text('Auriculares Bluetooth'),
           subtitle: Text('1 toque: play/pausa · 2 toques: adelante · 3 toques: atrás.\nAl desconectarlos se pausa.'),
+        ),
+        const _Header('Descargas'),
+        ValueListenableBuilder(
+          valueListenable: app.wifiOnly,
+          builder: (_, v, _) => SwitchListTile(
+            secondary: const Icon(Icons.wifi),
+            title: const Text('Descargar solo con wifi'),
+            subtitle: Text(v ? 'No gasta datos: si no hay wifi, espera a que vuelva.' : 'También con datos móviles.'),
+            value: v,
+            onChanged: app.setWifiOnly,
+          ),
         ),
         const _Header('Carpetas de audiolibros'),
         ValueListenableBuilder<List<String>>(

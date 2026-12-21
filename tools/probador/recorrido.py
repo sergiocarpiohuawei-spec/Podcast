@@ -262,6 +262,84 @@ def corte_de_internet():
     paso(nombre, e == 3 and cortado != 3, detalle)
 
 
+def capitulos_descargados():
+    out = adb(f"shell su 0 find /data/data/{PKG}/files/downloads -type f", 30)
+    return sum(1 for l in out.splitlines() if re.search(r"/\d+\.\w+$", l.strip()))
+
+
+def descargar_con_la_app_cerrada():
+    """Descarga un libro, cierra la app (como quitándola de recientes) y mira si sigue."""
+    nombre = "Descargar con la app cerrada"
+    if not pestana("Buscar"):
+        return
+    campo = next((n for n in nodos() if n["edit"] and n["b"][1] < 600), None)
+    if not campo:
+        paso(nombre, False, "no se encontró la caja de búsqueda")
+        return
+    toca(campo)
+    time.sleep(1)
+    adb("shell input text Quijote")
+    adb("shell input keyevent KEYCODE_ENTER")
+    time.sleep(20)
+    cerrar_teclado()
+    ns = nodos()
+    chip = buscar("Lectura", ns)
+    y = chip["b"][3] + 30 if chip else 400
+    res = [n for n in ns if n["click"] and y < n["b"][1] < 1900 and (n["b"][3] - n["b"][1]) > 80]
+    if not res:
+        paso(nombre, False, "la búsqueda no dio resultados")
+        return
+    toca(res[0])
+    time.sleep(6)
+    if not toca_texto("Descargar", 12):
+        paso(nombre, False, "no apareció el botón Descargar")
+        return
+    captura("Aviso antes de descargar")
+    b = [n for n in nodos() if n["txt"].strip() == "Descargar" and n["click"]]
+    if not b:
+        paso(nombre, False, "no apareció el aviso de descarga")
+        return
+    toca(max(b, key=lambda n: n["b"][0]))
+    for _ in range(30):
+        time.sleep(2)
+        if capitulos_descargados() >= 1:
+            break
+    captura("Descargando un libro")
+    antes = capitulos_descargados()
+    adb("shell input keyevent KEYCODE_HOME")
+    time.sleep(1)
+    m = re.search(r"taskId=(\d+): " + re.escape(PKG), adb("shell am stack list")) \
+        or re.search(r"#(\d+)[^\n]*" + re.escape(PKG), adb("shell dumpsys activity recents"))
+    if m:
+        adb(f"shell am stack remove {m.group(1)}")
+    time.sleep(2)
+    cerrada = f"{PKG}/.MainActivity" not in adb("shell am stack list")
+    time.sleep(30)
+    adb("shell cmd statusbar expand-notifications")
+    time.sleep(2)
+    captura("Aviso de descarga con la app cerrada")
+    adb("shell cmd statusbar collapse")
+    despues = capitulos_descargados()
+    adb("shell svc wifi disable")  # solo datos móviles: tiene que esperar al wifi
+    abrir_app(10)
+    if pestana("Biblioteca") and toca_texto("Descargas", 3):
+        captura("Biblioteca, descargas, solo con datos móviles (debe esperar al wifi)")
+    sin1 = capitulos_descargados()
+    time.sleep(20)
+    sin2 = capitulos_descargados()
+    adb("shell svc wifi enable")
+    for _ in range(30):
+        time.sleep(3)
+        if capitulos_descargados() > sin2:
+            break
+    fin = capitulos_descargados()
+    captura("Descargas al volver el wifi")
+    paso(nombre, cerrada and despues > antes,
+         f"capítulos: {antes} al cerrar, {despues} a los 30 s con la app cerrada" + ("" if cerrada else " (no se pudo cerrar la app)"))
+    paso("Esperar al wifi para descargar", sin2 <= sin1 and fin > sin2,
+         f"capítulos: {sin1} y {sin2} con datos móviles, {fin} al volver el wifi")
+
+
 # ---------- el recorrido ----------
 
 def recorrido():
@@ -350,6 +428,10 @@ def recorrido():
     if pestana("Ajustes"):
         captura("Ajustes con letra grande")
     adb("shell settings put system font_scale 1.0")
+
+    adb(f"shell am force-stop {PKG}")
+    abrir_app(10)
+    descargar_con_la_app_cerrada()
 
     # 5. Pantalla girada
     adb("shell settings put system accelerometer_rotation 0")

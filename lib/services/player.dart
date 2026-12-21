@@ -13,6 +13,16 @@ import '../models/book.dart';
 import 'db.dart';
 import 'voice.dart';
 
+/// Cuánto retroceder al volver, según el tiempo que lleva parado, para coger el hilo.
+Duration rewindAfter(Duration away) => Duration(
+    seconds: away >= const Duration(days: 1)
+        ? 30
+        : away >= const Duration(hours: 1)
+            ? 20
+            : away >= const Duration(minutes: 5)
+                ? 10
+                : 0);
+
 /// Temporizador de apagado: minutos o «al final del capítulo».
 class SleepTimerState {
   const SleepTimerState({this.endsAt, this.endOfChapter = false});
@@ -67,6 +77,19 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
   int skipBackSeconds = 15;
   int skipForwardSeconds = 30;
 
+  /// Retroceder un poco al volver de una pausa larga (se cambia en Ajustes).
+  bool rewindOnResume = true;
+
+  /// Desde cuándo está en pausa (null si suena o si se ha elegido otro punto a mano).
+  DateTime? _pausedAt;
+
+  /// [position] un poco más atrás si se dejó en [since] hace rato.
+  Duration backUp(Duration position, DateTime? since) {
+    if (!rewindOnResume || since == null) return position;
+    final p = position - rewindAfter(DateTime.now().difference(since));
+    return p.isNegative ? Duration.zero : p;
+  }
+
   /// Se llama cuando cambia el progreso guardado (para refrescar pantallas).
   final progressChanged = ValueNotifier<int>(0);
 
@@ -89,6 +112,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     player.errorStream.listen((_) => _onError());
     player.playingStream.listen((playing) {
       _broadcastState();
+      _pausedAt = playing ? null : DateTime.now();
       if (playing) {
         _saveTimer ??= Timer.periodic(const Duration(seconds: 5), (_) => _savePosition());
       } else {
@@ -149,6 +173,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     // El libro anterior se calla ya, sin esperar a que cargue el nuevo.
     if (player.playing) await player.pause();
     if (id != _loadId) return;
+    _pausedAt = null;
 
     final art = book.coverUrl == null || book.coverUrl!.isEmpty
         ? null
@@ -298,7 +323,10 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
       return;
     }
     _wantPlay = true;
+    final since = _pausedAt;
+    _pausedAt = null;
     if (_failed) {
+      _targetPosition = backUp(_targetPosition, since);
       // Se cortó o no cargó: se vuelve a intentar desde el mismo punto.
       _cancelRetry();
       _scheduleRetry();
@@ -306,7 +334,12 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     }
     if (!_loaded) return; // está cargando: sonará al terminar
     // Libro terminado: play lo empieza de nuevo.
-    if (player.processingState == ProcessingState.completed) await player.seek(Duration.zero, index: 0);
+    if (player.processingState == ProcessingState.completed) {
+      await player.seek(Duration.zero, index: 0);
+    } else {
+      final to = backUp(player.position, since);
+      if (to != player.position) await player.seek(to);
+    }
     await player.play();
   }
 
@@ -335,6 +368,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> seek(Duration position) async {
+    _pausedAt = null; // si se elige el punto a mano, no se retrocede
     if (!_loaded) {
       _targetPosition = position; // se aplicará al terminar de cargar
       return;
@@ -358,6 +392,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> skipToNext() async {
+    _pausedAt = null;
     if (!player.hasNext) return;
     _lastIndex = null; // salto a mano: no cuenta como «final del capítulo»
     await player.seekToNext();
@@ -365,6 +400,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> skipToPrevious() async {
+    _pausedAt = null;
     // Como en los reproductores normales: si llevas más de 5 s, vuelve al inicio del capítulo.
     if (player.position > const Duration(seconds: 5) || !player.hasPrevious) {
       await player.seek(Duration.zero);
@@ -379,6 +415,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   /// Va a un capítulo y a un punto dentro de él.
   Future<void> skipTo(int index, [Duration position = Duration.zero]) async {
+    _pausedAt = null;
     if (!_loaded) {
       // Sin cargar (cargando o tras un corte): se vuelve a cargar en ese capítulo.
       final book = currentBook.value;

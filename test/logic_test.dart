@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podcarp/models/book.dart';
 import 'package:podcarp/services/catalog.dart';
+import 'package:podcarp/services/player.dart';
 import 'package:podcarp/sources/net.dart';
 
 Track t(String title, String uri) => Track(title: title, uri: uri);
@@ -25,6 +26,13 @@ void main() {
     });
     test('el episodio ya no está', () => expect(relocateTrack(feed([1, 2, 3]), 0, feed([2, 3])), isNull));
     test('trozos de voz', () => expect(relocateTrack([t('a', 'tts:0'), t('b', 'tts:1')], 1, [t('a', 'tts:0'), t('b', 'tts:1')]), 1));
+  });
+
+  test('retrocede más cuanto más larga fue la pausa', () {
+    expect(rewindAfter(const Duration(minutes: 1)), Duration.zero);
+    expect(rewindAfter(const Duration(minutes: 5)), const Duration(seconds: 10));
+    expect(rewindAfter(const Duration(hours: 2)), const Duration(seconds: 20));
+    expect(rewindAfter(const Duration(days: 3)), const Duration(seconds: 30));
   });
 
   test('títulos en otros alfabetos no se juntan en uno', () {

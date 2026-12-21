@@ -37,6 +37,8 @@ class AppState {
   final colorStyle = ValueNotifier(ColorStyle.podcarp);
   final language = ValueNotifier('es');
   final speed = ValueNotifier(1.0);
+  final wifiOnly = ValueNotifier(true); // descargar solo con wifi
+  final rewindOnResume = ValueNotifier(true); // retroceder un poco tras una pausa larga
 
   // Estado compartido.
   final localBooks = ValueNotifier<List<Book>>([]);
@@ -51,7 +53,6 @@ class AppState {
     app = a;
     await a.db.open();
     a.downloads = Downloads(a.db);
-    await a.downloads.forgetMissing();
     a.player = await AudioService.init(
       builder: () => PodcarpAudioHandler(a.db),
       config: const AudioServiceConfig(
@@ -69,6 +70,8 @@ class AppState {
     a.player.onStateChanged = a.homeWidget.update;
     a.player.currentBook.addListener(a.homeWidget.update);
     await a._loadSettings();
+    // Sin esperar: la app se abre igual aunque el gestor de descargas tarde o falle.
+    unawaited(a.downloads.init(wifiOnly: a.wifiOnly.value).catchError((Object e) => log(e)));
     a.localBooks.value = await a.db.localBooks();
     a.folders.value = await a.db.folders();
     await a.updater.init();
@@ -90,6 +93,8 @@ class AppState {
     colorStyle.value = ColorStyle.values.asNameMap()[s['color']] ?? ColorStyle.podcarp;
     language.value = s['lang'] ?? 'es';
     speed.value = double.tryParse(s['speed'] ?? '') ?? 1.0;
+    wifiOnly.value = s['wifiOnly'] != '0';
+    rewindOnResume.value = player.rewindOnResume = s['rewindResume'] != '0';
     player.skipBackSeconds = int.tryParse(s['skipBack'] ?? '') ?? 15;
     player.skipForwardSeconds = int.tryParse(s['skipFwd'] ?? '') ?? 30;
     player.voice.voiceName = (s['voice'] ?? '').isEmpty ? null : s['voice'];
@@ -109,6 +114,17 @@ class AppState {
   Future<void> setLanguage(String code) async {
     language.value = code;
     await db.setSetting('lang', code);
+  }
+
+  Future<void> setWifiOnly(bool v) async {
+    wifiOnly.value = v;
+    await db.setSetting('wifiOnly', v ? '1' : '0');
+    await downloads.setWifiOnly(v);
+  }
+
+  Future<void> setRewindOnResume(bool v) async {
+    rewindOnResume.value = player.rewindOnResume = v;
+    await db.setSetting('rewindResume', v ? '1' : '0');
   }
 
   Future<void> setSpeed(double v) async {
@@ -214,7 +230,7 @@ class AppState {
     if (track != null) {
       await player.playBook(full, track: track, localFiles: files);
     } else if (at != null) {
-      await player.playBook(full, track: at, position: prog!.position, localFiles: files);
+      await player.playBook(full, track: at, position: player.backUp(prog!.position, prog.updatedAt), localFiles: files);
     } else {
       await player.playBook(full, localFiles: files);
     }

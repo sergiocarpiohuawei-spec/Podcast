@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_description">Lo que estás escuchando, con play/pausa y saltos de 15 y 30 s</string>
+    <!-- Avisos de descarga -->
+    <string name="bg_downloader_cancel">Cancelar</string>
+    <string name="bg_downloader_pause">Pausar</string>
+    <string name="bg_downloader_resume">Seguir</string>
+    <string name="bg_downloader_notification_channel_name">Descargas</string>
+    <string name="bg_downloader_notification_channel_description">Avance de los libros que se descargan</string>
 </resources>

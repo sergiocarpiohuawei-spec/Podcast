@@ -155,7 +155,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _downloads() {
-    return ValueListenableBuilder<Map<String, double>>(
+    return ValueListenableBuilder<Map<String, DownloadState>>(
       valueListenable: app.downloads.active,
       builder: (_, active, _) {
         if (downloads.isEmpty && active.isEmpty) {
@@ -176,7 +176,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 leading: ClipRRect(borderRadius: BorderRadius.circular(6), child: SizedBox(width: 48, height: 48, child: CoverImage(b))),
                 title: Text(b.title, maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: p != null
-                    ? LinearProgressIndicator(value: p)
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(p.waiting ? (app.wifiOnly.value ? 'En espera de wifi o de su turno' : 'En espera') : 'Descargando · ${p.label}'),
+                        const SizedBox(height: 4),
+                        LinearProgressIndicator(value: p.progress),
+                      ])
                     : Text('${formatBytes((d['bytes'] as int?) ?? 0)} · ${done == all ? 'completo' : '$done de $all capítulos'}'),
                 trailing: IconButton(
                   icon: Icon(p != null ? Icons.close : Icons.delete_outline),

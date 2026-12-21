@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
 import '../models/themes.dart';
+import 'package:permission_handler/permission_handler.dart';
+
 import '../services/app_state.dart';
 import '../services/catalog.dart';
 import '../services/db.dart';
@@ -118,10 +120,14 @@ class _BookScreenState extends State<BookScreen> {
       ),
     );
     if (ok != true) return;
-    try {
-      if (await app.downloads.download(book)) messenger.showSnackBar(SnackBar(content: Text('«${book.title}» descargado.')));
-    } catch (e) {
-      messenger.showSnackBar(const SnackBar(content: Text('Error en la descarga. Inténtalo de nuevo.')));
+    await Permission.notification.request(); // para ver el avance con la app cerrada
+    messenger.showSnackBar(const SnackBar(content: Text('Descargando. Puedes cerrar la app: seguirá sola.')));
+    final r = await app.downloads.download(book);
+    if (!messenger.mounted) return;
+    if (r == DownloadResult.done) {
+      messenger.showSnackBar(SnackBar(content: Text('«${book.title}» descargado.')));
+    } else if (r == DownloadResult.failed) {
+      messenger.showSnackBar(const SnackBar(content: Text('No se pudo descargar todo. Pulsa Descargar para seguir.')));
     }
   }
 
@@ -364,8 +370,8 @@ class _BookScreenState extends State<BookScreen> {
               if (p != null) {
                 return OutlinedButton.icon(
                   onPressed: () => app.downloads.cancel(book.id),
-                  icon: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(value: p, strokeWidth: 2)),
-                  label: Text('${(p * 100).round()} %'),
+                  icon: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(value: p.waiting ? null : p.progress, strokeWidth: 2)),
+                  label: Text(p.label),
                 );
               }
               final complete = tracks.isNotEmpty && downloaded.length == tracks.length;
