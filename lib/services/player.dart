@@ -34,9 +34,30 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
 
   /// true mientras la voz prepara el primer trozo de un libro.
   final preparingVoice = ValueNotifier(false);
-/// Cuenta las cargas de libros, para saber si una ya quedó anticuada.
+
+  /// Cuenta las cargas de libros, para saber si una ya quedó anticuada.
   int _loadId = 0;
-    bool _recovering = false;
+
+  /// true cuando lo que tiene el reproductor es [currentBook] (no mientras carga).
+  bool _loaded = false;
+
+  /// La última carga falló o se cortó: hay que volver a cargar antes de sonar.
+  bool _failed = false;
+
+  /// Si al terminar de cargar tiene que sonar (false si se pulsó pausa mientras tanto).
+  bool _wantPlay = false;
+
+  // Punto por donde (volver a) empezar.
+  int _targetTrack = 0;
+  Duration _targetPosition = Duration.zero;
+  Map<int, String> _localFiles = const {};
+
+  Timer? _retry;
+  int _retries = 0;
+  DateTime? _lastFailure;
+
+  /// true mientras se intenta recuperar el audio tras un corte (para avisar en pantalla).
+  final reconnecting = ValueNotifier(false);
 
   /// Libro que está sonando (null si no hay ninguno).
   final currentBook = ValueNotifier<Book?>(null);
@@ -64,11 +85,12 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     // Pausa al desconectar los auriculares.
     session.becomingNoisyEventStream.listen((_) => pause());
 
-    player.playbackEventStream.listen((_) => _broadcastState(), onError: (Object e, StackTrace st) => _onError());
+    player.playbackEventStream.listen((_) => _broadcastState());
+    player.errorStream.listen((_) => _onError());
     player.playingStream.listen((playing) {
       _broadcastState();
       if (playing) {
-        _saveTimer ??= Timer.periodic(const Duration(seconds: 5), (_) => saveProgress());
+        _saveTimer ??= Timer.periodic(const Duration(seconds: 5), (_) => _savePosition());
       } else {
         _saveTimer?.cancel();
         _saveTimer = null;
@@ -77,14 +99,14 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     });
     player.currentIndexStream.listen((i) {
       final book = currentBook.value;
-      if (book == null || i == null) return;
+      if (book == null || i == null || !_loaded) return;
       final q = queue.value;
       if (i < q.length) mediaItem.add(q[i]);
       // Libros leídos por la voz: se preparan los trozos siguientes.
       if (book.isVoice) voice.prepareAround(book, i);
       // Temporizador «al final del capítulo»: al empezar el siguiente, se pausa.
       if (sleepTimer.value.endOfChapter && _lastIndex != null && i != _lastIndex) {
-        player.pause();
+        pause();
         player.seek(Duration.zero, index: i);
         sleepTimer.value = const SleepTimerState();
       }
@@ -94,6 +116,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     player.processingStateStream.listen((s) async {
       if (s == ProcessingState.completed) {
         await saveProgress(); // queda marcado como ✓ ESCUCHADO
+        if (sleepTimer.value.endOfChapter) sleepTimer.value = const SleepTimerState();
         await player.pause();
       }
     });
@@ -110,11 +133,24 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
   Future<void> playBook(Book book, {int track = 0, Duration position = Duration.zero, Map<int, String> localFiles = const {}}) async {
     final tracks = book.tracks ?? [];
     if (tracks.isEmpty) return;
-    await saveProgress();
+    final saving = saveProgress(); // lo que sonaba hasta ahora
+    final id = ++_loadId;
+    // Desde aquí hasta que cargue no se guarda nada: si no, el capítulo y el minuto del
+    // libro anterior se apuntarían en el nuevo.
+    _loaded = false;
+    _wantPlay = true;
+    _cancelRetry();
+    track = track.clamp(0, tracks.length - 1);
+    _targetTrack = track;
+    _targetPosition = position;
+    _localFiles = localFiles;
     currentBook.value = book;
-    _lastIndex = null;
+    await saving;
+    // El libro anterior se calla ya, sin esperar a que cargue el nuevo.
+    if (player.playing) await player.pause();
+    if (id != _loadId) return;
 
-    final art = book.coverUrl == null
+    final art = book.coverUrl == null || book.coverUrl!.isEmpty
         ? null
         : (book.coverUrl!.startsWith('http') ? Uri.parse(book.coverUrl!) : Uri.file(book.coverUrl!));
     final items = [
@@ -129,65 +165,129 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
         ),
     ];
     queue.add(items);
-    mediaItem.add(items[track.clamp(0, items.length - 1)]);
+    mediaItem.add(items[track]);
+    await _load(id);
+  }
 
-    if (book.isVoice) {
-      // El primer trozo tiene que estar listo antes de empezar; el resto se prepara sonando.
-      preparingVoice.value = true;
-      final ok = await voice.ensure(book, track).whenComplete(() => preparingVoice.value = false);
-      if (!ok) throw Exception('La voz de Android no pudo leer el texto');
-      localFiles = {for (var i = 0; i < tracks.length; i++) i: await voice.audioPath(book, i)};
-      voice.prepareAround(book, track);
-    }
-
-    final sources = <AudioSource>[];
-    for (var i = 0; i < tracks.length; i++) {
-      final t = tracks[i];
-      final path = localFiles[i];
-      AudioSource src = book.isVoice
-          ? AudioSource.file(path!)
-          : path != null && File(path).existsSync()
-          ? AudioSource.file(path)
-          : (t.isLocal ? AudioSource.file(t.uri) : AudioSource.uri(Uri.parse(t.uri)));
-      if (t.clipStart != null) {
-        src = ClippingAudioSource(child: src as UriAudioSource, start: t.clipStart, end: t.clipEnd);
-      }
-      sources.add(src);
-    }
-    // Si mientras carga se pide otro libro, la carga anterior se corta con un error: no es un fallo.
-    final id = ++_loadId;
+  /// Carga [currentBook] en el punto apuntado en [_targetTrack] y [_targetPosition].
+  Future<void> _load(int id) async {
+    final book = currentBook.value!;
+    final tracks = book.tracks!;
+    final track = _targetTrack;
     try {
-      await player.setAudioSources(sources, initialIndex: track.clamp(0, sources.length - 1), initialPosition: position);
-    } catch (_) {
+      var files = _localFiles;
+      if (book.isVoice) {
+        // El primer trozo tiene que estar listo antes de empezar; el resto se prepara sonando.
+        preparingVoice.value = true;
+        final bool ok;
+        try {
+          ok = await voice.ensure(book, track);
+        } finally {
+          if (id == _loadId) preparingVoice.value = false;
+        }
+        if (id != _loadId) return;
+        if (!ok) throw Exception('La voz de Android no pudo leer el texto');
+        files = {for (var i = 0; i < tracks.length; i++) i: await voice.audioPath(book, i)};
+        voice.prepareAround(book, track);
+      }
+
+      final sources = <AudioSource>[];
+      for (var i = 0; i < tracks.length; i++) {
+        final t = tracks[i];
+        final path = files[i];
+        AudioSource src = book.isVoice
+            ? AudioSource.file(path!)
+            : path != null && File(path).existsSync()
+            ? AudioSource.file(path)
+            : (t.isLocal ? AudioSource.file(t.uri) : AudioSource.uri(Uri.parse(t.uri)));
+        if (t.clipStart != null) {
+          src = ClippingAudioSource(child: src as UriAudioSource, start: t.clipStart, end: t.clipEnd);
+        }
+        sources.add(src);
+      }
       if (id != _loadId) return;
+      await player.setAudioSources(sources, initialIndex: track, initialPosition: _targetPosition);
+    } catch (_) {
+      // Si mientras carga se pide otro libro, la carga anterior se corta con un error: no es un fallo.
+      if (id != _loadId) return;
+      _failed = true;
       rethrow;
     }
     if (id != _loadId) return;
-    play();
+    _failed = false;
+    _loaded = true;
+    _lastIndex = track;
+    await _db.saveProgress(book, track, _targetPosition);
+    progressChanged.value++;
+    if (id == _loadId && _wantPlay) unawaited(player.play());
   }
 
-  /// Si el reproductor llega a un trozo de voz que aún no está listo, espera y sigue.
-  Future<void> _onError() async {
-    final book = currentBook.value;
-    final i = player.currentIndex;
-    if (book == null || !book.isVoice || i == null || _recovering) return;
-    _recovering = true;
-    try {
-      if (await voice.ensure(book, i)) await playBook(book, track: i);
-    } catch (_) {
-    } finally {
-      _recovering = false;
-    }
+  /// Algo se cortó mientras sonaba: internet, un archivo borrado o un trozo de voz sin preparar.
+  /// Se recuerda el punto exacto y se vuelve a intentar solo, cada vez más espaciado.
+  void _onError() {
+    if (!_loaded || currentBook.value == null) return; // los fallos al cargar los trata _load
+    _targetTrack = player.currentIndex ?? _targetTrack;
+    _targetPosition = player.position;
+    saveProgress();
+    _loaded = false;
+    _failed = true;
+    _wantPlay = player.playing;
+    if (!_wantPlay) return; // en pausa: se recargará al pulsar play
+    // Si lleva un rato sonando bien, es un corte nuevo y se empieza a contar otra vez.
+    if (_lastFailure == null || DateTime.now().difference(_lastFailure!) > const Duration(minutes: 2)) _retries = 0;
+    _scheduleRetry();
   }
+
+  static const _retryDelays = [0, 2, 5, 10, 15, 30, 30, 60, 60, 60];
+
+  void _scheduleRetry() {
+    _lastFailure = DateTime.now();
+    if (_retries >= _retryDelays.length) {
+      _cancelRetry();
+      pause(); // se rinde: al pulsar play lo intenta otra vez desde el mismo punto
+      return;
+    }
+    reconnecting.value = _retries > 0; // el primer intento es inmediato: no hace falta avisar
+    final id = _loadId;
+    _retry?.cancel();
+    _retry = Timer(Duration(seconds: _retryDelays[_retries++]), () async {
+      if (id != _loadId || !_failed) return;
+      try {
+        await _load(id);
+        if (id == _loadId) reconnecting.value = false;
+      } catch (_) {
+        if (id == _loadId && _wantPlay) _scheduleRetry();
+      }
+    });
+  }
+
+  void _cancelRetry() {
+    _retry?.cancel();
+    _retry = null;
+    _retries = 0;
+    _lastFailure = null;
+    reconnecting.value = false;
+  }
+
+  /// ¿Está este libro cargado y listo para seguir?
+  bool isLoaded(Book book) => _loaded && currentBook.value?.id == book.id;
 
   /// Guarda dónde vas en la base de datos.
   Future<void> saveProgress() async {
     final book = currentBook.value;
     final i = player.currentIndex;
-    if (book == null || i == null) return;
+    if (book == null || i == null || !_loaded) return;
     final finished = player.processingState == ProcessingState.completed;
     await _db.saveProgress(book, finished ? 0 : i, finished ? Duration.zero : player.position, finished: finished);
     progressChanged.value++;
+  }
+
+  /// Cada 5 s mientras suena: solo apunta el minuto, sin refrescar pantallas (gasta menos batería).
+  Future<void> _savePosition() async {
+    final book = currentBook.value;
+    final i = player.currentIndex;
+    if (book == null || i == null || !_loaded || player.processingState == ProcessingState.completed) return;
+    await _db.updatePosition(book.id, i, player.position);
   }
 
   // ---------- Controles (los usan la app, la notificación y los auriculares) ----------
@@ -197,15 +297,36 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
       await onResumeLast?.call();
       return;
     }
+    _wantPlay = true;
+    if (_failed) {
+      // Se cortó o no cargó: se vuelve a intentar desde el mismo punto.
+      _cancelRetry();
+      _scheduleRetry();
+      return;
+    }
+    if (!_loaded) return; // está cargando: sonará al terminar
+    // Libro terminado: play lo empieza de nuevo.
+    if (player.processingState == ProcessingState.completed) await player.seek(Duration.zero, index: 0);
     await player.play();
   }
 
   @override
-  Future<void> pause() => player.pause();
+  Future<void> pause() {
+    _wantPlay = false;
+    _cancelRetry();
+    return player.pause();
+  }
 
   @override
   Future<void> stop() async {
-    await saveProgress();
+    final saving = saveProgress();
+    _loadId++;
+    _loaded = false;
+    _failed = false;
+    _wantPlay = false;
+    _cancelRetry();
+    cancelSleep();
+    await saving;
     await player.stop();
     currentBook.value = null;
     mediaItem.add(null);
@@ -213,7 +334,13 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
   }
 
   @override
-  Future<void> seek(Duration position) => player.seek(position);
+  Future<void> seek(Duration position) async {
+    if (!_loaded) {
+      _targetPosition = position; // se aplicará al terminar de cargar
+      return;
+    }
+    await player.seek(position);
+  }
 
   @override
   Future<void> rewind() => _skip(-skipBackSeconds);
@@ -226,11 +353,15 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     var target = player.position + Duration(seconds: seconds);
     if (target < Duration.zero) target = Duration.zero;
     if (d != null && target > d) target = d;
-    await player.seek(target);
+    await seek(target);
   }
 
   @override
-  Future<void> skipToNext() => player.hasNext ? player.seekToNext() : Future.value();
+  Future<void> skipToNext() async {
+    if (!player.hasNext) return;
+    _lastIndex = null; // salto a mano: no cuenta como «final del capítulo»
+    await player.seekToNext();
+  }
 
   @override
   Future<void> skipToPrevious() async {
@@ -238,12 +369,30 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     if (player.position > const Duration(seconds: 5) || !player.hasPrevious) {
       await player.seek(Duration.zero);
     } else {
+      _lastIndex = null;
       await player.seekToPrevious();
     }
   }
 
   @override
-  Future<void> skipToQueueItem(int index) => player.seek(Duration.zero, index: index);
+  Future<void> skipToQueueItem(int index) => skipTo(index);
+
+  /// Va a un capítulo y a un punto dentro de él.
+  Future<void> skipTo(int index, [Duration position = Duration.zero]) async {
+    if (!_loaded) {
+      // Sin cargar (cargando o tras un corte): se vuelve a cargar en ese capítulo.
+      final book = currentBook.value;
+      if (book == null) return;
+      try {
+        await playBook(book, track: index, position: position, localFiles: _localFiles);
+      } catch (_) {
+        if (_failed && _wantPlay) _scheduleRetry();
+      }
+      return;
+    }
+    _lastIndex = null;
+    await player.seek(position, index: index);
+  }
 
   @override
   Future<void> setSpeed(double speed) => player.setSpeed(speed);
@@ -267,7 +416,7 @@ class PodcarpAudioHandler extends BaseAudioHandler with SeekHandler {
     final end = DateTime.now().add(Duration(minutes: minutes));
     sleepTimer.value = SleepTimerState(endsAt: end);
     _sleep = Timer(Duration(minutes: minutes), () {
-      player.pause();
+      pause();
       sleepTimer.value = const SleepTimerState();
     });
   }

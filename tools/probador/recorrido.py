@@ -210,6 +210,58 @@ def pestana(nombre):
     return ok
 
 
+def estado_audio():
+    """(estado, posición en ms) de lo que suena en PodCarp según Android. PLAYING = 3."""
+    out = adb("shell dumpsys media_session", 30)
+    for bloque in re.split(r"\n(?=\s{4}\S)", out):
+        if PKG in bloque:
+            m = re.search(r"state=PlaybackState \{state=(?:[A-Z_]+\()?(\d+)\)?, position=(-?\d+)", bloque)
+            if m:
+                return int(m.group(1)), int(m.group(2))
+    m = re.search(PKG + r"[\s\S]*?state=PlaybackState \{state=(?:[A-Z_]+\()?(\d+)\)?, position=(-?\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else (None, None)
+
+
+def espera_audio(estados, segundos):
+    """Espera a que el audio llegue a uno de esos estados. Devuelve el último visto."""
+    fin = time.time() + segundos
+    e = None
+    while time.time() < fin:
+        e = estado_audio()[0]
+        if e in estados:
+            break
+        time.sleep(2)
+    return e
+
+
+def corte_de_internet():
+    """Corta internet con un libro sonando y comprueba que sigue solo cuando vuelve."""
+    nombre = "Seguir sonando tras un corte de internet"
+    if estado_audio()[0] != 3:
+        adb("shell cmd media_session dispatch play")
+    if espera_audio({3}, 30) != 3:
+        paso(nombre, False, f"no había nada sonando antes del corte (estado {estado_audio()[0]})")
+        return
+    adb("shell svc wifi disable")
+    adb("shell svc data disable")
+    time.sleep(3)
+    for _ in range(20):  # saltos de 30 s, para pasar de lo que ya estaba descargado
+        adb("shell cmd media_session dispatch next")
+    time.sleep(25)
+    cortado = estado_audio()[0]
+    captura("Libro sonando y sin internet (debe avisar de que reintenta)")
+    adb("shell svc wifi enable")
+    adb("shell svc data enable")
+    e = espera_audio({3}, 100)
+    time.sleep(4)
+    _, p1 = estado_audio()
+    captura("Al volver internet (debe seguir sonando)")
+    detalle = f"estado durante el corte: {cortado}; al volver: {e}, minuto {(p1 or 0) // 60000}"
+    if cortado == 3:
+        detalle += " (el corte no llegó a parar el audio: prueba no concluyente)"
+    paso(nombre, e == 3 and cortado != 3, detalle)
+
+
 # ---------- el recorrido ----------
 
 def recorrido():
@@ -275,6 +327,8 @@ def recorrido():
                     atras()
         else:
             paso("Buscar «Quijote» da resultados", False, "no se encontró la caja de búsqueda")
+
+    corte_de_internet()
 
     # 3. Biblioteca y Ajustes
     if pestana("Biblioteca"):

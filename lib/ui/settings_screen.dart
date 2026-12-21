@@ -121,20 +121,14 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _choose<T>(BuildContext context, String title, Map<T, String> options, T current, Future<void> Function(T) onPick) async {
-    final v = await showModalBottomSheet<T>(
-      context: context,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Padding(padding: const EdgeInsets.all(16), child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+    final v = await showOptions<T>(context, title, (c) => [
           for (final e in options.entries)
             ListTile(
               title: Text(e.value),
               trailing: e.key == current ? const Icon(Icons.check, color: accent) : null,
               onTap: () => Navigator.pop(c, e.key),
             ),
-        ]),
-      ),
-    );
+    ]);
     if (v != null) await onPick(v);
   }
 }
@@ -165,11 +159,25 @@ class _UpdateSectionState extends State<UpdateSection> {
   void initState() {
     super.initState();
     // Si al abrir la app ya se detectó una versión nueva, se muestra directamente.
+    _show();
+    app.updateAvailable.addListener(_refresh);
+  }
+
+  @override
+  void dispose() {
+    app.updateAvailable.removeListener(_refresh);
+    super.dispose();
+  }
+
+  void _show() {
     final u = app.updateAvailable.value;
-    if (u != null) {
-      info = u;
-      msg = 'Nueva versión v${u.versionName} disponible.\n\nNovedades:\n${u.notes}';
-    }
+    if (u == null) return;
+    info = u;
+    msg = 'Nueva versión v${u.versionName} disponible.\n\nNovedades:\n${u.notes}';
+  }
+
+  void _refresh() {
+    if (mounted) setState(_show);
   }
 
   Future<void> _check() async {
@@ -179,31 +187,33 @@ class _UpdateSectionState extends State<UpdateSection> {
     });
     try {
       final u = await app.updater.check();
-      setState(() {
-        if (u.versionCode > app.updater.currentCode) {
-          info = u;
-          app.updateAvailable.value = u;
-          msg = 'Nueva versión v${u.versionName} disponible.\n\nNovedades:\n${u.notes}';
-        } else {
-          msg = 'Ya tienes la última versión.';
-        }
-      });
-    } catch (e) {
-      setState(() => msg = 'No se pudo comprobar: $e');
+      if (!mounted) return;
+      if (u.versionCode > app.updater.currentCode) {
+        app.updateAvailable.value = u;
+        _refresh();
+      } else {
+        setState(() => msg = 'Ya tienes la última versión.');
+      }
+    } catch (_) {
+      if (mounted) setState(() => msg = 'No se pudo comprobar. Mira si tienes internet y vuelve a intentarlo.');
     }
   }
 
   Future<void> _install() async {
     setState(() => prog = 0);
     try {
-      await app.updater.downloadAndInstall((p) => setState(() => prog = p));
+      await app.updater.downloadAndInstall((p) {
+        if (mounted) setState(() => prog = p);
+      });
+      if (!mounted) return;
       setState(() {
         msg = 'Pulsa Instalar en la ventana de Android.';
         prog = null;
       });
-    } catch (e) {
+    } catch (_) {
+      if (!mounted) return;
       setState(() {
-        msg = 'Error al descargar: $e';
+        msg = 'No se pudo descargar la actualización. Mira si tienes internet y vuelve a intentarlo.';
         prog = null;
       });
     }

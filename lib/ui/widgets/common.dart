@@ -216,3 +216,20 @@ class EmptyMessage extends StatelessWidget {
         ),
       );
 }
+
+/// Panel de opciones que sube desde abajo. Se puede deslizar si no cabe
+/// (pantallas pequeñas o letra grande).
+Future<T?> showOptions<T>(BuildContext context, String title, List<Widget> Function(BuildContext) options) =>
+    showModalBottomSheet<T>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Padding(padding: const EdgeInsets.all(16), child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+            ...options(c),
+          ]),
+        ),
+      ),
+    );

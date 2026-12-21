@@ -17,11 +17,13 @@ class LibriVoxSource {
       _fetch({'title': '^$q'}),
       if (words.length > 1 && words.first.length <= 3) _fetch({'title': '^${words.skip(1).join(' ')}'}),
       _fetch({'author': words.last}),
-    ].map((f) => f.catchError((_) => <Book>[])));
+    ].map((f) => f.then<List<Book>?>((l) => l).catchError((_) => null)));
+    // Que falle una de las dos no importa; si fallan todas, hay que decirlo.
+    if (results.every((l) => l == null)) throw Exception('LibriVox no responde');
     final seen = <String>{};
     return [
       for (final list in results)
-        for (final b in list)
+        for (final b in list ?? const <Book>[])
           if (seen.add(b.id) && languageMatches(b.language, lang)) b,
     ];
   }

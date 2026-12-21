@@ -126,7 +126,8 @@ class VoiceReader {
         await _tts.setSpeechRate(0.5); // velocidad normal; la velocidad se cambia en el reproductor
         final tmp = File('${out.path}.tmp');
         if (await tmp.exists()) await tmp.delete();
-        await _tts.synthesizeToFile(text, tmp.path, true);
+        // Si la voz se queda colgada no debe bloquear todos los trozos siguientes.
+        await _tts.synthesizeToFile(text, tmp.path, true).timeout(const Duration(seconds: 120));
         // La conversión termina un poco después de avisar en algunos móviles: se espera al archivo.
         for (var i = 0; i < 50 && (!await tmp.exists() || await tmp.length() < 2000); i++) {
           await Future.delayed(const Duration(milliseconds: 200));
@@ -144,14 +145,27 @@ class VoiceReader {
     return done.future;
   }
 
+  int _turn = 0;
+
   /// Prepara los siguientes trozos y borra los que ya quedan lejos (ocupan bastante).
   Future<void> prepareAround(Book book, int index, {int ahead = 2}) async {
     final total = book.tracks?.length ?? 0;
+    final turn = ++_turn;
     for (var i = index; i <= index + ahead && i < total; i++) {
+      if (turn != _turn) return; // ya se saltó a otro sitio: no se prepara lo que no va a sonar
       await ensure(book, i);
     }
+    if (turn != _turn) return;
     final dir = await _audioDir(book);
     if (!await dir.exists()) return;
+    // El audio de otros libros ya no hace falta (unos 50 MB cada uno); se vuelve a crear si se retoman.
+    await for (final d in dir.parent.list()) {
+      if (d is Directory && d.path != dir.path) {
+        try {
+          await d.delete(recursive: true);
+        } catch (_) {}
+      }
+    }
     await for (final f in dir.list()) {
       final n = int.tryParse(f.uri.pathSegments.last.split('.').first);
       if (n != null && (n < index - 1 || n > index + ahead + 1)) {

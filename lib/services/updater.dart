@@ -70,12 +70,14 @@ class Updater {
     final total = res.contentLength ?? 0;
     var got = 0;
     final sink = file.openWrite();
-    await for (final chunk in res.stream) {
+    await for (final chunk in res.stream.timeout(const Duration(seconds: 40))) {
       sink.add(chunk);
       got += chunk.length;
       if (total > 0) progress(got / total);
     }
     await sink.close();
+    client.close();
+    if (total > 0 && got < total) throw Exception('Descarga incompleta');
     await _channel.invokeMethod('installApk', {'path': file.path});
   }
 }

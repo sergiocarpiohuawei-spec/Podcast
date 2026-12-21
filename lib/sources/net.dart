@@ -91,6 +91,7 @@ const languageNames = <String, List<String>>{
 bool languageMatches(String? value, String code) {
   if (code == 'all') return true;
   if (value == null || value.isEmpty) return false;
-  final v = value.toLowerCase();
-  return (languageNames[code] ?? const []).any((n) => v.contains(n.toLowerCase()));
+  // Palabras enteras: «Portuguese» contiene «es», pero no es español.
+  final words = value.toLowerCase().split(RegExp(r'[^\p{L}]+', unicode: true)).toSet();
+  return (languageNames[code] ?? const []).any((n) => words.contains(n.toLowerCase()));
 }

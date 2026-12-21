@@ -23,12 +23,18 @@ class LocalLibrary {
 
   /// Escanea las carpetas y devuelve los libros encontrados.
   /// [onProgress] recibe el nombre del libro que se está leyendo.
-  Future<List<Book>> scan(List<String> folders, {void Function(String)? onProgress}) async {
+  /// Si una carpeta no se puede leer (tarjeta SD quitada), se conservan sus libros de [previous].
+  Future<List<Book>> scan(List<String> folders, {List<Book> previous = const [], void Function(String)? onProgress}) async {
     final books = <Book>[];
     for (final root in folders) {
       final dir = Directory(root);
-      if (!await dir.exists()) continue;
-      final entries = await dir.list(followLinks: false).toList();
+      final List<FileSystemEntity> entries;
+      try {
+        entries = await dir.list(followLinks: false).toList();
+      } catch (_) {
+        books.addAll(previous.where((b) => b.id.startsWith('local:$root/')));
+        continue;
+      }
       for (final e in entries) {
         try {
           if (e is Directory) {

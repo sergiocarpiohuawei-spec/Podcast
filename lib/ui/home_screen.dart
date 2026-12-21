@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (discoverLang == lang && popular.isNotEmpty) return;
     setState(() => loadingDiscover = true);
     final (pop, rec) = await app.catalog.discover(lang);
-    if (!mounted) return;
+    if (!mounted || lang != app.language.value) return; // se cambió de idioma mientras cargaba
     setState(() {
       popular = pop;
       recent = rec;
@@ -276,20 +276,14 @@ String languageName(String code) => const {
 
 /// Elegir idioma de los libros (se guarda en Ajustes).
 Future<void> pickLanguage(BuildContext context) async {
-  final code = await showModalBottomSheet<String>(
-    context: context,
-    builder: (c) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Padding(padding: EdgeInsets.all(16), child: Text('Idioma de los libros', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+  final code = await showOptions<String>(context, 'Idioma de los libros', (c) => [
         for (final e in const ['es', 'en', 'fr', 'de', 'it', 'pt', 'all'])
           ListTile(
             title: Text(languageName(e)),
             trailing: app.language.value == e ? const Icon(Icons.check, color: accent) : null,
             onTap: () => Navigator.pop(c, e),
           ),
-      ]),
-    ),
-  );
+    ]);
   if (code != null) await app.setLanguage(code);
 }
 

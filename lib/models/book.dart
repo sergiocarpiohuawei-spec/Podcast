@@ -65,6 +65,27 @@ class Track {
   static Duration? _ms(Object? v) => v is int ? Duration(milliseconds: v) : null;
 }
 
+/// Busca en [now] el capítulo que era el número [index] de la lista [before].
+/// Los podcasts añaden y retiran episodios, así que el número puede haber cambiado.
+/// Devuelve null si ese capítulo ya no está.
+int? relocateTrack(List<Track>? before, int index, List<Track> now) {
+  if (before == null || index < 0 || index >= before.length) return index >= 0 && index < now.length ? index : null;
+  final t = before[index];
+  // Lo normal: sigue en su sitio.
+  if (index < now.length && _sameAudio(t, now[index])) return index;
+  final byAudio = now.indexWhere((x) => _sameAudio(t, x));
+  if (byAudio >= 0) return byAudio;
+  // Mismo número de capítulos: es el mismo libro con otras direcciones.
+  if (before.length == now.length) return index;
+  final byTitle = now.indexWhere((x) => x.title == t.title);
+  return byTitle >= 0 ? byTitle : null;
+}
+
+/// Mismo audio, sin mirar lo que va tras «?» (cambia de una vez a otra).
+bool _sameAudio(Track a, Track b) =>
+    a.uri.split('?').first == b.uri.split('?').first && a.uri.length > 8 && a.clipStart == b.clipStart &&
+    (a.uri == b.uri || a.title == b.title);
+
 /// Un audiolibro.
 class Book {
   Book({

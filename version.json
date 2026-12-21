@@ -1,8 +1,13 @@
 {
-  "versionCode": 5,
-  "versionName": "0.5.0",
-  "notes": "Más clara y cómoda: sin internet, la app lo dice claramente y tiene un botón grande de «Reintentar» (en Inicio y en Buscar). Fuera los mensajes técnicos en naranja al buscar. La barra de arriba queda fija con la línea roja de las apps Carpio, y ya nada se mete debajo de la hora ni de los botones al deslizar. Biblioteca lleva el logo como las demás pestañas y se abre en Favoritos. «Continuar escuchando» es más grande, con un botón de reproducir más fácil de tocar. Las portadas que no cargan usan los colores de PodCarp.",
+  "versionCode": 6,
+  "versionName": "0.6.0",
+  "notes": "Más fiable al escuchar: si se corta internet mientras suena un libro, la app avisa y sigue sola desde el mismo punto cuando vuelve. Al cambiar de libro ya no se mezcla por dónde ibas en cada uno, y al terminar uno puedes volver a escucharlo. Los libros descargados se abren sin internet desde cualquier sitio, las descargas reintentan si falla la conexión y pregunta antes de borrarlas. Buscar en español ya no enseña libros en portugués, chino u otros idiomas, y encuentra las palabras en cualquier orden («cervantes quijote»). Tus carpetas no se vacían si falta el permiso o la tarjeta. El temporizador y los demás menús se ven enteros con letra grande. Gasta menos batería y ocupa menos espacio.",
   "history": [
+    {
+      "code": 6,
+      "name": "0.6.0",
+      "notes": "Más fiable al escuchar: si se corta internet mientras suena un libro, la app avisa y sigue sola desde el mismo punto cuando vuelve. Al cambiar de libro ya no se mezcla por dónde ibas en cada uno, y al terminar uno puedes volver a escucharlo. Los libros descargados se abren sin internet desde cualquier sitio, las descargas reintentan si falla la conexión y pregunta antes de borrarlas. Buscar en español ya no enseña libros en portugués, chino u otros idiomas, y encuentra las palabras en cualquier orden («cervantes quijote»). Tus carpetas no se vacían si falta el permiso o la tarjeta. El temporizador y los demás menús se ven enteros con letra grande. Gasta menos batería y ocupa menos espacio."
+    },
     {
       "code": 5,
       "name": "0.5.0",

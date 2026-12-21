@@ -71,6 +71,15 @@ class PlayerScreen extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 16),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: app.player.reconnecting,
+                    builder: (_, r, _) => r
+                        ? const Padding(
+                            padding: EdgeInsets.only(bottom: 4),
+                            child: Text('Sin conexión. Reintentando…', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                   const _SeekBar(),
                   const SizedBox(height: 8),
                   const _Controls(),
@@ -124,7 +133,7 @@ class _SeekBarState extends State<_SeekBar> {
               max: max,
               onChanged: (v) => setState(() => dragging = v),
               onChangeEnd: (v) {
-                p.seek(Duration(milliseconds: v.round()));
+                app.player.seek(Duration(milliseconds: v.round()));
                 setState(() => dragging = null);
               },
             ),
@@ -234,11 +243,7 @@ class _ExtraButtons extends StatelessWidget {
 
   void _speedSheet(BuildContext context) {
     const speeds = [0.5, 0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
-    showModalBottomSheet(
-      context: context,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Padding(padding: EdgeInsets.all(16), child: Text('Velocidad', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+    showOptions<void>(context, 'Velocidad', (c) => [
           Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
             for (final s in speeds)
               ChoiceChip(
@@ -251,18 +256,12 @@ class _ExtraButtons extends StatelessWidget {
               ),
           ]),
           const SizedBox(height: 24),
-        ]),
-      ),
-    );
+    ]);
   }
 
   void _sleepSheet(BuildContext context) {
     final h = app.player;
-    showModalBottomSheet(
-      context: context,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Padding(padding: EdgeInsets.all(16), child: Text('Temporizador de apagado', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+    showOptions<void>(context, 'Temporizador de apagado', (c) => [
           for (final m in [5, 10, 15, 30, 45, 60, 90])
             ListTile(leading: const Icon(Icons.timer_outlined), title: Text('$m minutos'), onTap: () {
               h.setSleepMinutes(m);
@@ -277,9 +276,7 @@ class _ExtraButtons extends StatelessWidget {
               h.cancelSleep();
               Navigator.pop(c);
             }),
-        ]),
-      ),
-    );
+    ]);
   }
 
   void _chaptersSheet(BuildContext context) {
@@ -364,7 +361,9 @@ class MiniPlayer extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(book.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      StreamBuilder<int?>(
+                      ValueListenableBuilder<bool>(
+                        valueListenable: app.player.reconnecting,
+                        builder: (_, r, _) => r ? const Text('Sin conexión. Reintentando…', style: TextStyle(fontSize: 12, color: accent)) : StreamBuilder<int?>(
                         stream: p.currentIndexStream,
                         builder: (_, s) {
                           final t = book.tracks ?? [];
@@ -372,7 +371,7 @@ class MiniPlayer extends StatelessWidget {
                           return Text(t.isEmpty ? '' : t[i].title, maxLines: 1, overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6)));
                         },
-                      ),
+                      )),
                     ]),
                   ),
                   IconButton(icon: const Icon(Icons.replay), onPressed: app.player.rewind),

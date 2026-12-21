@@ -63,7 +63,14 @@ class Catalog {
     final theme = themeById(themeId);
     bool inTheme(Book b) => theme == null || bookHasTheme(b, theme.id);
     final human = narration != Narration.voice;
-    final local = human ? localBooks.where((b) => _norm('${b.title} ${b.author}').contains(q) && inTheme(b)).toList() : <Book>[];
+    // Todas las palabras, en cualquier orden: «cervantes quijote» también encuentra el libro.
+    final words = q.split(' ').where((w) => w.isNotEmpty).toList();
+    bool matches(Book b) {
+      final text = _norm('${b.title} ${b.author}');
+      return words.isNotEmpty && words.every(text.contains);
+    }
+
+    final local = human ? localBooks.where((b) => matches(b) && inTheme(b)).toList() : <Book>[];
     // Orden de prioridad para los duplicados: primero lo leído por personas (LibriVox, Archive,
     // Gutenberg, podcasts) y al final la voz de Android.
     final all = <(String, Future<List<Book>> Function())>[
@@ -106,7 +113,9 @@ class Catalog {
     final keys = <String>{};
     for (final list in lists) {
       for (final b in list) {
-        final key = '${_norm(b.title)}|${_norm(b.author.split(',').first).split(' ').lastOrNull ?? ''}';
+        // Títulos en otros alfabetos (ruso, chino…) quedan vacíos al normalizar: se usan tal cual.
+        final title = _norm(b.title);
+        final key = '${title.isEmpty ? b.title : title}|${_norm(b.author.split(',').first).split(' ').lastOrNull ?? ''}';
         if (b.archiveId != null && archiveIds.contains(b.archiveId)) continue;
         if (keys.contains(key)) continue;
         if (b.archiveId != null) archiveIds.add(b.archiveId!);

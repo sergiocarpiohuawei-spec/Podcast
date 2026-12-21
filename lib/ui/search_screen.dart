@@ -37,11 +37,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Narration narration = Narration.all;
 
   Future<void> _pickNarration() async {
-    final v = await showModalBottomSheet<Narration>(
-      context: context,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Padding(padding: EdgeInsets.all(16), child: Text('Lectura', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+    final v = await showOptions<Narration>(context, 'Lectura', (c) => [
           for (final n in Narration.values)
             ListTile(
               leading: Icon(_narrationIcon(n)),
@@ -50,9 +46,7 @@ class _SearchScreenState extends State<SearchScreen> {
               trailing: narration == n ? const Icon(Icons.check, color: accent) : null,
               onTap: () => Navigator.pop(c, n),
             ),
-        ]),
-      ),
-    );
+    ]);
     if (v == null) return;
     setState(() => narration = v);
     _search();
@@ -65,13 +59,7 @@ class _SearchScreenState extends State<SearchScreen> {
       };
 
   Future<void> _pickTheme() async {
-    final v = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (c) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Padding(padding: EdgeInsets.all(16), child: Text('Temática', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
+    final v = await showOptions<String>(context, 'Temática', (c) => [
             ListTile(
               leading: const Icon(Icons.all_inclusive),
               title: const Text('Todas'),
@@ -85,10 +73,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 trailing: themeId == t.id ? const Icon(Icons.check, color: accent) : null,
                 onTap: () => Navigator.pop(c, t.id),
               ),
-          ]),
-        ),
-      ),
-    );
+    ]);
     if (v == null) return;
     setState(() => themeId = v.isEmpty ? null : v);
     _search();
@@ -157,7 +142,11 @@ class _SearchScreenState extends State<SearchScreen> {
               icon: const Icon(Icons.clear),
               onPressed: () {
                 controller.clear();
-                setState(() => result = null);
+                _searchId++; // si hay una búsqueda en marcha, que no reaparezca
+                setState(() {
+                  result = null;
+                  loading = false;
+                });
               },
             ),
           ),

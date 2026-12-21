@@ -15,6 +15,9 @@ class Progress {
   final DateTime updatedAt;
   final bool finished;
 
+  /// Capítulo por el que vas en una lista más nueva (los podcasts cambian de episodios).
+  int? trackIn(List<Track>? now) => now == null ? track : relocateTrack(book.tracks, track, now);
+
   /// Porcentaje escuchado (0..1), aproximado con las duraciones de los capítulos.
   double get fraction {
     final tracks = book.tracks;
@@ -119,6 +122,11 @@ class Db {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
 
+  /// Solo el punto donde vas (el libro ya está guardado).
+  Future<void> updatePosition(String id, int track, Duration pos) => _db.update(
+      'progress', {'track': track, 'pos': pos.inMilliseconds, 'updated': DateTime.now().millisecondsSinceEpoch},
+      where: 'id = ?', whereArgs: [id]);
+
   Future<Progress?> progress(String id) async {
     final r = await _db.query('progress', where: 'id = ?', whereArgs: [id]);
     return r.isEmpty ? null : _toProgress(r.first);
@@ -136,12 +144,20 @@ class Db {
     return rows.map(_toProgress).toList();
   }
 
+  /// Copia guardada de un libro con sus capítulos (de la descarga o de la última escucha).
+  Future<Book?> savedBook(String id) async {
+    for (final table in const ['downloads', 'progress', 'favorites']) {
+      final r = await _db.query(table, columns: ['json'], where: 'id = ?', whereArgs: [id]);
+      if (r.isEmpty) continue;
+      final b = Book.decode(r.first['json'] as String);
+      if (b.tracks?.isNotEmpty ?? false) return b;
+    }
+    return null;
+  }
+
   /// El aspa de «Continuar escuchando»: lo oculta sin perder el progreso.
   Future<void> hideFromContinue(String id) =>
       _db.update('progress', {'hidden': 1}, where: 'id = ?', whereArgs: [id]);
-
-  Future<void> setFinished(String id, bool finished) =>
-      _db.update('progress', {'finished': finished ? 1 : 0}, where: 'id = ?', whereArgs: [id]);
 
   Progress _toProgress(Map<String, Object?> r) => Progress(
         book: Book.decode(r['json'] as String),

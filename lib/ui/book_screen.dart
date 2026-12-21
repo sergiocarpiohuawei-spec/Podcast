@@ -50,10 +50,16 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Future<void> _load() async {
+    if (error != null) {
+      setState(() {
+        error = null;
+        loading = true;
+      });
+    }
     favorite = await app.db.isFavorite(book.id);
     await _refreshProgress();
     try {
-      final full = await app.catalog.details(book);
+      final full = await app.details(book);
       if (!mounted) return;
       setState(() {
         book = full;
@@ -113,11 +119,25 @@ class _BookScreenState extends State<BookScreen> {
     );
     if (ok != true) return;
     try {
-      await app.downloads.download(book);
-      messenger.showSnackBar(SnackBar(content: Text('«${book.title}» descargado.')));
+      if (await app.downloads.download(book)) messenger.showSnackBar(SnackBar(content: Text('«${book.title}» descargado.')));
     } catch (e) {
       messenger.showSnackBar(const SnackBar(content: Text('Error en la descarga. Inténtalo de nuevo.')));
     }
+  }
+
+  Future<void> _deleteDownload() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Borrar descarga'),
+        content: const Text('Se borrará el audio guardado en el móvil. El punto por donde vas no se pierde.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Borrar')),
+        ],
+      ),
+    );
+    if (ok == true) await app.downloads.delete(book.id);
   }
 
   Future<void> _edit() async {
@@ -170,7 +190,8 @@ class _BookScreenState extends State<BookScreen> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tracks = book.tracks ?? [];
-    final started = progress != null && !progress!.finished;
+    // Capítulo por el que vas (null si no se ha empezado o si ese episodio ya no está).
+    final at = progress == null || progress!.finished ? null : progress!.trackIn(book.tracks);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -263,7 +284,7 @@ class _BookScreenState extends State<BookScreen> {
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: _buttons(tracks, started),
+              child: _buttons(tracks, at),
             ),
             if (book.description?.isNotEmpty ?? false)
               Padding(
@@ -288,7 +309,14 @@ class _BookScreenState extends State<BookScreen> {
             ),
             const SectionTitle('Capítulos'),
             if (loading) const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
-            if (error != null) Padding(padding: const EdgeInsets.all(20), child: Text(error!)),
+            if (error != null) Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(children: [
+                  Text(error!, textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(onPressed: _load, icon: const Icon(Icons.refresh), label: const Text('Reintentar')),
+                ]),
+              ),
             if (!loading && error == null && tracks.isEmpty)
               const Padding(padding: EdgeInsets.all(20), child: Text('Este libro no tiene audio disponible.')),
             ValueListenableBuilder(
@@ -306,8 +334,8 @@ class _BookScreenState extends State<BookScreen> {
                             : Text('${i + 1}', style: TextStyle(color: cs.outline)),
                         title: Text(tracks[i].title, maxLines: 2, overflow: TextOverflow.ellipsis,
                             style: TextStyle(color: playingIdx == i ? accent : null,
-                                fontWeight: (progress?.track == i && started) ? FontWeight.bold : null)),
-                        subtitle: progress?.track == i && started ? Text('Vas por ${formatClock(progress!.position)}') : null,
+                                fontWeight: at == i ? FontWeight.bold : null)),
+                        subtitle: at == i ? Text('Vas por ${formatClock(progress!.position)}') : null,
                         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                           if (downloaded.containsKey(i)) Icon(Icons.download_done, size: 16, color: cs.outline),
                           if (tracks[i].duration != null) Text(' ${formatClock(tracks[i].duration!)}', style: TextStyle(color: cs.outline, fontSize: 12)),
@@ -326,7 +354,7 @@ class _BookScreenState extends State<BookScreen> {
     );
   }
 
-  Widget _buttons(List<Track> tracks, bool started) {
+  Widget _buttons(List<Track> tracks, int? at) {
     final dl = book.isLocal || book.isVoice // la voz se prepara sola mientras suena
         ? null
         : ValueListenableBuilder(
@@ -345,9 +373,7 @@ class _BookScreenState extends State<BookScreen> {
                 onPressed: tracks.isEmpty
                     ? null
                     : complete
-                        ? () async {
-                            await app.downloads.delete(book.id);
-                          }
+                        ? _deleteDownload
                         : _download,
                 icon: Icon(complete ? Icons.delete_outline : Icons.download),
                 label: Text(complete ? 'Borrar descarga' : 'Descargar'),
@@ -360,7 +386,7 @@ class _BookScreenState extends State<BookScreen> {
           style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
           onPressed: tracks.isEmpty ? null : () => _play(),
           icon: const Icon(Icons.play_arrow),
-          label: Text(started ? 'Continuar · cap. ${progress!.track + 1}' : 'Escuchar'),
+          label: Text(at != null ? 'Continuar · cap. ${at + 1}' : 'Escuchar'),
         ),
       ),
       if (dl != null) ...[const SizedBox(width: 10), dl],

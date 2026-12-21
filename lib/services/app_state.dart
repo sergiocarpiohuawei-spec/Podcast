@@ -1,6 +1,8 @@
 // Punto central de la app: reúne todos los servicios y los ajustes.
 // Las pantallas acceden con `app.algo` (por ejemplo `app.player`).
 
+import 'dart:async';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -49,6 +51,7 @@ class AppState {
     app = a;
     await a.db.open();
     a.downloads = Downloads(a.db);
+    await a.downloads.forgetMissing();
     a.player = await AudioService.init(
       builder: () => PodcarpAudioHandler(a.db),
       config: const AudioServiceConfig(
@@ -165,8 +168,9 @@ class AppState {
     if (scanning.value != null) return;
     scanning.value = '';
     try {
-      if (folders.value.isNotEmpty) await ensureStoragePermission();
-      final books = await library.scan(folders.value, onProgress: (n) => scanning.value = n);
+      // Sin permiso no se puede mirar: se deja la biblioteca como estaba en vez de vaciarla.
+      if (folders.value.isNotEmpty && !await ensureStoragePermission()) return;
+      final books = await library.scan(folders.value, previous: localBooks.value, onProgress: (n) => scanning.value = n);
       await db.replaceLocalBooks(books);
       localBooks.value = await db.localBooks();
     } finally {
@@ -182,15 +186,35 @@ class AppState {
 
   // ---------- Reproducir ----------
 
+  /// Capítulos de un libro. Sin internet se usan los guardados al descargarlo o al escucharlo.
+  Future<Book> details(Book book) async {
+    try {
+      final full = await catalog.details(book);
+      if (full.tracks?.isNotEmpty ?? false) return full;
+    } catch (_) {
+      final saved = await db.savedBook(book.id);
+      if (saved == null) rethrow;
+      return saved;
+    }
+    return await db.savedBook(book.id) ?? book;
+  }
+
   /// Abre un libro donde lo dejaste (o en el capítulo [track] si se indica).
   Future<void> play(Book book, {int? track}) async {
-    final full = (book.tracks?.isNotEmpty ?? false) ? book : await catalog.details(book);
+    // Si ya es el libro cargado, sigue sin volver a cargarlo.
+    if (track == null && player.isLoaded(book)) {
+      await player.setSpeed(speed.value);
+      unawaited(player.play());
+      return;
+    }
+    final full = (book.tracks?.isNotEmpty ?? false) ? book : await details(book);
     final prog = await db.progress(full.id);
     final files = await downloads.localFiles(full);
+    final at = prog == null || prog.finished ? null : prog.trackIn(full.tracks);
     if (track != null) {
       await player.playBook(full, track: track, localFiles: files);
-    } else if (prog != null && !prog.finished) {
-      await player.playBook(full, track: prog.track, position: prog.position, localFiles: files);
+    } else if (at != null) {
+      await player.playBook(full, track: at, position: prog!.position, localFiles: files);
     } else {
       await player.playBook(full, localFiles: files);
     }
@@ -199,11 +223,10 @@ class AppState {
 
   /// Salta a un punto exacto (marcadores).
   Future<void> playAt(Book book, int track, Duration position) async {
-    final full = (book.tracks?.isNotEmpty ?? false) ? book : await catalog.details(book);
-    final cur = player.currentBook.value;
-    if (cur?.id == full.id) {
-      await player.player.seek(position, index: track);
-      await player.play();
+    final full = (book.tracks?.isNotEmpty ?? false) ? book : await details(book);
+    if (player.isLoaded(full)) {
+      await player.skipTo(track, position);
+      unawaited(player.play());
       return;
     }
     await player.playBook(full, track: track, position: position, localFiles: await downloads.localFiles(full));
@@ -212,8 +235,12 @@ class AppState {
 
   /// Continúa el último libro escuchado (play del widget o de los auriculares sin nada cargado).
   Future<void> resumeLast() async {
-    final last = await db.continueListening();
-    if (last.isNotEmpty) await play(last.first.book);
+    try {
+      final last = await db.continueListening();
+      if (last.isNotEmpty) await play(last.first.book);
+    } catch (_) {
+      // Sin internet: el libro queda en la barra de abajo y play lo vuelve a intentar.
+    }
   }
 
   /// Guarda un marcador en el punto actual. Devuelve su id (para añadir la nota después).

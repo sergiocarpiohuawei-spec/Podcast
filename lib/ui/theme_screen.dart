@@ -25,6 +25,7 @@ class _ThemeScreenState extends State<ThemeScreen> {
   Map<String, Progress> progress = {};
   int page = 0;
   bool loading = false, end = false, error = false;
+  int _turn = 0; // descarta lo que llegue del idioma anterior
   late String lang = app.language.value;
 
   BookTheme get theme => themeById(widget.themeId)!;
@@ -53,19 +54,22 @@ class _ThemeScreenState extends State<ThemeScreen> {
       online = [];
       page = 0;
       end = false;
+      loading = false;
+      _turn++;
     });
     _more();
   }
 
   Future<void> _more() async {
     if (loading || end) return;
+    final turn = _turn;
     setState(() {
       loading = true;
       error = false;
     });
     try {
       final l = await app.catalog.byTheme(widget.themeId, lang, page: page + 1);
-      if (!mounted) return;
+      if (!mounted || turn != _turn) return;
       final seen = online.map((b) => b.id).toSet();
       setState(() {
         page++;
@@ -73,9 +77,9 @@ class _ThemeScreenState extends State<ThemeScreen> {
         end = l.isEmpty;
       });
     } catch (_) {
-      if (mounted) setState(() => error = true);
+      if (mounted && turn == _turn) setState(() => error = true);
     } finally {
-      if (mounted) setState(() => loading = false);
+      if (mounted && turn == _turn) setState(() => loading = false);
     }
   }
 
