@@ -36,15 +36,21 @@ class _Job {
   final pending = <int>{}; // capítulos que faltan
   final running = <int, double>{}; // capítulos bajando ahora y cuánto llevan
   final started = DateTime.now();
+  /// Última vez que se vio avanzar mirando los archivos. Al cerrar y volver a abrir la app,
+  /// Android puede seguir bajando sin mandar los avisos de progreso.
+  DateTime? lastAdvance;
+  int saved = -1; // capítulos enteros la última vez que se miró
   bool failed = false;
   bool cancelled = false;
   bool delete = false; // al parar, borrar también lo descargado
   final result = Completer<DownloadResult>();
 
+  bool get advancing => lastAdvance != null && DateTime.now().difference(lastAdvance!) < const Duration(seconds: 25);
+
   DownloadState get state {
     final total = book.tracks?.length ?? 0;
     final done = total - pending.length + running.values.fold<double>(0, (a, b) => a + b);
-    return DownloadState(total == 0 ? 0 : (done / total).clamp(0, 1).toDouble(), waiting: running.isEmpty);
+    return DownloadState(total == 0 ? 0 : (done / total).clamp(0, 1).toDouble(), waiting: running.isEmpty && !advancing);
   }
 }
 
@@ -217,7 +223,7 @@ class Downloads {
       } else if (job.cancelled) {
         await _stop(b.id); // se canceló mientras se encargaba
       } else {
-        _tick ??= Timer.periodic(const Duration(seconds: 30), (_) => _sync());
+        _tick ??= Timer.periodic(const Duration(seconds: 8), (_) => _sync());
       }
     } catch (_) {
       job.failed = true;
@@ -293,6 +299,12 @@ class Downloads {
         ..clear()
         ..addAll(e.value.where((i) => !have.containsKey(i)));
       job.running.removeWhere((i, _) => !job.pending.contains(i));
+      if (have.length != job.saved) {
+        if (job.saved >= 0 && have.length > job.saved) job.lastAdvance = DateTime.now();
+        job.saved = have.length;
+        await _saveRow(job.book, job.dir);
+        changed.value++;
+      }
     }
     for (final id in _jobs.keys.toList()) {
       final job = _jobs[id];
@@ -304,7 +316,7 @@ class Downloads {
       await _finish(id);
     }
     _publish();
-    if (_jobs.isNotEmpty) _tick ??= Timer.periodic(const Duration(seconds: 30), (_) => _sync());
+    if (_jobs.isNotEmpty) _tick ??= Timer.periodic(const Duration(seconds: 8), (_) => _sync());
   }
 
   /// Cierra la descarga de un libro: apunta lo que hay y quita lo que no sirve.

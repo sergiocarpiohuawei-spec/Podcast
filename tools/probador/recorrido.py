@@ -349,7 +349,14 @@ def descargar_con_la_app_cerrada():
         if capitulos_descargados() > sin2:
             break
     fin = capitulos_descargados()
+    pantalla = False
+    for _ in range(12):  # la pantalla también tiene que enterarse
+        pantalla = pantalla or bool(buscar("Descargando"))
+        if pantalla:
+            break
+        time.sleep(2)
     captura("Descargas al volver el wifi")
+    paso("La pantalla muestra el avance al reabrir la app", pantalla or not buscar("En espera"))
     paso(nombre, cerrada and despues >= antes + 4,
          f"capítulos: {antes} al cerrar; {', '.join(marcas) or 'ninguno más en 3 minutos'}" + ("" if cerrada else " (no se pudo cerrar la app)"))
     paso("Esperar al wifi para descargar", sin2 <= sin1 and fin > sin2,
