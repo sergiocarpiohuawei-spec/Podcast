@@ -234,6 +234,19 @@ def espera_audio(estados, segundos):
     return e
 
 
+def encender_wifi():
+    """Enciende el wifi y espera a que conecte (el móvil simulado a veces se queda en 3G)."""
+    adb("shell svc wifi enable")
+    for i in range(20):
+        time.sleep(3)
+        if "Wifi is connected to" in adb("shell cmd wifi status", 20):
+            return True
+        if i % 5 == 4:
+            adb("shell cmd wifi connect-network AndroidWifi open", 20)
+    print("AVISO: el wifi del móvil simulado no conectó", flush=True)
+    return False
+
+
 def corte_de_internet():
     """Corta internet con un libro sonando y comprueba que sigue solo cuando vuelve."""
     nombre = "Seguir sonando tras un corte de internet"
@@ -250,7 +263,7 @@ def corte_de_internet():
     time.sleep(25)
     cortado = estado_audio()[0]
     captura("Libro sonando y sin internet (debe avisar de que reintenta)")
-    adb("shell svc wifi enable")
+    encender_wifi()
     adb("shell svc data enable")
     e = espera_audio({3}, 100)
     time.sleep(4)
@@ -270,6 +283,9 @@ def capitulos_descargados():
 def descargar_con_la_app_cerrada():
     """Descarga un libro, cierra la app (como quitándola de recientes) y mira si sigue."""
     nombre = "Descargar con la app cerrada"
+    if not encender_wifi():
+        paso(nombre, False, "el móvil simulado no tenía wifi (fallo de la prueba, no de la app)")
+        return
     if not pestana("Buscar"):
         return
     campo = next((n for n in nodos() if n["edit"] and n["b"][1] < 600), None)
@@ -343,7 +359,7 @@ def descargar_con_la_app_cerrada():
     sin1 = capitulos_descargados()
     time.sleep(20)
     sin2 = capitulos_descargados()
-    adb("shell svc wifi enable")
+    encender_wifi()
     for _ in range(30):
         time.sleep(3)
         if capitulos_descargados() > sin2:
@@ -500,7 +516,7 @@ def recorrido():
             cerrar_teclado()
             captura("Buscar sin internet")
     paso("Usar la app sin internet", app_viva())
-    adb("shell svc wifi enable")
+    encender_wifi()
     adb("shell svc data enable")
     time.sleep(5)
 
