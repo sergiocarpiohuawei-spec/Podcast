@@ -1,0 +1,1307 @@
+Settings:
+  min_ready_non_active_jobs_count=5 
+  max_non_active_job_batch_delay_ms=1860000 
+  heavy_use_factor=0.9 
+  moderate_use_factor=0.5 
+  min_linear_backoff_time_ms=10000 
+  min_exp_backoff_time_ms=10000 
+  system_stop_to_failure_ratio=3 
+  conn_congestion_delay_frac=0.5 
+  conn_prefetch_relax_frac=0.5 
+  conn_use_cell_signal_strength=true 
+  conn_update_all_jobs_min_interval_ms=60000 
+  conn_low_signal_strength_relax_frac=0.5 
+  prefetch_force_batch_relax_threshold_ms=3600000 
+  enable_api_quotas=true 
+  aq_schedule_count=250 
+  aq_schedule_window_ms=60000 
+  aq_schedule_throw_exception=true 
+  aq_schedule_return_failure=false 
+  enable_execution_safeguards_udc=true 
+  es_u_timeout_uij_count=2 
+  es_u_timeout_ej_count=5 
+  es_u_timeout_reg_count=3 
+  es_u_timeout_total_count=10 
+  es_u_timeout_window_ms=86400000 
+  es_u_anr_count=3 
+  es_u_anr_window_ms=21600000 
+  runtime_min_guarantee_ms=600000 
+  runtime_min_ej_guarantee_ms=180000 
+  runtime_free_quota_max_limit_ms=1800000 
+  runtime_min_ui_guarantee_ms=21600000 
+  runtime_ui_limit_ms=43200000 
+  runtime_min_ui_data_transfer_guarantee_buffer_factor=1.35 
+  runtime_min_ui_data_transfer_guarantee_ms=21600000 
+  runtime_cumulative_ui_limit_ms=86400000 
+  runtime_use_data_estimates_for_limits=false 
+  persist_in_split_files=true 
+  max_num_persisted_job_work_items=100000 
+  enable_tare=false 
+  
+  PrefetchController:
+    pc_launch_time_threshold_ms=25200000 
+    pc_launch_time_allowance_ms=1200000 
+  
+  FlexibilityController:
+    fc_enable_flexibility=false 
+    fc_flexibility_deadline_proximity_limit_ms=900000 
+    fc_fallback_flexibility_deadline_ms=259200000 
+    fc_min_time_between_flexibility_alarms_ms=60000 
+    fc_percents_to_drop_num_flexible_constraints=[50, 60, 70, 80] 
+    fc_rescheduled_job_deadline_ms=3600000 
+    fc_max_rescheduled_deadline_ms=432000000 
+  
+  QuotaController:
+    qc_allowed_time_per_period_exempted_ms=600000 
+    qc_allowed_time_per_period_active_ms=600000 
+    qc_allowed_time_per_period_working_ms=600000 
+    qc_allowed_time_per_period_frequent_ms=600000 
+    qc_allowed_time_per_period_rare_ms=600000 
+    qc_allowed_time_per_period_restricted_ms=600000 
+    qc_in_quota_buffer_ms=30000 
+    qc_window_size_exempted_ms=600000 
+    qc_window_size_active_ms=600000 
+    qc_window_size_working_ms=7200000 
+    qc_window_size_frequent_ms=28800000 
+    qc_window_size_rare_ms=86400000 
+    qc_window_size_restricted_ms=86400000 
+    qc_max_execution_time_ms=14400000 
+    qc_max_job_count_exempted=75 
+    qc_max_job_count_active=75 
+    qc_max_job_count_working=120 
+    qc_max_job_count_frequent=200 
+    qc_max_job_count_rare=48 
+    qc_max_job_count_restricted=10 
+    qc_rate_limiting_window_ms=60000 
+    qc_max_job_count_per_rate_limiting_window=20 
+    qc_max_session_count_exempted=75 
+    qc_max_session_count_active=75 
+    qc_max_session_count_working=10 
+    qc_max_session_count_frequent=8 
+    qc_max_session_count_rare=3 
+    qc_max_session_count_restricted=1 
+    qc_max_session_count_per_rate_limiting_window=20 
+    qc_timing_session_coalescing_duration_ms=5000 
+    qc_min_quota_check_delay_ms=60000 
+    qc_ej_limit_exempted_ms=3600000 
+    qc_ej_limit_active_ms=1800000 
+    qc_ej_limit_working_ms=1800000 
+    qc_ej_limit_frequent_ms=600000 
+    qc_ej_limit_rare_ms=600000 
+    qc_ej_limit_restricted_ms=300000 
+    qc_ej_limit_addition_installer_ms=1800000 
+    qc_ej_limit_addition_special_ms=900000 
+    qc_ej_window_size_ms=86400000 
+    qc_ej_top_app_time_chunk_size_ms=30000 
+    qc_ej_reward_top_app_ms=10000 
+    qc_ej_reward_interaction_ms=15000 
+    qc_ej_reward_notification_seen_ms=0 
+    qc_ej_grace_period_temp_allowlist_ms=180000 
+    qc_ej_grace_period_top_app_ms=60000 
+    qc_quota_bump_additional_duration_ms=60000 
+    qc_quota_bump_additional_job_count=2 
+    qc_quota_bump_additional_session_count=1 
+    qc_quota_bump_window_size_ms=28800000 
+    qc_quota_bump_limit=8 
+
+Thermal status: 0
+
+QuotaTracker:
+  Is enabled: true
+  Is global quota free: false
+  Current elapsed time: 490059
+  
+  
+  In quota alarms:
+    NOT WAITING
+  
+  Per-app free quota:
+
+Battery charging: true
+Battery not low: true
+
+Started users: [0]
+
+Media Cloud Providers: {}
+
+Registered 209 jobs:
+  JOB androidx.work.systemjobscheduler:u0a192/0: cd8397d @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#0
+    Source: uid=u0a192 user=0 pkg=es.podcarp.app
+    JobInfo:
+      Service: es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 500 [MAX]
+      Flags: 10
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Extras: mParcelledData.dataSize=248
+      Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: CONNECTIVITY [0x10000000]
+    Preferred constraints:
+    Dynamic constraints:
+    Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Unsatisfied constraints:
+    Constraint history:
+      -5s466ms = CONNECTIVITY [0x10000000]
+      -5s461ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+      -5s461ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+      -5s461ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+      -5s461ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Uid: active
+    Tracking: CONNECTIVITY QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+      expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+    Started with foreground flag: false
+    Network: 102
+    Standby bucket: ACTIVE
+    Enqueue time: -5s466ms
+    Run time: earliest=none, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=true user=true !restricted=true !pending=true !active=false !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a192/1: d02c66e @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#1
+    Source: uid=u0a192 user=0 pkg=es.podcarp.app
+    JobInfo:
+      Service: es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 500 [MAX]
+      Flags: 10
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Extras: mParcelledData.dataSize=248
+      Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: CONNECTIVITY [0x10000000]
+    Preferred constraints:
+    Dynamic constraints:
+    Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Unsatisfied constraints:
+    Constraint history:
+      -4s763ms = CONNECTIVITY [0x10000000]
+      -4s763ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+      -4s763ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+      -4s763ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+      -4s763ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Uid: active
+    Tracking: CONNECTIVITY QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+      expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+    Started with foreground flag: false
+    Network: 102
+    Standby bucket: ACTIVE
+    Enqueue time: -4s763ms
+    Run time: earliest=none, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=true user=true !restricted=true !pending=true !active=false !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a192/4: 77b6ce6 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#4
+    Source: uid=u0a192 user=0 pkg=es.podcarp.app
+    JobInfo:
+      Service: es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 500 [MAX]
+      Flags: 10
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Extras: mParcelledData.dataSize=248
+      Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: CONNECTIVITY [0x10000000]
+    Preferred constraints:
+    Dynamic constraints:
+    Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Unsatisfied constraints:
+    Constraint history:
+      -632ms = CONNECTIVITY [0x10000000]
+      -632ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+      -632ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+      -632ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+      -632ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+    Uid: active
+    Tracking: CONNECTIVITY QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+      expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+    Started with foreground flag: false
+    Network: 102
+    Standby bucket: ACTIVE
+    Enqueue time: -632ms
+    Run time: earliest=none, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=true user=true !restricted=true !pending=true !active=false !backingup=true comp=true)
+
+PrefetchController:
+  Cached launch times:
+  
+  
+  Prefetch threshold alarms:
+    NOT WAITING
+
+FlexibilityController:
+  # Constraints Satisfied: 2
+  Satisfied Flexible Constraints:  CHARGING BATTERY_NOT_LOW [0x3]
+  
+  
+  Flexible Constraint Check alarms:
+    NOT WAITING
+
+ConnectivityController:
+  Requested standby exceptions: 10192 (3 jobs)
+  Available networks:
+    102: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: 1, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>> SignalStrength: -50 AdminUids: [10157] SSID: "AndroidWifi" UnderlyingNetworks: Null]
+  
+  No cached signal strengths
+  
+  Current default network callbacks:
+    UID: 1000; Network: 102 (blocked=REASON_NONE)
+    UID: 10117; Network: 102 (blocked=REASON_NONE)
+    UID: 10120; Network: 102 (blocked=REASON_NONE)
+    UID: 10126; Network: 102 (blocked=REASON_NONE)
+    UID: 10128; Network: 102 (blocked=REASON_NONE)
+    UID: 10129; Network: 102 (blocked=REASON_NONE)
+    UID: 10130; Network: 102 (blocked=REASON_NONE)
+    UID: 10131; Network: 102 (blocked=REASON_NONE)
+    UID: 10132; Network: 102 (blocked=REASON_NONE)
+    UID: 10133; Network: 102 (blocked=REASON_NONE)
+    UID: 10139; Network: 102 (blocked=REASON_NONE)
+    UID: 10142; Network: 102 (blocked=REASON_NONE)
+    UID: 10145; Network: 102 (blocked=REASON_NONE)
+    UID: 10150; Network: 102 (blocked=REASON_NONE)
+    UID: 10155; Network: 102 (blocked=REASON_NONE)
+    UID: 10156; Network: 102 (blocked=REASON_NONE)
+    UID: 10173; Network: 102 (blocked=REASON_NONE)
+    UID: 10191; Network: 102 (blocked=REASON_NONE)
+    UID: 10192; Network: 102 (blocked=REASON_NONE)
+  
+  UID Pecking Order:
+    0: UidStats{uid=1000 pri=0 #run=0 #readyWithConn=-1 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    1: UidStats{uid=10142 pri=0 #run=0 #readyWithConn=-21 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    2: UidStats{uid=10120 pri=35 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    3: UidStats{uid=10126 pri=0 #run=0 #readyWithConn=-34 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    4: UidStats{uid=10139 pri=0 #run=0 #readyWithConn=-13 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    5: UidStats{uid=10132 pri=35 #run=0 #readyWithConn=-31 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    6: UidStats{uid=10155 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    7: UidStats{uid=10128 pri=0 #run=0 #readyWithConn=-8 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    8: UidStats{uid=10150 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    9: UidStats{uid=10133 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    10: UidStats{uid=10117 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    11: UidStats{uid=10173 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    12: UidStats{uid=10191 pri=0 #run=0 #readyWithConn=-1 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    13: UidStats{uid=10145 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    14: UidStats{uid=10130 pri=35 #run=0 #readyWithConn=-1 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    15: UidStats{uid=10156 pri=0 #run=0 #readyWithConn=0 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    16: UidStats{uid=10131 pri=30 #run=0 #readyWithConn=-6 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    17: UidStats{uid=10129 pri=0 #run=0 #readyWithConn=-9 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+    18: UidStats{uid=10192 pri=0 #run=3 #readyWithConn=-1 #netAvail=0 #EJs=0 #reg=0 earliestEnqueue=0 earliestEJEnqueue=0 earliestUIJEnqueue=0 updated=-8m10s65ms}
+  
+  #androidx.work.systemjobscheduler:u0a192/4 from u0a192: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+  #androidx.work.systemjobscheduler:u0a192/0 from u0a192: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+  #androidx.work.systemjobscheduler:u0a192/1 from u0a192: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+
+TimeController:
+  Elapsed clock: 490077
+  Next delay alarm in +35s468ms
+  Last delay alarm fired @ +10s304ms
+  Next deadline alarm in +58s564ms
+  
+
+IdleController:
+  Currently idle: false
+  Idleness tracker:
+    mIdle: false
+    mScreenOn: true
+    mDockIdle: false
+    mProjectionActive: false
+  
+
+BatteryController:
+  Power connected: true
+  Stable power: true
+  Not low: true
+
+StorageController:
+  Not low: true
+  Sequence: -1
+  
+
+BackgroundJobsController:
+  Current AppStateTracker State:
+    Force all apps standby: false
+    Small Battery Device: false
+    Force all apps standby for small battery device: false
+    Plugged In: true
+    Active uids: [u0a120 u0a126 u0a130 u0a131 u0a132 u0a142 u0a150 u0a167 u0a169 u0a170 u0a175 u0a183 u0a192]
+    Except-idle + user exemption list appids: [2000, 10085, 10086, 10089, 10090, 10093, 10117, 10130, 10134, 10163, 10184]
+    User exemption list appids: []
+    Temp exemption list appids: []
+    Exempted bucket packages:
+      User 0
+        com.google.android.networkstack.tethering
+        com.android.providers.telephony
+        com.android.dynsystem
+        com.google.android.cellbroadcastservice
+        com.android.providers.calendar
+        com.android.mms.service
+        com.android.providers.downloads
+        com.android.vending
+        android
+        com.android.nfc
+        com.android.ons
+        com.android.stk
+        com.google.android.bluetooth
+        com.android.providers.settings
+        com.android.se
+        com.android.inputdevices
+        com.google.android.devicelockcontroller
+        com.android.cellbroadcastreceiver
+        com.google.android.networkstack
+        com.android.server.telecom
+        com.android.keychain
+        com.google.android.gms
+        com.android.localtransport
+        com.android.proxyhandler
+        com.android.emulator.multidisplay
+        com.android.imsserviceentitlement
+        com.android.settings
+        com.android.phone
+        com.android.shell
+        com.android.wallpaperbackup
+        com.android.emergency
+        com.android.location.fused
+        com.google.android.cellbroadcastreceiver
+        com.android.bluetooth
+        com.android.providers.contacts
+    
+    Restricted packages:
+    Stats:
+      UID_FG_STATE_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      UID_ACTIVE_STATE_CHANGED: count=95, total=42.5ms, avg=0.447ms, max calls/s=14 max dur/s=35.3ms max time=35.2ms
+      RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      ALL_UNEXEMPTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      ALL_EXEMPTION_LIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      TEMP_EXEMPTION_LIST_CHANGED: count=96, total=104.4ms, avg=1.088ms, max calls/s=13 max dur/s=45.4ms max time=45.3ms
+      EXEMPTED_BUCKET_CHANGED: count=3, total=0.1ms, avg=0.046ms, max calls/s=0 max dur/s=0.0ms max time=0.1ms
+      FORCE_ALL_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      IS_UID_ACTIVE_CACHED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+      IS_UID_ACTIVE_RAW: count=8, total=0.1ms, avg=0.016ms, max calls/s=4 max dur/s=0.1ms max time=0.1ms
+  
+  #androidx.work.systemjobscheduler:u0a192/1 from u0a192 active: es.podcarp.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  #androidx.work.systemjobscheduler:u0a192/0 from u0a192 active: es.podcarp.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  #androidx.work.systemjobscheduler:u0a192/4 from u0a192 active: es.podcarp.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+
+ContentObserverController:
+  
+  Observers:
+
+DeviceIdleJobsController:
+  Idle mode: false
+  
+  #androidx.work.systemjobscheduler:u0a192/1 from u0a192: es.podcarp.app RUNNABLE
+  #androidx.work.systemjobscheduler:u0a192/0 from u0a192: es.podcarp.app RUNNABLE
+  #androidx.work.systemjobscheduler:u0a192/4 from u0a192: es.podcarp.app RUNNABLE
+
+QuotaController:
+  Is enabled: true
+  Current elapsed time: 490077
+  
+  Foreground UIDs: {1001=true, 1002=true, 1037=true, 1068=true, 1073=true, 10120=true, 10130=true, 10132=true, 10167=true, 10169=true, 10170=true}
+  
+  Cached top apps: {1001=true, 1002=true, 1037=true, 1068=true, 1073=true, 10167=true, 10169=true, 10170=true}
+  Cached top app grace period: {10192=539379}
+  Cached temp allowlist: {}
+  Cached temp allowlist grace period: {1000=593682, 1001=271533, 1002=227102, 10118=582510, 10167=271330, 10170=276539, 10192=594290}
+  
+  Special apps:
+    System installers={0->{com.google.android.devicelockcontroller, com.google.android.packageinstaller, com.android.managedprovisioning, com.android.shell}}
+  
+  #androidx.work.systemjobscheduler:u0a192/4 from u0a192
+    ACTIVE, within EJ quota, 1800000ms remaining in EJ quota
+  #androidx.work.systemjobscheduler:u0a192/0 from u0a192
+    ACTIVE, within EJ quota, 1800000ms remaining in EJ quota
+  #androidx.work.systemjobscheduler:u0a192/1 from u0a192
+    ACTIVE, within EJ quota, 1800000ms remaining in EJ quota
+  
+  Timer<REG>{<0>com.google.android.youtube} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.googlequicksearchbox} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.apps.messaging} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.configupdater} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>android} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.as} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.gm} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.permissioncontroller} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.android.providers.settings} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.apps.wellbeing} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.devicelockcontroller} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.dialer} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.webview} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.contacts} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.partnersetup} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.android.imsserviceentitlement} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.settings.intelligence} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.projection.gearhead} NOT active, 0 running bg jobs
+  
+  Timer<REG>{<0>com.google.android.inputmethod.latin} NOT active, 0 running bg jobs
+  
+  
+  Timer<EJ>{<0>com.android.providers.calendar} NOT active, 0 running bg jobs (debit adj=0)
+  
+  Timer<EJ>{<0>es.podcarp.app} NOT active, 0 running bg jobs (debit adj=0)
+    77b6ce6 {androidx.work.systemjobscheduler} #u0a192/4 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    cd8397d {androidx.work.systemjobscheduler} #u0a192/0 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    d02c66e {androidx.work.systemjobscheduler} #u0a192/1 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+  
+  
+  TopAppTimer{<0>com.android.settings} NOT active
+  TopAppTimer{<0>com.google.android.apps.nexuslauncher} started at 478527 (11551ms ago)
+    com.google.android.apps.nexuslauncher.NexusLauncherActivity
+  TopAppTimer{<0>com.google.android.googlesdksetup} NOT active
+  TopAppTimer{<0>es.podcarp.app} NOT active
+  
+  Cached execution stats:
+    <0>com.google.android.youtube
+      ACTIVE: expirationTime=86477968, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.googlequicksearchbox
+      ACTIVE: expirationTime=86456599, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>es.podcarp.app
+      ACTIVE: expirationTime=86879379, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.android.providers.downloads
+      EXEMPTED: expirationTime=86471676, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.apps.messaging
+      ACTIVE: expirationTime=86486491, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.configupdater
+      ACTIVE: expirationTime=86674826, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.providers.media.module
+      ACTIVE: expirationTime=86468203, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>android
+      EXEMPTED: expirationTime=86436731, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.as
+      ACTIVE: expirationTime=86478172, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.gm
+      ACTIVE: expirationTime=86474579, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.permissioncontroller
+      ACTIVE: expirationTime=86679414, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.android.providers.settings
+      EXEMPTED: expirationTime=86436732, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.apps.wellbeing
+      ACTIVE: expirationTime=86446742, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.devicelockcontroller
+      EXEMPTED: expirationTime=86674523, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.dialer
+      ACTIVE: expirationTime=86471283, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.rkpdapp
+      ACTIVE: expirationTime=86677479, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.contacts
+      ACTIVE: expirationTime=86478263, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.gms
+      EXEMPTED: expirationTime=86504293, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.tts
+      ACTIVE: expirationTime=86476507, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.partnersetup
+      ACTIVE: expirationTime=86676417, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.android.settings
+      EXEMPTED: expirationTime=86604650, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.settings.intelligence
+      ACTIVE: expirationTime=86524372, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.projection.gearhead
+      ACTIVE: expirationTime=86676973, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.apps.youtube.music
+      ACTIVE: expirationTime=86474428, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.inputmethod.latin
+      ACTIVE: expirationTime=86451609, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+  
+  EJ debits:
+    <0>com.google.android.youtube: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.googlequicksearchbox: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>es.podcarp.app: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.android.providers.downloads: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.apps.messaging: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.configupdater: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.providers.media.module: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>android: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.as: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.gm: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.permissioncontroller: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.android.providers.settings: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.apps.wellbeing: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.devicelockcontroller: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.dialer: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.rkpdapp: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.contacts: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.gms: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.tts: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.googlesdksetup: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.partnersetup: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.apps.nexuslauncher: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.android.settings: ShrinkableDebits { debit tally: 0, bucket: 6 }
+    <0>com.google.android.settings.intelligence: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.projection.gearhead: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.apps.youtube.music: ShrinkableDebits { debit tally: 0, bucket: 0 }
+    <0>com.google.android.inputmethod.latin: ShrinkableDebits { debit tally: 0, bucket: 0 }
+  
+  In quota alarms:
+    NOT WAITING
+
+ComponentController:
+  0-ComponentInfo{com.google.android.rkpdapp/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.rkpdapp
+  0-ComponentInfo{com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.contacts
+  0-ComponentInfo{android/com.android.server.PruneInstantAppsJobService}: system
+  0-ComponentInfo{com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.tts
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.hibernation.HibernationJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.dialer/com.android.dialer.shortcuts.PeriodicJobService}: com.google.android.dialer
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionEventCleanupJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService}: system
+  0-ComponentInfo{com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.search.indexing.backend.IndexingJobService}: com.google.android.settings.intelligence
+  0-ComponentInfo{com.google.android.configupdater/com.google.android.configupdater.MainJobService}: com.google.android.configupdater
+  0-ComponentInfo{com.google.android.gm/com.google.android.libraries.notifications.entrypoints.scheduled.ScheduledTaskService}: com.google.android.gm
+  0-ComponentInfo{android/com.android.server.camera.CameraStatsJobService}: system
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.echo.notificationintelligence.scheduler.impl.NotificationJobService}: com.google.android.as
+  0-ComponentInfo{com.android.providers.downloads/com.android.providers.downloads.DownloadJobService}: android.process.media
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.smartrec.pixelsearch.cronjob.PixelSearchCronJobService}: com.google.android.as
+  0-ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService}: com.google.android.googlequicksearchbox:search
+  0-ComponentInfo{com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher}: com.google.android.webview:webview_service
+  0-ComponentInfo{com.android.providers.settings/com.android.providers.settings.WriteFallbackSettingsFilesJobService}: system
+  0-ComponentInfo{android/com.android.server.blob.BlobStoreIdleJobService}: system
+  0-ComponentInfo{com.google.android.contacts/com.google.android.libraries.notifications.entrypoints.scheduled.ScheduledTaskService}: com.google.android.contacts
+  0-ComponentInfo{com.google.android.providers.media.module/com.android.providers.media.stableuris.job.StableUriIdleMaintenanceService}: com.google.android.providers.media.module
+  0-ComponentInfo{com.android.providers.calendar/com.android.providers.calendar.CalendarProviderJobService}: com.android.providers.calendar
+  0-ComponentInfo{android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService}: system
+  0-ComponentInfo{com.google.android.apps.messaging/com.google.android.ims.metrics.PeriodicMetricsJobService}: com.google.android.apps.messaging:rcs
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.brella.service.AiAiExampleStoreTtlService}: com.google.android.as
+  0-ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.action.execution.ActionJobService}: com.google.android.apps.messaging
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.PeriodicCleanupService}: com.google.android.as
+  0-ComponentInfo{com.android.settings/com.android.settings.fuelgauge.batterytip.AnomalyConfigJobService}: com.android.settings
+  0-ComponentInfo{com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.apps.youtube.music
+  0-ComponentInfo{android/com.android.server.art.BackgroundDexoptJobService}: system
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.privacysources.NotificationListenerCheckJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.privacysources.AccessibilityJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.fedass.ekho.service.EkhoTtlService}: com.google.android.as
+  0-ComponentInfo{com.google.android.providers.media.module/com.android.providers.media.IdleService}: com.google.android.providers.media.module
+  0-ComponentInfo{com.google.android.youtube/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.youtube
+  0-ComponentInfo{android/com.android.server.backup.KeyValueBackupJob}: system
+  0-ComponentInfo{com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.RoutinesJobIntentService}: com.google.android.settings.intelligence
+  0-ComponentInfo{android/com.android.server.healthconnect.HealthConnectDailyService}: system
+  0-ComponentInfo{com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.googlequicksearchbox:search
+  0-ComponentInfo{com.android.providers.downloads/com.android.providers.downloads.MediaScanTriggerJob}: android.process.media
+  0-ComponentInfo{android/com.android.server.storage.DiskStatsLoggingService}: system
+  0-ComponentInfo{com.google.android.contacts/com.google.android.apps.contacts.operation.ContactsService}: com.google.android.contacts
+  0-ComponentInfo{es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService}: es.podcarp.app
+  0-ComponentInfo{com.google.android.providers.media.module/com.android.providers.media.MediaService}: com.google.android.providers.media.module
+  0-ComponentInfo{android/com.android.server.pm.DynamicCodeLoggingService}: system
+  0-ComponentInfo{android/com.android.server.net.watchlist.ReportWatchlistJobService}: system
+  0-ComponentInfo{com.google.android.apps.messaging/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.apps.messaging
+  0-ComponentInfo{com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.LauncherIconStateVerificationService}: com.google.android.projection.gearhead:shared
+  0-ComponentInfo{android/com.android.server.people.data.DataMaintenanceService}: system
+  0-ComponentInfo{com.android.providers.downloads/com.android.providers.downloads.DownloadIdleService}: android.process.media
+  0-ComponentInfo{com.google.android.inputmethod.latin/com.google.android.libraries.inputmethod.taskscheduler.JobSchedulerImpl$TaskRunnerJobService}: com.google.android.inputmethod.latin
+  0-ComponentInfo{com.google.android.networkstack/com.android.networkstack.ipmemorystore.RegularMaintenanceJobService}: com.android.networkstack.process
+  0-ComponentInfo{com.android.settings/com.android.settings.fuelgauge.batterytip.AnomalyCleanupJobService}: com.android.settings
+  0-ComponentInfo{com.google.android.partnersetup/com.google.android.partnersetup.InstalledAppJobService}: com.google.android.partnersetup
+  0-ComponentInfo{android/com.android.server.usage.UsageStatsIdleService}: system
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService}: com.google.android.as
+  0-ComponentInfo{com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.ComputeNewInferencesJobService}: com.google.android.settings.intelligence
+  0-ComponentInfo{com.google.android.gms/com.google.android.gms.backup.component.MmsBackupSchedulerService}: com.google.android.gms
+  0-ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.libraries.notifications.entrypoints.scheduled.ScheduledTaskService}: com.google.android.googlequicksearchbox:search
+  0-ComponentInfo{com.android.imsserviceentitlement/com.android.imsserviceentitlement.fcm.FcmRegistrationService}: com.android.imsserviceentitlement
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.LocationAccessCheck$LocationAccessCheckJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.as
+  0-ComponentInfo{com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.gm
+  0-ComponentInfo{com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService}: com.google.android.contacts
+  0-ComponentInfo{com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService}: com.google.android.inputmethod.latin
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.service.SafetyCenterBackgroundRefreshJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.dialer/com.android.voicemail.impl.StatusCheckJobService}: com.google.android.dialer
+  0-ComponentInfo{com.google.android.partnersetup/com.google.android.partnersetup.RlzPingJobService}: com.google.android.partnersetup
+  0-ComponentInfo{com.google.android.dialer/com.android.voicemail.impl.scheduling.TaskSchedulerJobService}: com.google.android.dialer
+  0-ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService}: com.google.android.as
+  0-ComponentInfo{android/com.android.server.backup.FullBackupJob}: system
+  0-ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.v34.SafetyLabelChangesJobService}: com.google.android.permissioncontroller
+  0-ComponentInfo{com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.apps.wellbeing
+  0-ComponentInfo{com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.devicelockcontroller
+  0-ComponentInfo{com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService}: com.google.android.dialer
+  0-ComponentInfo{android/com.android.server.notification.NotificationHistoryJobService}: system
+  0-ComponentInfo{com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.PruneDatabaseJobService}: com.google.android.settings.intelligence
+  0-ComponentInfo{com.google.android.partnersetup/com.google.android.partnersetup.PhenotypeJobService}: com.google.android.partnersetup
+  0-ComponentInfo{android/com.android.server.companion.InactiveAssociationsRemovalService}: system
+  0-ComponentInfo{android/com.android.server.MountServiceIdler}: system
+
+TareController:
+  Is enabled: false
+  Affordability cache:
+
+Uid proc states:
+  u0a192: TRNB
+
+Uid capabilities:
+  u0a192: ---N--
+
+Cached UID->package map:
+  10192: {es.podcarp.app}
+
+Current stats at 2026-12-21-23-32-41 (-7m36s894ms) over +7m36s894ms:
+  Max concurrency: 12 total, 4 foreground
+  
+  u0a192 / es.podcarp.app:
+    13x pending 2% 1x active 4% 1x active-top (active)
+    10x successful_finish
+
+  Job history:
+          -22s806ms   START: #u0a192/100000 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -22s685ms   START: #u0a192/100001 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -22s648ms   START: #u0a192/100002 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -17s724ms   START: #u0a192/100003 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -17s712ms    STOP: #u0a192/100000 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+          -15s578ms   START: #u0a192/100004 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -15s539ms    STOP: #u0a192/100002 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+          -12s310ms   START: #u0a192/100005 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+          -12s264ms    STOP: #u0a192/100001 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -9s246ms   START: #u0a192/100006 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+           -9s203ms    STOP: #u0a192/100003 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -7s264ms   START: #u0a192/100007 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+           -7s250ms    STOP: #u0a192/100004 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -5s441ms   START: #u0a192/0 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+           -5s336ms    STOP: #u0a192/100005 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -4s806ms   START: #u0a192/1 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+           -4s783ms    STOP: #u0a192/100006 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -4s369ms   START: #u0a192/2 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+           -4s360ms    STOP: #u0a192/100007 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService app called jobFinished
+           -2s192ms   START: #u0a192/3 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+           -2s180ms    STOP: #u0a192/2 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+             -623ms   START: #u0a192/4 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+             -589ms    STOP: #u0a192/3 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService app called jobFinished
+
+Pending queue:
+  None
+
+Active jobs:
+  Slot #0(ID=19031662): cd8397d {androidx.work.systemjobscheduler} #u0a192/0 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    Running for: +5s429ms, timeout at: +2m54s571ms
+    Remaining execution limits: [+2m54s571ms, +29m54s571ms]
+      u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#0
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Tracking: CONNECTIVITY QUOTA
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+      Started with foreground flag: false
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -5s466ms
+      Run time: earliest=none, latest=none, original latest=none
+    Evaluated bias: 0 [DEFAULT]
+    Active at -5s391ms, pending for +67ms
+  Slot #1(ID=77576708): d02c66e {androidx.work.systemjobscheduler} #u0a192/1 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    Running for: +4s761ms, timeout at: +2m55s239ms
+    Remaining execution limits: [+2m55s239ms, +29m55s239ms]
+      u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#1
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Tracking: CONNECTIVITY QUOTA
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+      Started with foreground flag: false
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -4s763ms
+      Run time: earliest=none, latest=none, original latest=none
+    Evaluated bias: 0 [DEFAULT]
+    Active at -4s756ms, pending for +7ms
+  Slot #2(ID=81391403): 77b6ce6 {androidx.work.systemjobscheduler} #u0a192/4 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+    Running for: +574ms, timeout at: +2m59s426ms
+    Remaining execution limits: [+2m59s426ms, +29m59s426ms]
+      u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#4
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Tracking: CONNECTIVITY QUOTA
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+      Started with foreground flag: false
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -632ms
+      Run time: earliest=none, latest=none, original latest=none
+    Evaluated bias: 0 [DEFAULT]
+    Active at -573ms, pending for +33ms
+
+Idle contexts (12):
+  ID=85097338: inactive since -289ms, stopped because: job rescheduled by app
+  ID=96967661: inactive since -6m19s168ms, stopped because: last work dequeued
+  ID=106984048: inactive since -7m15s332ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-47
+  ID=146593094: inactive since -1s11ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-151
+  ID=171066780: inactive since -1m24s64ms, stopped because: app called jobFinished
+  ID=173346081: inactive since -5m23s350ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-43
+  ID=189094821: inactive since -4m42s449ms, stopped because: app called jobFinished
+  ID=209820851: inactive since -5m1s379ms, stopped because: app called jobFinished
+  ID=210700777: inactive since -6m47s513ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-237
+  ID=231590434: inactive since -6m27s36ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-1000002
+  ID=233578376: inactive since -6m52s76ms, stopped because: last work dequeued
+  ID=233787663: inactive since -7m10s709ms, stopped because: cancel() called by app, callingUid=10132 uid=10132 jobId=-1000001
+
+Recently completed jobs:
+  -533ms
+      47154da {androidx.work.systemjobscheduler} #u0a192/3 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#3
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+        Priority: 500 [MAX]
+        Flags: 10
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=248
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -2s144ms = CONNECTIVITY [0x10000000]
+        -2s144ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -2s144ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -2s144ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -2s144ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+      Started with foreground flag: false
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -2s144ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+1s605ms
+  -2s129ms
+      bc97f88 {androidx.work.systemjobscheduler} #u0a192/2 @androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+      u0a192 tag=*job*/@androidx.work.systemjobscheduler@es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService#2
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/androidx.work.impl.background.systemjob.SystemJobService
+        Priority: 500 [MAX]
+        Flags: 10
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=248
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -4s320ms = CONNECTIVITY [0x10000000]
+        -4s320ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -4s320ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -4s320ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -4s320ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        expeditedQuotaApproved: true expeditedTareApproved: true (started as EJ: true)
+      Started with foreground flag: false
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -4s320ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+2s189ms
+  -4s294ms
+      b02ce55 #u0a192/100007 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100007
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=96
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -7s233ms = CONNECTIVITY [0x10000000]
+        -7s233ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -7s233ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -7s233ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -7s233ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -7s233ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+2s918ms
+  -4s732ms
+      b9ec8e4 #u0a192/100006 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100006
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=96
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -9s249ms = CONNECTIVITY [0x10000000]
+        -9s249ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -9s249ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -9s249ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -9s249ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -9s249ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+4s508ms
+  -5s283ms
+      89e99c9 #u0a192/100005 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100005
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=96
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -12s261ms = CONNECTIVITY [0x10000000]
+        -12s261ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -12s261ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -12s261ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -12s261ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -12s261ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+6s975ms
+  -7s200ms
+      c3d807a #u0a192/100004 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100004
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=92
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -15s549ms = CONNECTIVITY [0x10000000]
+        -15s548ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -15s548ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -15s548ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -15s548ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -15s549ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+8s336ms
+  -9s134ms
+      c09bd58 #u0a192/100003 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100003
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=96
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -17s675ms = CONNECTIVITY [0x10000000]
+        -17s675ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -17s675ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -17s675ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -17s675ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -17s675ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+8s522ms
+  -12s213ms
+      c76e88e #u0a192/100001 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100001
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=92
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -22s638ms = CONNECTIVITY [0x10000000]
+        -22s638ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -22s638ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -22s638ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -22s638ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -22s638ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+10s424ms
+  -15s488ms
+      efcff9a #u0a192/100002 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100002
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=96
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -22s599ms = CONNECTIVITY [0x10000000]
+        -22s599ms = CONNECTIVITY BACKGROUND_NOT_RESTRICTED [0x10400000]
+        -22s599ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12400000]
+        -22s599ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13400000]
+        -22s599ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -22s599ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+7s109ms
+  -17s661ms
+      f6578b6 #u0a192/100000 es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+      u0a192 tag=*job*/es.podcarp.app/com.bbflight.background_downloader.UIDTJobService#100000
+      Source: uid=u0a192 user=0 pkg=es.podcarp.app
+      JobInfo:
+        Service: es.podcarp.app/com.bbflight.background_downloader.UIDTJobService
+        Priority: 500 [MAX]
+        Flags: 20
+        Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+        Requires: charging=false batteryNotLow=false deviceIdle=false
+        Extras: mParcelledData.dataSize=92
+        Network type: NetworkRequest [ NONE id=0, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 UnderlyingNetworks: Null] ]
+        Network download bytes: 10485760
+        Backoff: policy=1 initial=+30s0ms
+      Required constraints: CONNECTIVITY [0x10000000]
+      Preferred constraints:
+      Dynamic constraints:
+      Satisfied constraints: CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Unsatisfied constraints:
+      Constraint history:
+        -22s766ms = BACKGROUND_NOT_RESTRICTED [0x400000]
+        -22s766ms = DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2400000]
+        -22s766ms = DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3400000]
+        -22s762ms = DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0xb400000]
+        -22s761ms = CONNECTIVITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x1b400000]
+      Uid: active
+      Implicit constraints:
+        readyNotDozing: true
+        readyNotRestrictedInBg: true
+        readyComponentEnabled: true
+        userInitiatedApproved: true (started as UIJ: true)
+      Started with foreground flag: true
+      Network: 102
+      Standby bucket: ACTIVE
+      Enqueue time: -22s774ms
+      Run time: earliest=none, latest=none, original latest=none
+      Cumulative execution time=+5s98ms
+
+
+
+Concurrency:
+  Configuration:
+    concurrency_limit=16 
+    concurrency_screen_off_adjustment_delay_ms=30000 
+    concurrency_pkg_concurrency_limit_ej=3 
+    concurrency_pkg_concurrency_limit_regular=8 
+    concurrency_enable_max_wait_time_bypass=true 
+    concurrency_max_wait_ui_ms=300000 
+    concurrency_max_wait_ej_ms=300000 
+    concurrency_max_wait_regular_ms=1800000 
+    
+    concurrency_max_total_screen_on_normal=12 
+    concurrency_min_ratio_top_screen_on_normal=4 
+    concurrency_max_ratio_top_screen_on_normal=12 
+    concurrency_min_ratio_fgs_screen_on_normal=2 
+    concurrency_max_ratio_fgs_screen_on_normal=12 
+    concurrency_min_ratio_ui_screen_on_normal=1 
+    concurrency_max_ratio_ui_screen_on_normal=12 
+    concurrency_min_ratio_ej_screen_on_normal=1 
+    concurrency_max_ratio_ej_screen_on_normal=12 
+    concurrency_min_ratio_bg_screen_on_normal=0 
+    concurrency_max_ratio_bg_screen_on_normal=6 
+    concurrency_min_ratio_bguser_screen_on_normal=0 
+    concurrency_max_ratio_bguser_screen_on_normal=3 
+    concurrency_min_ratio_bguser_screen_on_normal=0 
+    concurrency_max_ratio_bguser_screen_on_normal=2 
+    
+    concurrency_max_total_screen_on_moderate=8 
+    concurrency_min_ratio_top_screen_on_moderate=3 
+    concurrency_max_ratio_top_screen_on_moderate=8 
+    concurrency_min_ratio_fgs_screen_on_moderate=0 
+    concurrency_max_ratio_fgs_screen_on_moderate=8 
+    concurrency_min_ratio_ui_screen_on_moderate=0 
+    concurrency_max_ratio_ui_screen_on_moderate=8 
+    concurrency_min_ratio_ej_screen_on_moderate=0 
+    concurrency_max_ratio_ej_screen_on_moderate=8 
+    concurrency_min_ratio_bg_screen_on_moderate=0 
+    concurrency_max_ratio_bg_screen_on_moderate=3 
+    concurrency_min_ratio_bguser_screen_on_moderate=0 
+    concurrency_max_ratio_bguser_screen_on_moderate=1 
+    concurrency_min_ratio_bguser_screen_on_moderate=0 
+    concurrency_max_ratio_bguser_screen_on_moderate=1 
+    
+    concurrency_max_total_screen_on_low=6 
+    concurrency_min_ratio_top_screen_on_low=3 
+    concurrency_max_ratio_top_screen_on_low=6 
+    concurrency_min_ratio_fgs_screen_on_low=0 
+    concurrency_max_ratio_fgs_screen_on_low=6 
+    concurrency_min_ratio_ui_screen_on_low=0 
+    concurrency_max_ratio_ui_screen_on_low=6 
+    concurrency_min_ratio_ej_screen_on_low=0 
+    concurrency_max_ratio_ej_screen_on_low=6 
+    concurrency_min_ratio_bg_screen_on_low=0 
+    concurrency_max_ratio_bg_screen_on_low=2 
+    concurrency_min_ratio_bguser_screen_on_low=0 
+    concurrency_max_ratio_bguser_screen_on_low=1 
+    concurrency_min_ratio_bguser_screen_on_low=0 
+    concurrency_max_ratio_bguser_screen_on_low=1 
+    
+    concurrency_max_total_screen_on_critical=6 
+    concurrency_min_ratio_top_screen_on_critical=4 
+    concurrency_max_ratio_top_screen_on_critical=6 
+    concurrency_min_ratio_fgs_screen_on_critical=0 
+    concurrency_max_ratio_fgs_screen_on_critical=6 
+    concurrency_min_ratio_ui_screen_on_critical=0 
+    concurrency_max_ratio_ui_screen_on_critical=6 
+    concurrency_min_ratio_ej_screen_on_critical=0 
+    concurrency_max_ratio_ej_screen_on_critical=6 
+    concurrency_min_ratio_bg_screen_on_critical=0 
+    concurrency_max_ratio_bg_screen_on_critical=1 
+    concurrency_min_ratio_bguser_screen_on_critical=0 
+    concurrency_max_ratio_bguser_screen_on_critical=1 
+    concurrency_min_ratio_bguser_screen_on_critical=0 
+    concurrency_max_ratio_bguser_screen_on_critical=1 
+    
+    concurrency_max_total_screen_off_normal=16 
+    concurrency_min_ratio_top_screen_off_normal=4 
+    concurrency_max_ratio_top_screen_off_normal=16 
+    concurrency_min_ratio_fgs_screen_off_normal=3 
+    concurrency_max_ratio_fgs_screen_off_normal=16 
+    concurrency_min_ratio_ui_screen_off_normal=3 
+    concurrency_max_ratio_ui_screen_off_normal=16 
+    concurrency_min_ratio_ej_screen_off_normal=2 
+    concurrency_max_ratio_ej_screen_off_normal=16 
+    concurrency_min_ratio_bg_screen_off_normal=1 
+    concurrency_max_ratio_bg_screen_off_normal=9 
+    concurrency_min_ratio_bguser_screen_off_normal=0 
+    concurrency_max_ratio_bguser_screen_off_normal=3 
+    concurrency_min_ratio_bguser_screen_off_normal=0 
+    concurrency_max_ratio_bguser_screen_off_normal=3 
+    
+    concurrency_max_total_screen_off_moderate=14 
+    concurrency_min_ratio_top_screen_off_moderate=4 
+    concurrency_max_ratio_top_screen_off_moderate=14 
+    concurrency_min_ratio_fgs_screen_off_moderate=2 
+    concurrency_max_ratio_fgs_screen_off_moderate=14 
+    concurrency_min_ratio_ui_screen_off_moderate=2 
+    concurrency_max_ratio_ui_screen_off_moderate=14 
+    concurrency_min_ratio_ej_screen_off_moderate=2 
+    concurrency_max_ratio_ej_screen_off_moderate=14 
+    concurrency_min_ratio_bg_screen_off_moderate=1 
+    concurrency_max_ratio_bg_screen_off_moderate=7 
+    concurrency_min_ratio_bguser_screen_off_moderate=0 
+    concurrency_max_ratio_bguser_screen_off_moderate=1 
+    concurrency_min_ratio_bguser_screen_off_moderate=0 
+    concurrency_max_ratio_bguser_screen_off_moderate=1 
+    
+    concurrency_max_total_screen_off_low=9 
+    concurrency_min_ratio_top_screen_off_low=2 
+    concurrency_max_ratio_top_screen_off_low=9 
+    concurrency_min_ratio_fgs_screen_off_low=1 
+    concurrency_max_ratio_fgs_screen_off_low=9 
+    concurrency_min_ratio_ui_screen_off_low=1 
+    concurrency_max_ratio_ui_screen_off_low=9 
+    concurrency_min_ratio_ej_screen_off_low=0 
+    concurrency_max_ratio_ej_screen_off_low=9 
+    concurrency_min_ratio_bg_screen_off_low=0 
+    concurrency_max_ratio_bg_screen_off_low=2 
+    concurrency_min_ratio_bguser_screen_off_low=0 
+    concurrency_max_ratio_bguser_screen_off_low=1 
+    concurrency_min_ratio_bguser_screen_off_low=0 
+    concurrency_max_ratio_bguser_screen_off_low=1 
+    
+    concurrency_max_total_screen_off_critical=6 
+    concurrency_min_ratio_top_screen_off_critical=1 
+    concurrency_max_ratio_top_screen_off_critical=6 
+    concurrency_min_ratio_fgs_screen_off_critical=0 
+    concurrency_max_ratio_fgs_screen_off_critical=6 
+    concurrency_min_ratio_ui_screen_off_critical=0 
+    concurrency_max_ratio_ui_screen_off_critical=6 
+    concurrency_min_ratio_ej_screen_off_critical=0 
+    concurrency_max_ratio_ej_screen_off_critical=6 
+    concurrency_min_ratio_bg_screen_off_critical=0 
+    concurrency_max_ratio_bg_screen_off_critical=1 
+    concurrency_min_ratio_bguser_screen_off_critical=0 
+    concurrency_max_ratio_bguser_screen_off_critical=1 
+    concurrency_min_ratio_bguser_screen_off_critical=0 
+    concurrency_max_ratio_bguser_screen_off_critical=1 
+    
+  Screen state: current ON  effective ON
+  Last screen ON: 2026-12-21 23:32:41.241 (-7m36s642ms)
+  Last screen OFF: 2026-12-21 23:32:07.851 (-8m10s32ms)
+  
+  Current work counts: Config={tot=12 mins={1=4, 2=2, 4=1, 8=1, 16=0, 32=0, 64=0} maxs={1=12, 2=12, 4=12, 8=12, 16=6, 32=3, 64=2}}, act res={1=0, 2=2, 4=0, 8=3, 16=0, 32=0, 64=0}, Pending={2=0}, Running={2=1, 8=3}, Staged={}, # unspecialized remaining=7
+  
+  mLastMemoryTrimLevel: 0
+  
+  Active Package stats:
+    PackageStats{0-es.podcarp.app#runEJ=3 #runReg=0 #stagedEJ=0 #stagedReg=0 }
+    PackageStats{0-com.google.android.googlequicksearchbox#runEJ=0 #runReg=1 #stagedEJ=0 #stagedReg=0 }
+  
+  User Grace Period: {}
+  
+  Stats:
+    assignJobsToContexts: count=1370, total=6617.8ms, avg=4.831ms, max calls/s=109 max dur/s=954.9ms max time=887.3ms
+    refreshSystemState: count=80, total=3158.0ms, avg=39.475ms, max calls/s=10 max dur/s=1201.8ms max time=873.3ms
+
+PersistStats: FirstLoad: 0/0/0 LastSave: 1/0/0
+

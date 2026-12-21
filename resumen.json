@@ -1,0 +1,61 @@
+{
+ "version": "0.6.0",
+ "pasos": [
+  [
+   "Arrancar la app",
+   true,
+   "tardó 5839 ms en abrir"
+  ],
+  [
+   "Buscar «Quijote» da resultados",
+   true,
+   "6 resultados en pantalla"
+  ],
+  [
+   "Reproducir un libro",
+   true,
+   ""
+  ],
+  [
+   "Seguir sonando tras un corte de internet",
+   true,
+   "estado durante el corte: 0; al volver: 3, minuto 12"
+  ],
+  [
+   "La pantalla muestra el avance al reabrir la app",
+   true,
+   ""
+  ],
+  [
+   "Descargar con la app cerrada",
+   true,
+   "capítulos: 2 al cerrar; 10 a los 5 s"
+  ],
+  [
+   "Esperar al wifi para descargar",
+   true,
+   "capítulos: 10 y 10 con datos móviles, 14 al volver el wifi"
+  ],
+  [
+   "Girar la pantalla",
+   true,
+   ""
+  ],
+  [
+   "Usar la app sin internet",
+   true,
+   ""
+  ],
+  [
+   "1200 toques al azar",
+   true,
+   ""
+  ]
+ ],
+ "metricas": {
+  "arranque_ms": 5839,
+  "memoria_mb": 147
+ },
+ "errores": 12,
+ "cierres": 0
+}
