@@ -321,12 +321,21 @@ def descargar_con_la_app_cerrada():
         adb(f"shell am stack remove {m.group(1)}")
     time.sleep(2)
     cerrada = f"{PKG}/.MainActivity" not in adb("shell am stack list")
-    time.sleep(30)
     adb("shell cmd statusbar expand-notifications")
     time.sleep(2)
     captura("Aviso de descarga con la app cerrada")
     adb("shell cmd statusbar collapse")
-    despues = capitulos_descargados()
+    # Bajan 3 a la vez: con 4 más se sabe que no solo acaba lo que estaba a medias.
+    t0, marcas, despues = time.time(), [], antes
+    while time.time() - t0 < 180 and despues < antes + 4:
+        time.sleep(5)
+        n = capitulos_descargados()
+        app_viva()  # apunta el proceso, para ver su registro
+        if n != despues:
+            despues = n
+            marcas.append(f"{n} a los {int(time.time() - t0)} s")
+    with open(os.path.join(OUT, "descargas_android.txt"), "w") as f:
+        f.write(adb(f"shell dumpsys jobscheduler {PKG}"))
     adb("shell svc wifi disable")  # solo datos móviles: tiene que esperar al wifi
     abrir_app(10)
     if pestana("Biblioteca") and toca_texto("Descargas", 3):
@@ -341,8 +350,8 @@ def descargar_con_la_app_cerrada():
             break
     fin = capitulos_descargados()
     captura("Descargas al volver el wifi")
-    paso(nombre, cerrada and despues > antes,
-         f"capítulos: {antes} al cerrar, {despues} a los 30 s con la app cerrada" + ("" if cerrada else " (no se pudo cerrar la app)"))
+    paso(nombre, cerrada and despues >= antes + 4,
+         f"capítulos: {antes} al cerrar; {', '.join(marcas) or 'ninguno más en 3 minutos'}" + ("" if cerrada else " (no se pudo cerrar la app)"))
     paso("Esperar al wifi para descargar", sin2 <= sin1 and fin > sin2,
          f"capítulos: {sin1} y {sin2} con datos móviles, {fin} al volver el wifi")
 

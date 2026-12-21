@@ -59,6 +59,10 @@ class Downloads {
   /// Descargas en curso: id del libro → cómo va.
   final active = ValueNotifier<Map<String, DownloadState>>({});
 
+  /// En Android 14 o posterior, 0 = «descarga pedida por la persona»: no se corta al quitar
+  /// la app de recientes. En los anteriores, prioridad normal (Android la retoma solo).
+  int _priority = 5;
+
   /// Descargar solo con wifi (Ajustes › Descargas).
   bool wifiOnly = true;
 
@@ -74,6 +78,7 @@ class Downloads {
       (Config.requestTimeout, const Duration(seconds: 30)),
       (Config.checkAvailableSpace, 200), // que no llene el móvil
     ]);
+    if ((int.tryParse(await _fd.platformVersion()) ?? 0) >= 34) _priority = 0;
     _fd.updates.listen(_onUpdate);
     await _sync();
     // Solo si cambió: aplicarlo obliga a volver a encargar lo que esté en marcha.
@@ -202,6 +207,7 @@ class Downloads {
             metaData: b.id,
             updates: Updates.statusAndProgress,
             retries: 8,
+            priority: _priority,
             allowPause: true, // los capítulos muy largos se bajan por tramos
           ),
       ]);
