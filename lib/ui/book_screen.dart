@@ -34,6 +34,7 @@ class _BookScreenState extends State<BookScreen> {
   bool favorite = false;
   Progress? progress;
   bool descExpanded = false;
+  bool sizing = false; // calculando el tamaño antes de descargar
   Map<int, String> downloaded = {};
 
   @override
@@ -103,9 +104,10 @@ class _BookScreenState extends State<BookScreen> {
 
   Future<void> _download() async {
     final messenger = ScaffoldMessenger.of(context);
-    messenger.showSnackBar(const SnackBar(content: Text('Calculando el tamaño…'), duration: Duration(seconds: 2)));
+    setState(() => sizing = true);
     final size = await app.downloads.estimateSize(book);
     if (!mounted) return;
+    setState(() => sizing = false);
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -372,6 +374,13 @@ class _BookScreenState extends State<BookScreen> {
                   onPressed: () => app.downloads.cancel(book.id),
                   icon: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(value: p.waiting ? null : p.progress, strokeWidth: 2)),
                   label: Text(p.label),
+                );
+              }
+              if (sizing) {
+                return OutlinedButton.icon(
+                  onPressed: null,
+                  icon: const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                  label: const Text('Calculando…'),
                 );
               }
               final complete = tracks.isNotEmpty && downloaded.length == tracks.length;

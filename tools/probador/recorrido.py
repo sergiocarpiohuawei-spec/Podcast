@@ -291,9 +291,13 @@ def descargar_con_la_app_cerrada():
         return
     toca(res[0])
     time.sleep(6)
-    if not toca_texto("Descargar", 12):
+    if not toca_texto("Descargar", 1):
         paso(nombre, False, "no apareció el botón Descargar")
         return
+    for _ in range(10):  # primero calcula el tamaño
+        if buscar("¿Descargar"):
+            break
+        time.sleep(2)
     captura("Aviso antes de descargar")
     b = [n for n in nodos() if n["txt"].strip() == "Descargar" and n["click"]]
     if not b:
@@ -306,6 +310,9 @@ def descargar_con_la_app_cerrada():
             break
     captura("Descargando un libro")
     antes = capitulos_descargados()
+    if not antes:
+        paso(nombre, False, "la descarga no bajó ningún capítulo en un minuto")
+        return
     adb("shell input keyevent KEYCODE_HOME")
     time.sleep(1)
     m = re.search(r"taskId=(\d+): " + re.escape(PKG), adb("shell am stack list")) \

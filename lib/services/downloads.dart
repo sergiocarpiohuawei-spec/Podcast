@@ -103,27 +103,23 @@ class Downloads {
     return Directory(p.join(base.path, 'downloads', b.id.hashCode.toUnsigned(32).toString()));
   }
 
-  /// Tamaño aproximado del libro (para avisar antes de descargar).
+  /// Tamaño aproximado del libro (para avisar antes de descargar). Tarda 6 s como mucho.
   Future<int?> estimateSize(Book b) async {
     final tracks = b.tracks ?? [];
-    var total = 0;
-    try {
-      // Se consultan como mucho 6 capítulos y se extrapola, para no tardar demasiado.
-      final sample = tracks.length <= 6 ? tracks : [for (var i = 0; i < tracks.length; i += (tracks.length / 6).ceil()) tracks[i]];
-      var sampled = 0;
-      for (final t in sample) {
-        final r = await _client.head(Uri.parse(t.uri)).timeout(const Duration(seconds: 10));
-        final len = int.tryParse(r.headers['content-length'] ?? '');
-        if (len != null) {
-          total += len;
-          sampled++;
-        }
-      }
-      if (sampled == 0) return null;
-      return (total / sampled * tracks.length).round();
-    } catch (_) {
-      return null;
-    }
+    if (tracks.isEmpty) return null;
+    // Se consultan a la vez unos 6 capítulos y se extrapola con los que respondan.
+    final step = (tracks.length / 6).ceil();
+    final sizes = await Future.wait([
+      for (var i = 0; i < tracks.length; i += step)
+        _client
+            .head(Uri.parse(tracks[i].uri))
+            .timeout(const Duration(seconds: 6))
+            .then<int?>((r) => r.statusCode == 200 ? int.tryParse(r.headers['content-length'] ?? '') : null)
+            .catchError((_) => null),
+    ]);
+    final known = sizes.whereType<int>().where((n) => n > 0).toList();
+    if (known.isEmpty) return null;
+    return (known.reduce((a, b) => a + b) / known.length * tracks.length).round();
   }
 
   /// Rutas de los capítulos ya descargados (índice en la lista actual del libro → archivo).
